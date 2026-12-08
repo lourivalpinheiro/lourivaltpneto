@@ -231,6 +231,10 @@ try {
     await sql`update painel.tarefas set status = ${r.ok ? "feito" : "erro"}, resultado = ${r.saida.slice(-3000)}, concluido_em = now() where id = ${t.id}`;
     feitos++;
   }
+  if (feitos) {
+    // avisa no celular que ficou pronto (o aviso nasce no banco pelo gatilho; sem web-push ou sem chaves, o PC ou o painel entregam)
+    try { const { enviarAvisos } = await import("./avisos-envio.mjs"); await enviarAvisos(sql, log); } catch { /* fica para depois */ }
+  }
   log(feitos ? `${feitos} pedido(s) processado(s)` : "nenhum pedido de vídeo ou áudio na fila da nuvem");
 } finally {
   if (baixouReferencia) rmSync(REFERENCIA, { force: true }); // a amostra baixada não fica no runner

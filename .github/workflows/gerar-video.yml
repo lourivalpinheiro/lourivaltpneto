@@ -7,7 +7,8 @@
 # sem vídeo ou com vídeo velho.
 #
 # Segredos do repositório (Settings → Secrets and variables → Actions): DATABASE_URL, R2_ENDPOINT, R2_BUCKET,
-# R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, HF_TOKEN (voz clonada no Hugging Face) e GEMINI_API_KEY (voz de reserva).
+# R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, HF_TOKEN (voz clonada no Hugging Face), GEMINI_API_KEY (voz de reserva)
+# e, para os avisos no celular, VAPID_PUBLIC_KEY e VAPID_PRIVATE_KEY.
 # A amostra da voz fica no R2 (privado/voz/referencia.wav), nunca no repositório. Os logs deste repositório são
 # públicos: os scripts não imprimem textos dos posts nem segredos, e nada é salvo como artefato.
 name: Gerar vídeo e narração
@@ -87,7 +88,7 @@ jobs:
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
           google-chrome --version
       - name: Dependências do script
-        run: npm install --no-save --no-package-lock --no-audit --no-fund --prefix "$GITHUB_WORKSPACE" postgres@4.2.0 aws4fetch@1.0.20
+        run: npm install --no-save --no-package-lock --no-audit --no-fund --prefix "$GITHUB_WORKSPACE" postgres@4.2.0 aws4fetch@1.0.20 web-push@3.6.7
       - name: Voz clonada (Chatterbox, só processador)
         run: |
           pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
@@ -107,6 +108,8 @@ jobs:
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }} # avisos no celular quando o vídeo fica pronto
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
           VOZ_MOTOR: space # Hugging Face primeiro; se a cota acabar, o processador do runner; o Gemini é a última reserva
         run: |
           export VOZ_PYTHON="$(command -v python)" NAVEGADOR="$(command -v google-chrome)"
