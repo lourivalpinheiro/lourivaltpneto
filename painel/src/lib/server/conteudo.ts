@@ -1,10 +1,11 @@
 import "server-only";
 import { RE_DATA, validarData } from "./caminhos";
 import { sql } from "./db";
-import { dispararNuvem, ondeGerarVideo } from "./nuvem";
+import { dispararExecutor, dispararNuvem, ondeExecutar, ondeGerarVideo } from "./nuvem";
 
-// Fonte da verdade: banco no Supabase. O que precisa do computador (IA, Python, voz, render)
-// vira uma tarefa na fila; o sincronizador do PC (painel/scripts/sincronizar.mjs) executa e devolve.
+// Fonte da verdade: banco no Supabase. O que precisa de IA, Python ou render vira uma tarefa na fila;
+// o GitHub Actions executa (executor.yml com painel/scripts/sincronizar.mjs; vídeos no gerar-video.yml) e devolve.
+// Com EXECUTOR=pc, quem executa é o sincronizador do computador do autor, como antes.
 
 export type Status = "rascunho" | "aprovado" | "publicado" | "sem texto" | "story";
 
@@ -155,7 +156,7 @@ async function postObrigatorio(data: string) {
   return l;
 }
 
-/** Põe um pedido na fila do computador. Se já houver um igual esperando, só atualiza os argumentos. */
+/** Põe um pedido na fila (GitHub ou PC). Se já houver um igual esperando, só atualiza os argumentos. */
 export async function enfileirar(tipo: keyof typeof NOME_TAREFA, data: string | null, args: Record<string, unknown> = {}) {
   const [existente] = await sql<{ id: number }[]>`
     update painel.tarefas set args = ${sql.json(args as never)}
@@ -164,10 +165,14 @@ export async function enfileirar(tipo: keyof typeof NOME_TAREFA, data: string | 
   if (existente) return existente.id;
   const [nova] = await sql<{ id: number }[]>`
     insert into painel.tarefas (tipo, data, args) values (${tipo}, ${data}, ${sql.json(args as never)}) returning id::int`;
+  // texto, arte, calendário e rotina: avisa o GitHub para começar já (vídeo e narração têm o próprio disparo)
+  if (tipo !== "gerar_video" && tipo !== "gerar_audio" && ondeExecutar() === "nuvem") await dispararExecutor();
   return nova.id;
 }
 
-export const AVISO_FILA = "Pedido na fila: seu computador processa assim que estiver ligado (o painel atualiza sozinho).";
+export const AVISO_FILA = ondeExecutar() === "pc"
+  ? "Pedido na fila: seu computador processa assim que estiver ligado (o painel atualiza sozinho)."
+  : "Pedido na fila: o GitHub faz em poucos minutos (até uns 15 para começar) e o painel atualiza sozinho.";
 
 /** Pede vídeo ou só a narração de um reels animado: na nuvem (GitHub Actions) ou no PC, conforme VIDEO_ONDE. */
 export async function pedirVideo(data: string, tipo: "gerar_video" | "gerar_audio" = "gerar_video"): Promise<string> {
@@ -178,7 +183,7 @@ export async function pedirVideo(data: string, tipo: "gerar_video" | "gerar_audi
   const prazo = tipo === "gerar_audio" ? "alguns minutos" : "uns 10 a 20 minutos";
   return (await dispararNuvem(id))
     ? `Pedido enviado ao GitHub Actions. ${oque} fica pronto em ${prazo} (se a voz clonada precisar rodar no processador, até uma hora); o painel atualiza sozinho.`
-    : `Pedido na fila da nuvem: o GitHub Actions confere a fila a cada 15 minutos. ${oque} leva ${prazo} depois de começar; se a nuvem não pegar em 30 minutos, seu computador faz.`;
+    : `Pedido na fila da nuvem: o GitHub Actions confere a fila a cada 15 minutos. ${oque} leva ${prazo} depois de começar.`;
 }
 
 export async function definirStatus(data: string, status: "rascunho" | "aprovado") {
@@ -278,7 +283,7 @@ export async function gerarNarracao(data: string) {
   return pedirVideo(data, "gerar_audio");
 }
 
-/** Pede ao computador para refazer a arte (post/carrossel) ou o vídeo (animação). */
+/** Pede de novo a arte (post/carrossel) ou o vídeo (animação). */
 export async function gerarArte(data: string) {
   const l = await postObrigatorio(data);
   if (l.formato === "reels") throw new Error("Reels gravado não tem arte gerada; o roteiro é para você gravar.");
@@ -296,7 +301,7 @@ export async function gerarTexto(data: string, instrucoes = "") {
   return AVISO_FILA;
 }
 
-/** Cria ou altera a entrada do calendário. O banco muda na hora; o PC atualiza a planilha depois. */
+/** Cria ou altera a entrada do calendário. O banco muda na hora; a planilha é atualizada depois, pela fila. */
 export async function alterarCalendario(data: string, campos: Partial<Entrada>): Promise<Entrada> {
   validarData(data);
   const [atual] = await sql<Entrada[]>`

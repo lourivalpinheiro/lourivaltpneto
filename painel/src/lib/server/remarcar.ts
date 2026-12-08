@@ -2,9 +2,17 @@ import "server-only";
 import type postgres from "postgres";
 import { validarData } from "./caminhos";
 import { sql } from "./db";
+import { dispararExecutor, ondeExecutar } from "./nuvem";
+
+/** Depois que a remarcação vale no banco, avisa o GitHub para atualizar a planilha e as pastas já. */
+async function comDisparo(r: Promise<Resultado>): Promise<Resultado> {
+  const feito = await r;
+  if (!feito.simulado && ondeExecutar() === "nuvem") await dispararExecutor();
+  return feito;
+}
 
 // Remarcar datas de posts e pausar a publicação.
-// O banco muda na hora (o painel e o assistente já veem as datas novas). O computador do autor recebe um pedido
+// O banco muda na hora (o painel e o assistente já veem as datas novas). O executor (GitHub Actions, ou o PC com EXECUTOR=pc) recebe um pedido
 // "remarcar" e aplica o mesmo plano nas pastas (posts/AAAA-MM-DD_tema) e na planilha do calendário.
 //
 // Regras que valem no código, não só no prompt do assistente:
@@ -100,7 +108,7 @@ async function planejar(tx: Tx, movimentos: Movimento[], permitirHoje = false): 
     }
     const ocupado = rodando.find((t) => t.data === m.de || t.data === m.para);
     if (ocupado) {
-      erros.push(`${curta(ocupado.data)}: o computador está trabalhando nessa data agora (${ocupado.tipo}). Tente de novo em alguns minutos.`); continue;
+      erros.push(`${curta(ocupado.data)}: há um pedido rodando nessa data agora (${ocupado.tipo}). Tente de novo em alguns minutos.`); continue;
     }
     const voltaRascunho = post?.status === "aprovado" && (m.para < m.de || m.para === h);
     passos.push({
@@ -190,12 +198,12 @@ function resumir(plano: Plano, simulado: boolean, pedido?: number) {
 }
 
 export async function remarcar(movimentos: Movimento[], motivo: string, origem: "autor" | "assistente", simular = false): Promise<Resultado> {
-  return sql.begin(async (tx) => {
+  return comDisparo(sql.begin(async (tx) => {
     const plano = await planejar(tx, movimentos);
     if (simular) return { simulado: true, plano, resumo: resumir(plano, true) };
     const pedido = await aplicar(tx, plano, motivo, origem);
     return { simulado: false, pedido, plano, resumo: resumir(plano, false, pedido) };
-  }) as Promise<Resultado>;
+  }) as Promise<Resultado>);
 }
 
 /** Empurra o calendário: tudo a partir de uma data anda N semanas (mesmo dia da semana, mesma ordem).
@@ -205,7 +213,7 @@ export async function adiar(aPartirDe: string, semanas: number, motivo: string, 
   opcoes: { moverDatasEspeciais?: boolean; simular?: boolean } = {}): Promise<Resultado> {
   validarData(aPartirDe);
   if (!Number.isInteger(semanas) || semanas < 1 || semanas > 52) throw new Error("Informe de 1 a 52 semanas.");
-  return sql.begin(async (tx) => {
+  return comDisparo(sql.begin(async (tx) => {
     const todas = await tx<(Linha & { status: string | null; estado: string | null })[]>`
       select c.data::text, c.dia, c.formato, c.serie, c.tema, c.base, c.ocasiao_ipb, c.notas, p.status, p.instagram->>'estado' as estado
       from painel.calendario c left join painel.posts p on p.data = c.data and c.formato <> 'story'
@@ -229,12 +237,12 @@ export async function adiar(aPartirDe: string, semanas: number, motivo: string, 
     if (opcoes.simular) return { simulado: true, plano, resumo: resumir(plano, true) };
     const pedido = await aplicar(tx, plano, motivo, origem);
     return { simulado: false, pedido, plano, resumo: resumir(plano, false, pedido) };
-  }) as Promise<Resultado>;
+  }) as Promise<Resultado>);
 }
 
 /** Desfaz a última remarcação que ainda não foi desfeita (as datas voltam; aprovações não voltam sozinhas). */
 export async function desfazerUltima(origem: "autor" | "assistente", simular = false): Promise<Resultado> {
-  return sql.begin(async (tx) => {
+  return comDisparo(sql.begin(async (tx) => {
     const [t] = await tx<{ id: number; args: { passos: Passo[] } }[]>`
       select id::int, args from painel.tarefas
       where tipo = 'remarcar' and args->>'desfaz' is null and args->>'desfeita_por' is null
@@ -246,5 +254,5 @@ export async function desfazerUltima(origem: "autor" | "assistente", simular = f
     const pedido = await aplicar(tx, plano, `desfaz a remarcação #${t.id}`, origem, { desfaz: t.id });
     await tx`update painel.tarefas set args = args || ${tx.json({ desfeita_por: pedido } as never)} where id = ${t.id}`;
     return { simulado: false, pedido, plano, resumo: resumir(plano, false, pedido) };
-  }) as Promise<Resultado>;
+  }) as Promise<Resultado>);
 }

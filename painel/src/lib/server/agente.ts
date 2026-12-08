@@ -56,7 +56,7 @@ const ferramentas = [
     },
     {
       name: "ver_post",
-      description: "Mostra tudo de um post: entrada do calendário, slides (post/carrossel), cenas (animação), legenda, roteiro (reels), status, o que precisa ser conferido e os pedidos na fila do computador.",
+      description: "Mostra tudo de um post: entrada do calendário, slides (post/carrossel), cenas (animação), legenda, roteiro (reels), status, o que precisa ser conferido e os pedidos na fila.",
       schema: z.object({ data: dataSchema }),
     },
   ),
@@ -80,7 +80,7 @@ const ferramentas = [
     },
     {
       name: "gerar_texto",
-      description: "Pede ao computador do autor para gerar (ou refazer) com IA o texto de um post, carrossel, roteiro de reels ou animação a partir do calendário; em seguida ele gera a arte ou o vídeo. Leva alguns minutos (vídeo: até uns 20). Aceita instruções extras. Não funciona em posts aprovados.",
+      description: "Pede (na fila do GitHub) para gerar (ou refazer) com IA o texto de um post, carrossel, roteiro de reels ou animação a partir do calendário; em seguida ele gera a arte ou o vídeo. Leva alguns minutos (vídeo: até uns 20). Aceita instruções extras. Não funciona em posts aprovados.",
       schema: z.object({ data: dataSchema, instrucoes: z.string().optional().describe("Orientações extras, ex.: 'tom mais evangelístico, falar com quem está longe da igreja'") }),
     },
   ),
@@ -120,7 +120,7 @@ const ferramentas = [
     async ({ data }) => conteudo.gerarArte(data),
     {
       name: "gerar_arte",
-      description: "Pede de novo a arte (post/carrossel, no computador do autor) ou o vídeo (animação, no GitHub Actions) a partir do texto atual. Áudios de cena que não mudaram são reaproveitados.",
+      description: "Pede de novo a arte (post/carrossel) ou o vídeo (animação), ambos no GitHub Actions, a partir do texto atual. Áudios de cena que não mudaram são reaproveitados.",
       schema: z.object({ data: dataSchema }),
     },
   ),
@@ -268,7 +268,7 @@ const SISTEMA = (pub: datas.EstadoPublicacao) => `Você é o assistente de conte
 
 Hoje é ${hoje()}. Publicação automática agora: ${pub.pausada ? `PAUSADA desde ${pub.desde?.slice(0, 10)} (motivo: ${pub.motivo || "—"})` : "ATIVA (posts aprovados saem às 19h do dia)"}.
 Dias de postagem: terça, quinta e domingo, mais as datas do Calendário Oficial da IPB. Às quintas o formato é "animacao": um reels animado e narrado com a voz do autor.
-Gerar texto e arte roda no computador do autor; vídeo e narração rodam no GitHub Actions (nuvem), sem depender do PC. As ferramentas só colocam o pedido na fila: diga onde vai rodar e não prometa o resultado na hora.
+Texto, arte, calendário, vídeo e narração rodam no GitHub Actions (nuvem), sem depender do PC do autor; costumam começar em poucos minutos (até uns 15). As ferramentas só colocam o pedido na fila: diga onde vai rodar e não prometa o resultado na hora.
 
 Como trabalhar:
 - Use as ferramentas para consultar e alterar o calendário, gerar textos, editar slides e legendas e gerar artes. Não invente o estado dos posts: consulte.

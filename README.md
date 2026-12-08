@@ -77,17 +77,26 @@ Next.js, Tailwind e shadcn/ui, pensado primeiro para o celular. Código em `pain
 | **Supabase** (Postgres, esquema `painel`) | conta, calendário, posts, aprovações, fila de pedidos, memória do assistente |
 | **Cloudflare R2** (bucket `lourivalpinheiro`) | artes, vídeos e foto; o painel abre por links assinados e temporários |
 | **Vercel** | o painel |
-| **GitHub Actions** | vídeos e narrações dos reels animados, sob demanda (ver acima) |
-| **Seu PC** | IA da rotina, artes e voz local de reserva; o **sincronizador** sobe o que foi gerado, baixa o que você mudou no painel e executa os pedidos da fila |
+| **GitHub Actions** | rotina, pedidos da fila (texto, arte, calendário), vídeos e narrações; guarda os arquivos no repositório |
+| **Seu PC** | opcional: com `EXECUTOR=nuvem` no `.env`, o sincronizador só faz `git pull` para você ter os arquivos |
 
-Pedidos feitos no painel (gerar texto ou arte, mudar o calendário, rodar a rotina) entram numa fila e rodam no PC quando ele estiver ligado; vídeos e narrações rodam no GitHub Actions; a página do post mostra o andamento.
+Pedidos feitos no painel (gerar texto ou arte, mudar o calendário, rodar a rotina) entram numa fila e rodam no GitHub Actions (`.github/workflows/executor.yml`); vídeos e narrações, no `gerar-video.yml`. A página do post mostra o andamento.
+
+### Sem depender do PC
+
+- **`executor.yml`** confere a fila a cada 15 minutos (ou na hora, com `GITHUB_DISPARO_TOKEN` na Vercel) e roda a rotina às terças, quintas e domingos às 7h (Recife). Ele usa o mesmo `sincronizar.mjs` do PC numa cópia do repositório e commita o que mudou em `posts/`, `reels/`, `calendario/` e `pauta.md`.
+- Vídeos, capas e narrações não vão para o git: ficam só no R2, e o GitHub nunca apaga do R2 por não encontrá-los na cópia.
+- Um post só sai do painel pelo GitHub se a pasta for movida para `posts/_arquivo`.
+- **No PC:** `EXECUTOR=nuvem` no `.env` faz a rotina não rodar e o sincronizador só fazer `git pull` a cada 5 minutos. Para voltar ao jeito antigo, tire a variável do `.env` e coloque `EXECUTOR=pc` na Vercel.
+- **Instagram:** não sai do GitHub enquanto `COMPOSIO_API_KEY` não estiver nos segredos do repositório. Hoje a publicação está pausada.
+- Segredos do repositório para o executor: os do vídeo mais `GROQ_API_KEY` e `LLM_MODELOS`.
 
 ### Configurar (uma vez)
 
 1. No `.env` da raiz: `DATABASE_URL` (Supabase, porta 6543) e as chaves do R2 (`R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`; crie em Cloudflare → R2 → Manage API tokens, permissão *Object Read & Write* só no bucket `lourivalpinheiro`).
 2. Banco: `npm --prefix painel run banco -- esquema`.
 3. Variáveis na Vercel (copia do `.env` sem mostrar na tela e publica): `npm --prefix painel run vercel-env`.
-4. Sincronizador sempre ligado: `powershell -ExecutionPolicy Bypass -File painel\scripts\instalar-sincronizador.ps1`.
+4. (Opcional) Sincronizador no PC: `powershell -ExecutionPolicy Bypass -File painel\scripts\instalar-sincronizador.ps1`. Com `EXECUTOR=nuvem` ele só acompanha o GitHub.
 
 Sincronizar na hora, à mão: `npm --prefix painel run sincronizar`. Log em `logs/sincronizar.log`.
 

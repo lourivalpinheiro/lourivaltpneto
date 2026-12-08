@@ -346,7 +346,9 @@ document.fonts.ready.then(() => {{
 
 # ---------------------------------------------------------------- render
 def navegador() -> str:
-    for p in NAVEGADORES:
+    for p in [__import__("os").environ.get("NAVEGADOR", ""), *NAVEGADORES]:  # NAVEGADOR: caminho no GitHub Actions
+        if not p:
+            continue
         if Path(p).exists():
             return p
     sys.exit("Edge ou Chrome não encontrado.")

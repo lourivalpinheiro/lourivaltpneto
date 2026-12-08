@@ -9,8 +9,11 @@
 // Vídeos e narrações vão para o GitHub Actions (scripts/nuvem.mjs); o PC baixa o resultado e só gera aqui
 // se o pedido for marcado para o PC ou ficar mais de 30 minutos parado na fila da nuvem.
 // A partir das 19h (PUBLICAR_HORA), os posts aprovados do dia são publicados no Instagram (scripts/instagram.mjs).
+//
+// Onde roda: com EXECUTOR=nuvem no .env do PC, quem faz tudo isso é o GitHub Actions (.github/workflows/executor.yml),
+// numa cópia do repositório que depois é commitada; o PC vira espelho (só faz git pull). Sem a variável, o PC faz como antes.
 import { createHash } from "node:crypto";
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, unlinkSync, utimesSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { RAIZ, TIPOS, banco, carregarEnv, r2 } from "./_comum.mjs";
@@ -21,6 +24,10 @@ carregarEnv();
 const sql = banco();
 const arm = r2();
 const VIGIAR = process.argv.includes("--vigiar");
+const NA_NUVEM = process.env.GITHUB_ACTIONS === "true"; // rodando no GitHub Actions (executor.yml)
+const ESPELHO = !NA_NUVEM && process.env.EXECUTOR?.trim().toLowerCase() === "nuvem"; // PC só acompanha
+// arquivos que não vão para o git (pesados): no GitHub eles não existem na pasta, mas continuam valendo no R2
+const SO_NO_R2 = (nome) => /\.(mp4|m4a)$/.test(nome) || nome === "capa.png";
 const LOGS = path.join(RAIZ, "logs");
 mkdirSync(LOGS, { recursive: true });
 
@@ -180,7 +187,7 @@ function lerLocal(pasta) {
   const conteudo = bruto ? JSON.parse(bruto) : null;
   const status = conteudo?.status ?? roteiro.slice(0, 200).match(/status:\s*(\w+)/)?.[1] ?? "rascunho";
   const formato = conteudo?.formato ?? (pasta.startsWith("reels/") ? "reels" : "post");
-  return { conteudo, legenda, roteiro, status, formato, hash: sha1(`${bruto}\0${legenda}\0${roteiro}`), temTexto: Boolean(bruto || roteiro) };
+  return { conteudo, legenda, roteiro, status, formato, hash: sha1(`${bruto}\0${legenda}\0${roteiro}`.replace(/\r\n/g, "\n")) /* igual no Windows e no GitHub */, temTexto: Boolean(bruto || roteiro) };
 }
 
 function escreverLocal(pasta, p) {
@@ -193,7 +200,7 @@ function escreverLocal(pasta, p) {
     if (p.status === "aprovado" || p.status === "publicado") c.aprovado_em = p.aprovado_em ?? new Date().toISOString(); else delete c.aprovado_em;
     writeFileSync(path.join(dir, "conteudo.json"), JSON.stringify(c, null, 2), "utf-8");
   }
-  writeFileSync(path.join(dir, "legenda.txt"), p.legenda, "utf-8");
+  writeFileSync(path.join(dir, "legenda.txt"), (p.legenda ?? "").replace(/\r\n/g, "\n"), "utf-8");
 }
 
 let avisoR2 = false;
@@ -259,6 +266,7 @@ async function sincronizarMidias(pasta, atuais) {
     if (velho && velho.chave === chave && velho.tamanho === st.size && velho.mtime === Math.floor(st.mtimeMs)) { lista.push(velho); continue; }
     if (velho?.nuvem) { lista.push(velho); continue; } // ainda não desceu da nuvem: a cópia de lá vale
     const corpo = readFileSync(path.join(dir, nome));
+    if (velho && velho.chave === chave && velho.tamanho === st.size && velho.versao === sha1(corpo).slice(0, 10)) { lista.push(velho); continue; }
     await arm.enviar(chave, corpo, TIPOS[path.extname(nome)]);
     if (velho && velho.chave !== chave) await arm.apagar(velho.chave).catch(() => {}); // pasta remarcada: some a cópia antiga
     lista.push({ nome, chave, tamanho: st.size, mtime: Math.floor(st.mtimeMs), versao: sha1(corpo).slice(0, 10), ...infoLocal(dir, nome) });
@@ -268,20 +276,31 @@ async function sincronizarMidias(pasta, atuais) {
   for (const m of atuais) {
     if (locais.includes(m.nome)) continue;
     if (m.nuvem) { lista.push(m); continue; } // nunca apaga o que a nuvem gerou e o PC ainda não baixou
+    if (NA_NUVEM && SO_NO_R2(m.nome)) { lista.push(m); continue; } // vídeo, capa e narração não vêm no checkout
     await arm.apagar(m.chave).catch(() => {}); mudou = true;
   }
   return mudou ? lista : null;
 }
 
+// No GitHub, a pasta vem do último commit. Se o banco for mais novo que esse commit (um envio ao git que falhou,
+// por exemplo), o banco vale: assim uma aprovação ou edição sua nunca é desfeita por uma cópia velha.
+const git = (...args) => { try { return execFileSync("git", args, { cwd: RAIZ, encoding: "utf-8" }); } catch { return ""; } };
+function bancoMaisNovo(pasta, row) {
+  if (!NA_NUVEM || !row || row.pasta !== pasta || !row.atualizado_em) return false;
+  if (git("status", "--porcelain", "--", pasta).trim()) return false; // mudou nesta rodada (rotina ou pedido): o arquivo vale
+  const commit = Number(git("log", "-1", "--format=%ct", "--", pasta).trim()) * 1000;
+  return Boolean(commit) && commit < new Date(row.atualizado_em).getTime();
+}
+
 async function sincronizarPosts() {
   const locais = pastasLocais();
-  const banco = new Map((await sql`select data::text, pasta, formato, status, conteudo, legenda, roteiro, midias, hash_local, pendente_local, aprovado_em from painel.posts`).map((r) => [r.data, r]));
+  const banco = new Map((await sql`select data::text, pasta, formato, status, conteudo, legenda, roteiro, midias, hash_local, pendente_local, aprovado_em, atualizado_em from painel.posts`).map((r) => [r.data, r]));
   let subiu = 0, desceu = 0;
   for (const [data, pasta] of locais) {
     let row = banco.get(data);
     let local = lerLocal(pasta);
     if (!local.temTexto) continue;
-    if (row?.pendente_local && row.pasta === pasta) {
+    if ((row?.pendente_local && row.pasta === pasta) || (row && row.hash_local !== local.hash && bancoMaisNovo(pasta, row))) {
       escreverLocal(pasta, row);               // o que mudou no painel vale
       local = lerLocal(pasta);
       await sql`update painel.posts set hash_local = ${local.hash}, pendente_local = false where data = ${data}`;
@@ -298,7 +317,7 @@ async function sincronizarPosts() {
       subiu++;
     }
     let atuais = row?.midias ?? [];
-    const descidas = await descerDaNuvem(pasta, atuais);
+    const descidas = NA_NUVEM ? null : await descerDaNuvem(pasta, atuais); // no GitHub os vídeos ficam só no R2
     if (descidas) {
       // só grava se a nuvem não mexeu nas mídias enquanto baixava (senão a próxima volta resolve)
       await sql`update painel.posts set midias = ${sql.json(descidas)}, atualizado_em = now()
@@ -312,6 +331,11 @@ async function sincronizarPosts() {
   // pastas que sumiram do PC (apagadas ou movidas para posts/_arquivo)
   for (const [data, row] of banco) {
     if (!locais.has(data)) {
+      // no GitHub, só remove se a pasta foi arquivada de propósito (posts/_arquivo); pasta que não chegou ao git fica
+      if (NA_NUVEM && !existsSync(path.join(RAIZ, "posts", "_arquivo", path.basename(row.pasta)))) {
+        log(`  ${row.pasta} não está no repositório; mantido no painel`);
+        continue;
+      }
       for (const m of row.midias ?? []) await arm?.apagar(m.chave).catch(() => {});
       await sql`delete from painel.posts where data = ${data}`;
       log(`  removido do painel: ${row.pasta}`);
@@ -388,8 +412,11 @@ async function processarPedidos() {
     const [t] = await sql`
       update painel.tarefas set status = 'rodando', iniciado_em = now()
       where id = (select id from painel.tarefas where status = 'pendente' and tipo <> 'remarcar'
-        -- pedidos da nuvem (GitHub Actions) só caem aqui se ficarem 30 min sem ninguém pegar
-        and (coalesce(args->>'onde', 'pc') <> 'nuvem' or criado_em < now() - interval '30 minutes')
+        and (${NA_NUVEM}
+          -- no GitHub: tudo, menos vídeo e narração (ficam com o gerar-video.yml)
+          and tipo not in ('gerar_video', 'gerar_audio')
+          -- no PC: pedidos da nuvem só caem aqui se ficarem 30 min sem ninguém pegar
+          or not ${NA_NUVEM} and (coalesce(args->>'onde', 'pc') <> 'nuvem' or criado_em < now() - interval '30 minutes'))
         order by id limit 1 for update skip locked)
       returning id::int, tipo, data::text, args`;
     if (!t) return feitos;
@@ -412,6 +439,26 @@ async function ciclo(completo) {
     await publicarDoDia(log); // posts aprovados de hoje saem no Instagram a partir das 19h
   }
   await enviarAvisos(sql, log); // "ficou pronto" no celular (pedidos concluídos aqui, na nuvem ou publicação)
+}
+
+// PC em modo espelho: o GitHub faz o trabalho; aqui só trazemos os arquivos que ele commitou
+function puxarDoGit() {
+  return new Promise((ok) => {
+    const p = spawn("git", ["pull", "--ff-only", "--quiet"], { cwd: RAIZ, windowsHide: true });
+    let saida = "";
+    p.stderr.on("data", (d) => (saida += d));
+    p.on("close", (c) => { if (c !== 0) log(`git pull não foi possível (${saida.trim().split("\n").at(-1) || c}); tento de novo depois`); ok(); });
+    p.on("error", () => ok());
+  });
+}
+if (ESPELHO) {
+  log("EXECUTOR=nuvem: pedidos, rotina e sincronização rodam no GitHub Actions; o PC só acompanha (git pull)");
+  await sql.end();
+  for (;;) {
+    await puxarDoGit();
+    if (!VIGIAR) process.exit(0);
+    await new Promise((r) => setTimeout(r, 5 * 60000));
+  }
 }
 
 // remarcação interrompida volta para a fila (o banco já está com as datas novas; o PC precisa terminar)

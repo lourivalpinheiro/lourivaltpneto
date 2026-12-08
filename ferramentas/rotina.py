@@ -172,6 +172,9 @@ def main() -> None:
     a = ap.parse_args()
 
     llm.carregar_env()
+    if os.environ.get("EXECUTOR", "").strip().lower() == "nuvem" and os.environ.get("GITHUB_ACTIONS") != "true":
+        log("rotina: quem roda agora é o GitHub Actions (EXECUTOR=nuvem no .env); nada a fazer no PC")
+        return
     hoje = date.fromisoformat(a.hoje) if a.hoje else date.today()
     lim_texto = date.fromisoformat(a.ate) if a.ate else hoje + timedelta(days=a.dias_texto)
     lim_arte = hoje + timedelta(days=a.dias_arte)

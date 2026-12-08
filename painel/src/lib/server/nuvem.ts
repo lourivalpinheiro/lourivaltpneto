@@ -11,16 +11,23 @@ import "server-only";
 
 export const ondeGerarVideo = (): "nuvem" | "pc" => (process.env.VIDEO_ONDE?.trim().toLowerCase() === "pc" ? "pc" : "nuvem");
 
-/** Avisa o GitHub para rodar o workflow agora. Devolve false se não houver token ou se o GitHub recusar. */
-export async function dispararNuvem(tarefa: number): Promise<boolean> {
+/** Avisa o GitHub para rodar o vídeo/narração agora. Devolve false se não houver token ou se o GitHub recusar. */
+export const dispararNuvem = (tarefa: number) => dispararWorkflow("gerar-video.yml", { tarefa: String(tarefa) });
+
+/** Os outros pedidos (texto, arte, calendário, rotina) também rodam no GitHub (.github/workflows/executor.yml),
+ * a não ser que EXECUTOR=pc na Vercel devolva esse trabalho ao computador do autor. */
+export const ondeExecutar = (): "nuvem" | "pc" => (process.env.EXECUTOR?.trim().toLowerCase() === "pc" ? "pc" : "nuvem");
+export const dispararExecutor = () => dispararWorkflow("executor.yml", {});
+
+async function dispararWorkflow(arquivo: string, inputs: Record<string, string>): Promise<boolean> {
   const token = process.env.GITHUB_DISPARO_TOKEN?.trim();
   if (!token) return false;
   const repo = process.env.GITHUB_REPO?.trim() || "lourivalpinheiro/lourivaltpneto";
   try {
-    const r = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/gerar-video.yml/dispatches`, {
+    const r = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/${arquivo}/dispatches`, {
       method: "POST",
       headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
-      body: JSON.stringify({ ref: "main", inputs: { tarefa: String(tarefa) } }),
+      body: JSON.stringify({ ref: "main", inputs }),
       signal: AbortSignal.timeout(8000),
       cache: "no-store",
     });

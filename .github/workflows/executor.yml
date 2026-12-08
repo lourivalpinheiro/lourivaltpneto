@@ -1,0 +1,111 @@
+# Faz no GitHub o que antes dependia do PC ligado:
+#   - os pedidos do painel e do assistente: gerar texto, gerar arte, mudar ou remarcar o calendário, rodar a rotina;
+#   - a rotina de terça, quinta e domingo às 7h (Recife): textos dos próximos 14 dias, artes dos próximos 7, pauta.md;
+#   - descer para os arquivos o que você mudou no painel (aprovar, legenda, slides) e subir as artes para o R2.
+# Quem trabalha é o mesmo painel/scripts/sincronizar.mjs do PC, rodando numa cópia do repositório; no fim, o que
+# mudou em posts/, reels/, calendario/ e pauta.md é commitado aqui. Vídeos e narrações continuam no gerar-video.yml.
+#
+# Disparo: o painel chama este workflow na hora (GITHUB_DISPARO_TOKEN na Vercel). Sem isso, a fila é conferida
+# a cada 15 minutos. No PC, EXECUTOR=nuvem no .env faz o sincronizador só acompanhar (git pull).
+#
+# Segredos do repositório: DATABASE_URL, R2_ENDPOINT, R2_BUCKET, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY,
+# GEMINI_API_KEY, GROQ_API_KEY, LLM_MODELOS, VAPID_PUBLIC_KEY e VAPID_PRIVATE_KEY.
+# Publicar no Instagram não acontece aqui: sem COMPOSIO_API_KEY nos segredos, essa etapa é pulada.
+# Os logs deste repositório são públicos: os scripts não imprimem textos dos posts nem segredos.
+name: Pedidos e rotina
+
+on:
+  workflow_dispatch:
+    inputs:
+      rotina:
+        description: "Rodar a rotina completa (textos dos próximos 14 dias, artes, pauta)"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "2,17,32,47 * * * *" # confere a fila
+    - cron: "0 10 * * 0,2,4"     # rotina: terça, quinta e domingo às 7h em Recife
+
+permissions:
+  contents: write
+
+concurrency:
+  group: executor
+  cancel-in-progress: false
+
+env:
+  TZ: America/Recife
+
+jobs:
+  conferir:
+    name: Conferir a fila
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      trabalho: ${{ steps.fila.outputs.trabalho }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: painel/scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Dependências
+        run: npm install --no-save --no-package-lock --no-audit --no-fund --prefix "$GITHUB_WORKSPACE" postgres@4.2.0
+      - id: fila
+        name: Há pedidos ou edições?
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: node painel/scripts/conferir-fila.mjs
+
+  executar:
+    name: Executar
+    needs: conferir
+    if: needs.conferir.outputs.trabalho != '0' || github.event_name == 'workflow_dispatch' || github.event.schedule == '0 10 * * 0,2,4'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      LLM_MODELOS: ${{ secrets.LLM_MODELOS }}
+      VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+      VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+      ROTINA: ${{ github.event.schedule == '0 10 * * 0,2,4' || github.event.inputs.rotina == 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Navegador para as artes
+        run: |
+          # Ubuntu 24.04 bloqueia o sandbox do Chrome sem isto
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          echo "NAVEGADOR=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - name: Dependências
+        run: npm install --no-save --no-package-lock --no-audit --no-fund --prefix "$GITHUB_WORKSPACE" postgres@4.2.0 aws4fetch@1.0.20 web-push@3.6.7
+      - name: Pedidos e edições do painel
+        run: node painel/scripts/sincronizar.mjs
+      - name: Rotina
+        if: env.ROTINA == 'true'
+        run: |
+          python ferramentas/rotina.py || echo "::warning::a rotina terminou com erro em alguma data (veja o pauta.md e o painel)"
+          node painel/scripts/sincronizar.mjs
+      - name: Guardar no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A posts reels calendario pauta.md
+          if git diff --cached --quiet; then echo "Nada mudou nos arquivos."; exit 0; fi
+          git commit -q -m "Nuvem: pedidos e rotina ($(date +%d/%m\ %H:%M))"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase -q && git push -q; then echo "Arquivos guardados."; exit 0; fi
+            sleep $((i * 5))
+          done
+          echo "::error::não consegui guardar os arquivos no repositório"; exit 1

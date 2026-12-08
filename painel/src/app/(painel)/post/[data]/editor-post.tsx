@@ -45,7 +45,7 @@ export function EditorPost({ post }: { post: Detalhe }) {
   const naFila = post.tarefas.filter((t) => t.status === "pendente" || t.status === "rodando");
   const comErro = post.tarefas.find((t) => t.status === "erro");
 
-  // enquanto o computador trabalha num pedido, a página se atualiza sozinha
+  // enquanto um pedido está na fila ou rodando, a página se atualiza sozinha
   useEffect(() => {
     if (!naFila.length) return;
     const id = setInterval(() => router.refresh(), 10000);
@@ -125,7 +125,7 @@ export function EditorPost({ post }: { post: Detalhe }) {
         <div key={t.id} className="flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 dark:border-amber-900 dark:bg-amber-950/40 p-3 text-sm text-amber-950 dark:text-amber-100">
           {t.status === "rodando" ? <LoaderCircle className="mt-0.5 size-4 shrink-0 animate-spin" /> : <Clock className="mt-0.5 size-4 shrink-0" />}
           <p>
-            <b>{NOME_TAREFA[t.tipo] ?? t.tipo}</b>: {t.status === "rodando" ? "seu computador está trabalhando nisso agora" : "na fila; seu computador faz assim que estiver ligado"}
+            <b>{NOME_TAREFA[t.tipo] ?? t.tipo}</b>: {t.status === "rodando" ? "sendo feito agora" : "na fila; começa em poucos minutos"}
             {" "}(pedido em {t.criadoEm}). Esta página se atualiza sozinha.
           </p>
         </div>
