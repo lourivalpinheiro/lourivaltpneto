@@ -3,6 +3,7 @@
     python ferramentas/gerar_video.py posts/2026-12-10_para-que-voce-existe
     python ferramentas/gerar_video.py PASTA --so-audio     só a narração (narracao.m4a), para ouvir antes
     python ferramentas/gerar_video.py PASTA --chaves       lista os áudios de cena que a geração vai usar
+    python ferramentas/gerar_video.py PASTA --limpeza      tira estalos e chiado das pausas (ou VOZ_LIMPEZA=1)
 
 Etapas: narração de cada cena (voz clonada com o Chatterbox no Hugging Face; se não der, voz do Gemini),
 linha do tempo, trilha de voz, render quadro a quadro (ferramentas/animacao) e capa.
@@ -26,6 +27,7 @@ import subprocess
 import sys
 import urllib.request
 import wave
+from array import array
 from datetime import datetime
 from pathlib import Path
 
@@ -186,6 +188,95 @@ def narrar(cenas: list[dict], aj: dict, pasta: Path, log) -> tuple[list[Path], s
     raise RuntimeError("Nenhuma voz funcionou. " + " | ".join(erros))
 
 
+# ---------- limpeza (opção --limpeza ou VOZ_LIMPEZA=1) ----------
+# Tira os barulhos das pausas sem mexer no cache de voz (vale para áudios de cena já narrados):
+#  - corta os 50 ms que o silenceremove do padronizar() deixa em cada ponta; ali fica uma emenda com um
+#    salto de amostra (estalo) logo antes e logo depois da pausa entre as cenas;
+#  - portão suave nos silêncios: o chiado do modelo nas vírgulas e o resto de respiração no fim das frases
+#    descem 30 dB, com rampas de 5 ms (abre) e 40 ms (fecha), sem corte seco;
+#  - fade de 10 ms na entrada e 30 ms na saída de cada cena e de cada frase (o falar.py junta as frases com zeros);
+#  - mesmo volume de fala em todas as cenas;
+#  - loudnorm em duas passagens (ganho fixo): o automático "sobe" o chiado das pausas.
+def limpeza_ligada() -> bool:
+    return os.environ.get("VOZ_LIMPEZA", "").strip().lower() in ("1", "sim", "true")
+
+
+def limpar_cena(origem: Path, destino: Path, alvo_db: float = -18.0) -> None:
+    with wave.open(str(origem)) as f:
+        sr, a = f.getframerate(), array("h", f.readframes(f.getnframes()))
+    m = int(0.052 * sr)
+    if len(a) > 8 * m:
+        a = a[m:-m]
+    q = int(0.01 * sr)
+    niv = [math.sqrt(sum(s * s for s in a[i:i + q]) / max(1, len(a[i:i + q]))) for i in range(0, len(a), q)]
+    p90 = sorted(niv)[int(0.9 * (len(niv) - 1))]
+    limiar = max(p90 * 10 ** (-38 / 20), 32768 * 10 ** (-52 / 20))
+    acima = [n > limiar for n in niv]
+    # estalo isolado do modelo (comum no começo das frases): até 30 ms acima do limiar, sem fala a 150 ms
+    k = 0
+    while k < len(acima):
+        if acima[k]:
+            j = k
+            while j < len(acima) and acima[j]:
+                j += 1
+            if j - k <= 3 and not any(acima[max(0, k - 15):k]) and not any(acima[j:j + 15]):
+                acima[k:j] = [False] * (j - k)
+            k = j
+        else:
+            k += 1
+    # aberto se há fala entre 100 ms antes e 10 ms depois deste quadro (segura o fim das palavras, antecipa o começo);
+    # fechado abaixa 30 dB em vez de zerar: o chiado some, e a fala fraca entre sílabas não fica picotada
+    alvo = [1.0 if any(acima[max(0, k - 10):k + 2]) else 0.03 for k in range(len(acima))]
+    fala = [n for n, ab in zip(niv, alvo) if ab == 1.0]
+    rms = math.sqrt(sum(n * n for n in fala) / len(fala)) if fala else 0.0
+    pico = max((abs(s) for s in a), default=0)
+    ganho = 1.0
+    if rms > 0:
+        ganho = min(32768 * 10 ** (alvo_db / 20) / rms, 0.97 * 32767 / max(pico, 1))
+    sobe, desce = 1 / (0.005 * sr), 1 / (0.04 * sr)
+    ent, sai = int(0.01 * sr), int(0.03 * sr)
+    n = len(a)
+    # emendas entre frases (o falar.py junta as frases com zeros): fade antes e depois de cada trecho de zeros
+    fade = [1.0] * n
+    i = 0
+    while i < n:
+        if a[i] == 0:
+            j = i
+            while j < n and a[j] == 0:
+                j += 1
+            if j - i >= int(0.1 * sr) and 0 < i and j < n:
+                for k in range(1, sai + 1):
+                    if i - k >= 0:
+                        fade[i - k] = min(fade[i - k], (k - 1) / sai)
+                for k in range(ent):
+                    if j + k < n:
+                        fade[j + k] = min(fade[j + k], k / ent)
+            i = j
+        else:
+            i += 1
+    g, out = 0.0, array("h", bytes(2 * n))
+    for i in range(n):
+        t = alvo[i // q]
+        g = min(t, g + sobe) if t > g else max(t, g - desce)
+        v = a[i] * g * ganho * fade[i]
+        if i < ent:
+            v *= i / ent
+        elif i >= n - sai:
+            v *= (n - 1 - i) / sai
+        out[i] = max(-32768, min(32767, int(round(v))))
+    with wave.open(str(destino), "wb") as f:
+        f.setnchannels(1); f.setsampwidth(2); f.setframerate(sr); f.writeframes(out.tobytes())
+
+
+def _loudnorm_fixo(arq: Path, antes: str, alvo: str) -> str:
+    """Primeira passagem do loudnorm: mede e devolve o filtro com ganho fixo (linear) para a segunda."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(arq), "-af", f"{antes},loudnorm={alvo}:print_format=json",
+                        "-f", "null", "-"], capture_output=True, check=True, encoding="utf-8", errors="replace")
+    j = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
+    return (f"loudnorm={alvo}:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}"
+            f":measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
+
+
 # ---------- montagem ----------
 def linha_do_tempo(d: dict, duracoes: list[float], data: str) -> dict:
     desloc = int(hashlib.md5(data.encode()).hexdigest(), 16) % len(TEMAS)
@@ -207,7 +298,7 @@ def linha_do_tempo(d: dict, duracoes: list[float], data: str) -> dict:
     return {"cenas": cenas, "perfil": PERFIL}
 
 
-def trilha_de_voz(linha: dict, wavs: list[Path], destino: Path) -> None:
+def trilha_de_voz(linha: dict, wavs: list[Path], destino: Path, limpeza: bool = False) -> None:
     total = int(math.ceil(linha["cenas"][-1]["fim"] * TAXA))
     buf = bytearray(total * 2)
     for c, w in zip(linha["cenas"], wavs):
@@ -218,13 +309,15 @@ def trilha_de_voz(linha: dict, wavs: list[Path], destino: Path) -> None:
     bruto = destino.with_name("voz_bruta.wav")
     with wave.open(str(bruto), "wb") as f:
         f.setnchannels(1); f.setsampwidth(2); f.setframerate(TAXA); f.writeframes(bytes(buf))
-    ffmpeg("-i", str(bruto), "-af", "highpass=f=60,acompressor=threshold=-20dB:ratio=2.5:attack=5:release=120,loudnorm=I=-15:TP=-1.5:LRA=9",
-           "-ar", "48000", "-ac", "2", str(destino))
+    antes, alvo = "highpass=f=60,acompressor=threshold=-20dB:ratio=2.5:attack=5:release=120", "I=-15:TP=-1.5:LRA=9"
+    norma = _loudnorm_fixo(bruto, antes, alvo) if limpeza else f"loudnorm={alvo}"
+    ffmpeg("-i", str(bruto), "-af", f"{antes},{norma}", "-ar", "48000", "-ac", "2", str(destino))
 
 
-def gerar(pasta: Path, log=print, so_audio: bool = False) -> Path:
+def gerar(pasta: Path, log=print, so_audio: bool = False, limpeza: bool | None = None) -> Path:
     pasta = Path(pasta)
     llm.carregar_env()
+    limpeza = limpeza_ligada() if limpeza is None else limpeza
     d = json.loads((pasta / "conteudo.json").read_text(encoding="utf-8"))
     if d.get("formato") != "animacao":
         raise ValueError(f"{pasta.name} não é do formato animacao")
@@ -235,11 +328,19 @@ def gerar(pasta: Path, log=print, so_audio: bool = False) -> Path:
     wavs, motor = narrar(d["cenas"], aj, tmp, log)
     if motor == "gemini" and aj["motor"] != "gemini":
         log("  AVISO: a voz clonada não funcionou; este áudio usa a voz de reserva do Gemini")
+    if limpeza:  # cópias limpas, fora do cache: o cache de voz continua igual
+        limpos = tmp / "limpo"
+        limpos.mkdir(exist_ok=True)
+        for w in wavs:
+            limpar_cena(w, limpos / w.name)
+        wavs = [limpos / w.name for w in wavs]
     linha = linha_do_tempo(d, [duracao(w) for w in wavs], d["data"])
     (tmp / "linha.json").write_text(json.dumps(linha, ensure_ascii=False, indent=1), encoding="utf-8")
-    trilha_de_voz(linha, wavs, tmp / "narracao.wav")
+    trilha_de_voz(linha, wavs, tmp / "narracao.wav", limpeza)
     info = {"gerado_em": datetime.now().isoformat(timespec="seconds"), "voz": motor, "ajustes": aj,
             "duracao": linha["cenas"][-1]["fim"], "cenas": len(d["cenas"])}
+    if limpeza:
+        info["limpeza"] = True
 
     if so_audio:
         ffmpeg("-i", str(tmp / "narracao.wav"), "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(pasta / "narracao.m4a"))
@@ -266,8 +367,9 @@ if __name__ == "__main__":
     ap.add_argument("pasta")
     ap.add_argument("--so-audio", action="store_true", help="só a narração (narracao.m4a)")
     ap.add_argument("--chaves", action="store_true", help="lista os áudios de cena usados (JSON)")
+    ap.add_argument("--limpeza", action="store_true", help="tira estalos e chiado das pausas (o mesmo que VOZ_LIMPEZA=1)")
     a = ap.parse_args()
     if a.chaves:
         print(json.dumps(chaves(Path(a.pasta))))
     else:
-        print(gerar(Path(a.pasta), so_audio=a.so_audio))
+        print(gerar(Path(a.pasta), so_audio=a.so_audio, limpeza=True if a.limpeza else None))
