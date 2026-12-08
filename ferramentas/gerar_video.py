@@ -1,10 +1,18 @@
 """Gera o reels animado de um post do formato "animacao".
 
     python ferramentas/gerar_video.py posts/2026-12-10_para-que-voce-existe
+    python ferramentas/gerar_video.py PASTA --so-audio     só a narração (narracao.m4a), para ouvir antes
+    python ferramentas/gerar_video.py PASTA --chaves       lista os áudios de cena que a geração vai usar
 
 Etapas: narração de cada cena (voz clonada com o Chatterbox no Hugging Face; se não der, voz do Gemini),
 linha do tempo, trilha de voz, render quadro a quadro (ferramentas/animacao) e capa.
 Saída na pasta do post: video.mp4, capa.png e video.json (informações da última geração).
+Roda no PC (sincronizador/rotina) e no GitHub Actions (painel/scripts/nuvem.mjs).
+
+Ajustes de voz no conteudo.json (o assistente do painel muda estes campos):
+  "voz": {"motor": "clone" | "gemini", "expressividade": 0.25–0.9, "velocidade": 0.8–1.25}
+  cenas[i].pronuncia  texto falado no lugar da narração (a legenda continua mostrando a narração)
+  cenas[i].tomada     número da tomada: mudar refaz só o áudio daquela cena
 Só biblioteca padrão: roda com o Python do sistema, como o resto da rotina.
 """
 import argparse
@@ -27,9 +35,11 @@ import llm  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 ANIM = RAIZ / "ferramentas" / "animacao"
-VOZ_PY = RAIZ / "voz" / ".venv" / "Scripts" / "python.exe"
+# Python com o Chatterbox: o voz/.venv no PC; na nuvem, VOZ_PYTHON aponta para o Python do runner
+VOZ_PY = Path(os.environ.get("VOZ_PYTHON") or (RAIZ / "voz" / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")))
 FALAR = RAIZ / "voz" / "falar.py"
-REFERENCIA = RAIZ / "privado" / "voz" / "referencia.wav"
+REFERENCIA = Path(os.environ.get("VOZ_REFERENCIA") or (RAIZ / "privado" / "voz" / "referencia.wav"))
+EXAG_PADRAO, SEMENTE_PADRAO = 0.45, 7
 TEMAS = ["creme", "verde", "ocre", "ceu", "carvao", "rosa", "lilas"]
 TAXA = 24000
 PERFIL = "@lourivaltpneto"
@@ -44,19 +54,21 @@ def duracao(arq: Path) -> float:
         return w.getnframes() / w.getframerate()
 
 
-def padronizar(origem: Path, destino: Path) -> None:
-    """24 kHz mono 16 bits, sem silêncio no começo e no fim."""
+def padronizar(origem: Path, destino: Path, velocidade: float = 1.0) -> None:
+    """24 kHz mono 16 bits, sem silêncio no começo e no fim; velocidade muda o ritmo sem mudar o tom."""
     corte = "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05"
-    ffmpeg("-i", str(origem), "-af", f"{corte},areverse,{corte},areverse", "-ac", "1", "-ar", str(TAXA),
+    ritmo = f",atempo={velocidade:.3f}" if abs(velocidade - 1) > 0.001 else ""
+    ffmpeg("-i", str(origem), "-af", f"{corte},areverse,{corte},areverse{ritmo}", "-ac", "1", "-ar", str(TAXA),
            "-sample_fmt", "s16", str(destino))
 
 
 # ---------- vozes ----------
-def ordem_dos_motores() -> list[str]:
+def ordem_dos_motores(preferida: str = "") -> list[str]:
     """VOZ_MOTOR no .env: space (padrão), local ou gemini.
     space: voz clonada no Hugging Face; quando a cota grátis acaba, o PC termina as cenas que faltam
-    (mesmo modelo, mesma voz). local: só o PC (lento). A voz do Gemini é sempre a última reserva."""
-    pedido = os.environ.get("VOZ_MOTOR", "space").strip().lower()
+    (mesmo modelo, mesma voz). local: só o PC (lento). A voz do Gemini é sempre a última reserva.
+    preferida ("gemini") vem do conteudo.json e vale mais que o .env."""
+    pedido = "gemini" if preferida == "gemini" else os.environ.get("VOZ_MOTOR", "space").strip().lower()
     clone_ok = VOZ_PY.exists() and FALAR.exists() and REFERENCIA.exists()
     if pedido == "local" and clone_ok:
         return ["local", "gemini"]
@@ -67,7 +79,8 @@ def ordem_dos_motores() -> list[str]:
 
 def narrar_clone(pedidos: list[dict], motor: str, log) -> None:
     arq = pedidos[0]["saida"].parent / "pedidos.json"
-    arq.write_text(json.dumps([{"texto": p["texto"], "saida": str(p["bruto"])} for p in pedidos], ensure_ascii=False), encoding="utf-8")
+    arq.write_text(json.dumps([{"texto": p["texto"], "saida": str(p["bruto"]), "exageracao": p["exageracao"], "semente": p["semente"]}
+                               for p in pedidos], ensure_ascii=False), encoding="utf-8")
     onde = "no Hugging Face" if motor == "space" else "no processador (pode levar meia hora)"
     log(f"  narrando {len(pedidos)} cena(s) com a voz clonada {onde}…")
     subprocess.run([str(VOZ_PY), str(FALAR), "--motor", motor, "--ref", str(REFERENCIA), "--entrada", str(arq)],
@@ -100,19 +113,61 @@ def narrar_gemini(texto: str, destino: Path) -> None:
     raise RuntimeError(f"Voz do Gemini falhou: {ultimo}")
 
 
-def narrar(textos: list[str], pasta: Path, log) -> tuple[list[Path], str]:
+def ajustes_de_voz(d: dict) -> dict:
+    """Lê e limita os ajustes de voz do conteudo.json."""
+    v = d.get("voz") if isinstance(d.get("voz"), dict) else {}
+    lim = lambda x, a, b, p: min(b, max(a, float(x))) if isinstance(x, (int, float)) else p  # noqa: E731
+    return {"motor": "gemini" if v.get("motor") == "gemini" else "clone",
+            "expressividade": round(lim(v.get("expressividade"), 0.25, 0.9, EXAG_PADRAO), 2),
+            "velocidade": round(lim(v.get("velocidade"), 0.8, 1.25, 1.0), 2)}
+
+
+def _id_referencia() -> str:
+    """Identifica a amostra da voz pelo conteúdo (igual no PC e na nuvem)."""
+    return hashlib.sha1(REFERENCIA.read_bytes()).hexdigest()[:12] if REFERENCIA.exists() else ""
+
+
+def _itens(cenas: list[dict], voz: str, aj: dict, cache: Path) -> list[dict]:
+    ref = _id_referencia() if voz == "clone" else ""
+    antigo = str(REFERENCIA.stat().st_mtime) if REFERENCIA.exists() else ""
+    itens = []
+    for c in cenas:
+        texto = (c.get("pronuncia") or c["narracao"]).strip()
+        tomada = int(c.get("tomada") or 0)
+        exag, semente = aj["expressividade"], SEMENTE_PADRAO + tomada
+        partes = [voz, ref, texto]
+        if (exag, tomada, aj["velocidade"]) != (EXAG_PADRAO, 0, 1.0):
+            partes += [f"e{exag}", f"t{tomada}", f"v{aj['velocidade']}"]
+        chave = hashlib.sha1("|".join(partes).encode()).hexdigest()[:16]
+        # cache de antes (chave pela data da amostra): aproveita em vez de narrar de novo
+        legado = hashlib.sha1(f"{voz}|{antigo}|{texto}".encode()).hexdigest()[:16] if len(partes) == 3 else ""
+        itens.append({"texto": texto, "saida": cache / f"{chave}.wav", "bruto": cache / f"{chave}_bruto.wav",
+                      "legado": cache / f"{legado}.wav" if legado else None, "exageracao": exag, "semente": semente})
+    return itens
+
+
+def chaves(pasta: Path) -> list[str]:
+    """Nomes dos áudios de cena (no cache) que a geração usaria, para a nuvem baixar os que já existem."""
+    d = json.loads((pasta / "conteudo.json").read_text(encoding="utf-8"))
+    aj = ajustes_de_voz(d)
+    nomes = []
+    for voz in ("clone", "gemini"):
+        nomes += [i["saida"].name for i in _itens(d["cenas"], voz, aj, Path("."))]
+    return nomes
+
+
+def narrar(cenas: list[dict], aj: dict, pasta: Path, log) -> tuple[list[Path], str]:
     """Narra todas as cenas com a mesma voz. Se um motor falhar, o vídeo inteiro passa para o próximo
     (nunca mistura a voz clonada com a do Gemini). Devolve os WAVs e "clone" ou "gemini"."""
     cache = pasta / "voz"
     cache.mkdir(parents=True, exist_ok=True)
-    ref = str(REFERENCIA.stat().st_mtime) if REFERENCIA.exists() else ""
     erros = []
-    for motor in ordem_dos_motores():
+    for motor in ordem_dos_motores(aj["motor"]):
         voz = "gemini" if motor == "gemini" else "clone"  # Space e PC dão a mesma voz: dividem o cache
-        itens = []
-        for t in textos:
-            chave = hashlib.sha1(f"{voz}|{ref}|{t}".encode()).hexdigest()[:16]
-            itens.append({"texto": t, "saida": cache / f"{chave}.wav", "bruto": cache / f"{chave}_bruto.wav"})
+        itens = _itens(cenas, voz, aj, cache)
+        for i in itens:
+            if not i["saida"].exists() and i["legado"] and i["legado"].exists():
+                i["legado"].rename(i["saida"])
         faltam = [i for i in itens if not i["saida"].exists()]
         try:
             if faltam and voz == "clone":
@@ -120,8 +175,10 @@ def narrar(textos: list[str], pasta: Path, log) -> tuple[list[Path], str]:
             for i in faltam:
                 if voz == "gemini" and not i["bruto"].exists():
                     narrar_gemini(i["texto"], i["bruto"])
-                padronizar(i["bruto"], i["saida"])
+                padronizar(i["bruto"], i["saida"], aj["velocidade"])
                 i["bruto"].unlink(missing_ok=True)
+            if faltam:
+                log(f"  {len(faltam)} cena(s) narrada(s), {len(itens) - len(faltam)} reaproveitada(s)")
             return [i["saida"] for i in itens], voz
         except Exception as e:
             erros.append(f"{motor}: {e}")
@@ -165,7 +222,7 @@ def trilha_de_voz(linha: dict, wavs: list[Path], destino: Path) -> None:
            "-ar", "48000", "-ac", "2", str(destino))
 
 
-def gerar(pasta: Path, log=print) -> Path:
+def gerar(pasta: Path, log=print, so_audio: bool = False) -> Path:
     pasta = Path(pasta)
     llm.carregar_env()
     d = json.loads((pasta / "conteudo.json").read_text(encoding="utf-8"))
@@ -173,11 +230,21 @@ def gerar(pasta: Path, log=print) -> Path:
         raise ValueError(f"{pasta.name} não é do formato animacao")
     tmp = pasta / ".html" / "video"
     tmp.mkdir(parents=True, exist_ok=True)
+    aj = ajustes_de_voz(d)
 
-    wavs, motor = narrar([c["narracao"] for c in d["cenas"]], tmp, log)
+    wavs, motor = narrar(d["cenas"], aj, tmp, log)
+    if motor == "gemini" and aj["motor"] != "gemini":
+        log("  AVISO: a voz clonada não funcionou; este áudio usa a voz de reserva do Gemini")
     linha = linha_do_tempo(d, [duracao(w) for w in wavs], d["data"])
     (tmp / "linha.json").write_text(json.dumps(linha, ensure_ascii=False, indent=1), encoding="utf-8")
     trilha_de_voz(linha, wavs, tmp / "narracao.wav")
+    info = {"gerado_em": datetime.now().isoformat(timespec="seconds"), "voz": motor, "ajustes": aj,
+            "duracao": linha["cenas"][-1]["fim"], "cenas": len(d["cenas"])}
+
+    if so_audio:
+        ffmpeg("-i", str(tmp / "narracao.wav"), "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(pasta / "narracao.m4a"))
+        (tmp / "narracao.json").write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8")
+        return pasta / "narracao.m4a"
 
     log(f"  renderizando {linha['cenas'][-1]['fim']:.0f} s de animação…")
     saida = tmp / "video.mp4"
@@ -188,9 +255,8 @@ def gerar(pasta: Path, log=print) -> Path:
                     "--tempos", str(min(1.6, linha["cenas"][0]["fim"] - .1))], check=True, timeout=300)
     shutil.copyfile(fotos / "quadro_00.png", pasta / "capa.png")
     shutil.move(str(saida), pasta / "video.mp4")
-    (pasta / "video.json").write_text(json.dumps({
-        "gerado_em": datetime.now().isoformat(timespec="seconds"), "voz": motor,
-        "duracao": linha["cenas"][-1]["fim"], "cenas": len(d["cenas"])}, ensure_ascii=False, indent=2), encoding="utf-8")
+    (pasta / "narracao.m4a").unlink(missing_ok=True)  # a prévia de áudio fica velha: o vídeo já tem a narração
+    (pasta / "video.json").write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8")
     assinatura.marcar(pasta)
     return pasta / "video.mp4"
 
@@ -198,5 +264,10 @@ def gerar(pasta: Path, log=print) -> Path:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("pasta")
+    ap.add_argument("--so-audio", action="store_true", help="só a narração (narracao.m4a)")
+    ap.add_argument("--chaves", action="store_true", help="lista os áudios de cena usados (JSON)")
     a = ap.parse_args()
-    print(gerar(Path(a.pasta)))
+    if a.chaves:
+        print(json.dumps(chaves(Path(a.pasta))))
+    else:
+        print(gerar(Path(a.pasta), so_audio=a.so_audio))

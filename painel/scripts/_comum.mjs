@@ -38,6 +38,13 @@ export function r2() {
       u.searchParams.set("X-Amz-Expires", String(validadeSeg));
       return (await cli.sign(u.toString(), { method: "GET", aws: { signQuery: true } })).url;
     },
+    /** Baixa um objeto; null se não existir. */
+    async baixar(chave) {
+      const r = await cli.fetch(url(chave), { method: "GET" });
+      if (r.status === 404) return null;
+      if (!r.ok) throw new Error(`R2 GET ${chave}: ${r.status}`);
+      return Buffer.from(await r.arrayBuffer());
+    },
     async apagar(chave) {
       const r = await cli.fetch(url(chave), { method: "DELETE" });
       if (!r.ok && r.status !== 404) throw new Error(`R2 DELETE ${chave}: ${r.status}`);
@@ -45,4 +52,4 @@ export function r2() {
   };
 }
 
-export const TIPOS = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".mp4": "video/mp4" };
+export const TIPOS = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".mp4": "video/mp4", ".m4a": "audio/mp4" };

@@ -28,3 +28,8 @@ def marcar(pasta: Path) -> None:
 def em_dia(pasta: Path) -> bool:
     a = _arquivo(pasta)
     return a.exists() and a.read_text(encoding="utf-8").strip() == calcular(pasta)
+
+
+if __name__ == "__main__":  # usado pela nuvem (painel/scripts/nuvem.mjs) para saber se o vídeo está velho
+    import sys
+    print(calcular(Path(sys.argv[1])))

@@ -44,7 +44,11 @@ export async function rodarRotina() {
 }
 
 export async function salvarCenas(data: string, mudancas: { numero: number; campos: Partial<conteudo.Cena> }[]) {
-  return executar(() => conteudo.editarCenas(data, mudancas), "Cenas salvas. O vídeo novo entrou na fila do seu computador.");
+  return executar(() => conteudo.editarCenas(data, mudancas));
+}
+
+export async function gerarNarracao(data: string) {
+  return executar(() => conteudo.gerarNarracao(data));
 }
 
 export async function pausarPublicacao(motivo: string) {

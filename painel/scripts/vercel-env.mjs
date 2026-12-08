@@ -6,7 +6,7 @@ import { carregarEnv } from "./_comum.mjs";
 
 carregarEnv();
 const NOMES = ["DATABASE_URL", "SESSION_SECRET", "GEMINI_API_KEY", "GROQ_API_KEY", "LLM_MODELOS",
-  "R2_ENDPOINT", "R2_BUCKET", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY"];
+  "R2_ENDPOINT", "R2_BUCKET", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "GITHUB_DISPARO_TOKEN"];
 const vercel = (args, entrada) => spawnSync("vercel", args, { input: entrada, encoding: "utf-8", shell: process.platform === "win32" });
 
 let faltam = [];

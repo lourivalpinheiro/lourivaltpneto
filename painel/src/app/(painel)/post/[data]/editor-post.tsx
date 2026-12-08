@@ -7,7 +7,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { toast } from "sonner";
 import {
-  ArrowLeft, BookOpen, Check, Clapperboard, Clock, Copy, Download, ExternalLink, ImagePlay, LoaderCircle, RotateCcw, Save, Sparkles, TriangleAlert, Undo2,
+  ArrowLeft, AudioLines, BookOpen, Check, Clapperboard, Clock, Copy, Download, ExternalLink, ImagePlay, LoaderCircle, RotateCcw, Save, Sparkles, TriangleAlert, Undo2,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -19,10 +19,10 @@ import { dataCurta, FORMATO, StatusBadge } from "@/components/status";
 import { Input } from "@/components/ui/input";
 import type { Cena, Detalhe } from "@/lib/server/conteudo";
 import { referencias, type Fonte } from "@/lib/referencias";
-import { aprovar, gerarArte, gerarTexto, salvarCenas, salvarLegenda, voltarParaRascunho, type Resultado } from "../../acoes";
+import { aprovar, gerarArte, gerarNarracao, gerarTexto, salvarCenas, salvarLegenda, voltarParaRascunho, type Resultado } from "../../acoes";
 
 const NOME_TAREFA: Record<string, string> = {
-  gerar_texto: "Gerar o texto", gerar_arte: "Gerar a arte", gerar_video: "Gerar o vídeo",
+  gerar_texto: "Gerar o texto", gerar_arte: "Gerar a arte", gerar_video: "Gerar o vídeo", gerar_audio: "Gerar a narração",
   alterar_calendario: "Atualizar o calendário", rotina: "Rodar a rotina",
 };
 const VISUAIS = ["pergunta", "pessoa", "multidao", "criacao", "cruz", "tumulo_vazio", "biblia", "coroa", "coracao", "luz", "caminho", "correntes", "balanca", "tabuas", "pao_calice", "agua", "mundo", "igreja", "trono", "estrela", "lampada", "ovelha", "versiculo", "texto"];
@@ -146,13 +146,29 @@ export function EditorPost({ post }: { post: Detalhe }) {
               <Card>
                 <CardHeader>
                   <CardTitle>Vídeo</CardTitle>
-                  <CardDescription>{post.video ? "Reels animado, 1080×1920, narrado com a sua voz." : "Ainda sem vídeo."}</CardDescription>
-                  <CardAction>
+                  <CardDescription>
+                    {!post.video ? "Ainda sem vídeo." : post.videoInfo?.voz === "gemini"
+                      ? "Reels animado, 1080×1920, narrado com a voz do Gemini (não é a sua)."
+                      : "Reels animado, 1080×1920, narrado com a sua voz."}
+                  </CardDescription>
+                  <CardAction className="flex flex-wrap justify-end gap-2">
+                    <Button variant="ghost" size="sm" className="h-11 sm:h-8" disabled={ocupado || !temTexto || naFila.length > 0}
+                      onClick={() => rodar("narracao", () => gerarNarracao(post.data))} title="Gera só o áudio, mais rápido, para ouvir antes do vídeo">
+                      {ocupado && acao === "narracao" ? <LoaderCircle className="animate-spin" /> : <AudioLines />} Só a narração
+                    </Button>
                     <Button variant="outline" size="sm" className="h-11 sm:h-8" disabled={ocupado || !temTexto || naFila.length > 0} onClick={() => rodar("arte", () => gerarArte(post.data))}>
                       {ocupado && acao === "arte" ? <LoaderCircle className="animate-spin" /> : <Clapperboard />} {post.video ? "Refazer" : "Gerar vídeo"}
                     </Button>
                   </CardAction>
                 </CardHeader>
+                {post.narracao && (
+                  <CardContent className="grid gap-1.5">
+                    <p className="text-sm font-medium" id="previa-narracao">
+                      Prévia da narração{post.narracaoInfo?.voz === "gemini" ? " (voz do Gemini)" : ""}
+                    </p>
+                    <audio key={post.narracao} src={post.narracao} controls preload="metadata" className="w-full" aria-labelledby="previa-narracao" />
+                  </CardContent>
+                )}
                 {post.video && (
                   <CardContent className="grid justify-items-center gap-3">
                     <video key={post.video} src={post.video} poster={post.capa ?? undefined} controls playsInline preload="metadata"

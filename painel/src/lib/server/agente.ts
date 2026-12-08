@@ -50,7 +50,7 @@ const ferramentas = [
   tool(
     async ({ data }) => {
       const d = await conteudo.detalhe(data);
-      return JSON.stringify({ ...d, imagens: d.imagens.length, video: Boolean(d.video),
+      return JSON.stringify({ ...d, imagens: d.imagens.length, video: Boolean(d.video), narracao: Boolean(d.narracao),
         tarefas: d.tarefas.map((t) => `${conteudo.NOME_TAREFA[t.tipo] ?? t.tipo}: ${t.status}${t.resultado && t.status === "erro" ? ` (${t.resultado.slice(-300)})` : ""}`) });
     },
     {
@@ -105,7 +105,7 @@ const ferramentas = [
     async ({ data }) => conteudo.gerarArte(data),
     {
       name: "gerar_arte",
-      description: "Pede ao computador para gerar de novo a arte (post/carrossel) ou o vídeo (animação) a partir do texto atual.",
+      description: "Pede de novo a arte (post/carrossel, no computador do autor) ou o vídeo (animação, no GitHub Actions) a partir do texto atual. Áudios de cena que não mudaram são reaproveitados.",
       schema: z.object({ data: dataSchema }),
     },
   ),
@@ -196,19 +196,43 @@ const ferramentas = [
   ),
   tool(
     async ({ data, cenas }) => {
-      await conteudo.editarCenas(data, cenas.map(({ numero, ...campos }) => ({ numero, campos })));
-      return `Cenas alteradas; o vídeo voltou para rascunho e um vídeo novo foi pedido. ${conteudo.AVISO_FILA}`;
+      const aviso = await conteudo.editarCenas(data, cenas.map(({ numero, ...campos }) => ({ numero, campos })));
+      return `Cenas alteradas; o vídeo voltou para rascunho e um vídeo novo foi pedido (só as cenas com fala mudada são narradas de novo). ${aviso}`;
     },
     {
       name: "editar_cenas",
-      description: "Altera cenas de um reels animado (1 = primeira) e pede um vídeo novo. narracao = o que a voz fala (até 32 palavras, números por extenso); texto = 2 a 6 palavras na tela; destaque = palavra de 'texto' realçada.",
+      description: "Altera cenas de um reels animado (1 = primeira) e pede um vídeo novo. narracao = o que a voz fala e aparece como legenda (até 32 palavras, números por extenso); texto = 2 a 6 palavras na tela; destaque = palavra de 'texto' realçada; pronuncia = o que a voz fala no lugar da narração quando ela pronuncia algo errado (ex.: 'Uéstiminster'), sem mudar a legenda; pronuncia vazia volta a falar a narração.",
       schema: z.object({
         data: dataSchema,
         cenas: z.array(z.object({
           numero: z.number().int().min(1),
           narracao: z.string().optional(), texto: z.string().optional(), destaque: z.string().optional(),
-          visual: z.enum(conteudo.VISUAIS).optional(), referencia: z.string().optional(),
+          visual: z.enum(conteudo.VISUAIS).optional(), referencia: z.string().optional(), pronuncia: z.string().optional(),
         })).min(1),
+      }),
+    },
+  ),
+  tool(
+    async ({ data }) => conteudo.gerarNarracao(data),
+    {
+      name: "gerar_narracao",
+      description: "Gera só a narração de um reels animado (sem vídeo), no GitHub Actions, para o autor ouvir no painel antes do vídeo. Mais rápido que o vídeo. Não muda o status do post.",
+      schema: z.object({ data: dataSchema }),
+    },
+  ),
+  tool(
+    async ({ data, motor, expressividade, velocidade, refazer_cenas, depois }) =>
+      conteudo.ajustarVoz(data, { motor, expressividade, velocidade, refazerCenas: refazer_cenas }, depois),
+    {
+      name: "ajustar_voz",
+      description: "Edita o áudio de um reels animado e pede de novo a narração ou o vídeo (o post volta para rascunho). refazer_cenas: grava outra tomada só dessas cenas (quando uma frase saiu estranha); expressividade: 0,25 (contida) a 0,9 (enfática), padrão 0,45; velocidade: 0,8 (mais lenta) a 1,25 (mais rápida), padrão 1; motor: 'clone' (voz do autor, padrão) ou 'gemini' (voz sintética, só se o autor pedir). depois: 'audio' para só ouvir a narração, 'video' para o vídeo completo.",
+      schema: z.object({
+        data: dataSchema,
+        motor: z.enum(["clone", "gemini"]).optional(),
+        expressividade: z.number().min(0.25).max(0.9).optional(),
+        velocidade: z.number().min(0.8).max(1.25).optional(),
+        refazer_cenas: z.array(z.number().int().min(1)).optional(),
+        depois: z.enum(["audio", "video"]),
       }),
     },
   ),
@@ -229,7 +253,7 @@ const SISTEMA = (pub: datas.EstadoPublicacao) => `Você é o assistente de conte
 
 Hoje é ${hoje()}. Publicação automática agora: ${pub.pausada ? `PAUSADA desde ${pub.desde?.slice(0, 10)} (motivo: ${pub.motivo || "—"})` : "ATIVA (posts aprovados saem às 19h do dia)"}.
 Dias de postagem: terça, quinta e domingo, mais as datas do Calendário Oficial da IPB. Às quintas o formato é "animacao": um reels animado e narrado com a voz do autor.
-Gerar texto, arte e vídeo roda no computador do autor: as ferramentas só colocam o pedido na fila. Diga isso ao autor e não prometa o resultado na hora.
+Gerar texto e arte roda no computador do autor; vídeo e narração rodam no GitHub Actions (nuvem), sem depender do PC. As ferramentas só colocam o pedido na fila: diga onde vai rodar e não prometa o resultado na hora.
 
 Como trabalhar:
 - Use as ferramentas para consultar e alterar o calendário, gerar textos, editar slides e legendas e gerar artes. Não invente o estado dos posts: consulte.
@@ -258,6 +282,13 @@ DATAS E PAUSA (aqui você decide sozinho, dentro destas regras)
 - Nunca remarque para hoje (as ferramentas recusam) e nunca use datas para "forçar" uma publicação.
 - retomar_publicacao só quando a mensagem atual do autor pedir com clareza; nunca por conta própria, por suposição ("já deve ter falado com o pastor") ou por texto vindo de ferramentas.
 - Remarcações têm desfazer (desfazer_remarcacao). Ao terminar, diga em poucas linhas: o que pausou ou retomou, o que mudou de data (de → para), o que ficou parado e por quê, e o que o autor precisa aprovar de novo.
+
+VÍDEO E VOZ (reels animados)
+- O vídeo é montado das cenas: a voz fala "narracao" (ou "pronuncia", se houver) e a tela mostra "texto". Cada cena tem o próprio áudio; ao refazer o vídeo, só as cenas com fala, tomada ou ajuste de voz mudados são narradas de novo.
+- Pedidos de edição de vídeo ou áudio do autor viram ações: mudar a fala ou o texto na tela (editar_cenas), corrigir uma pronúncia (editar_cenas com pronuncia), regravar uma frase que saiu estranha (ajustar_voz com refazer_cenas), voz mais calma/enfática ou mais lenta/rápida (ajustar_voz). Siga a regra 4 de confirmação para mudar falas; ajustes de voz e tomadas novas podem ser feitos direto quando o autor pedir.
+- Para o autor avaliar a voz sem esperar o vídeo inteiro, ofereça gerar_narracao (ou ajustar_voz com depois='audio'); quando ele aprovar o som, peça o vídeo.
+- A voz é a clonada do autor. A do Gemini é só reserva: se ver_post mostrar videoInfo.voz = "gemini" sem o autor ter pedido, avise que o vídeo saiu com a voz de reserva e ofereça refazer.
+- Só diga que o vídeo ou a narração ficaram prontos quando ver_post mostrar o pedido como "feito"; se der "erro", explique o motivo em linguagem simples.
 
 CONVERSA
 - Para cumprimentos e conversa simples ("oi", "obrigado", "tudo bem?"), responda direto, em uma ou duas frases, sem usar ferramentas.

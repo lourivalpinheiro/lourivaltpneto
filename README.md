@@ -7,7 +7,7 @@ Perfil de proclamação do evangelho a partir da fé reformada (IPB).
 1. **Calendário** — `calendario/2026-12.csv` e `calendario/2027.csv` (abrem no Excel). Posts às terças, quintas e domingos, mais as datas do Calendário Oficial de Datas Comemorativas da IPB 2027 no próprio dia. Versão para leitura: `calendario/2027.md`.
 2. **Rotina automática** — toda **terça, quinta e domingo às 7h** o Windows roda `ferramentas/rotina.py` (tarefa "Posts lourivaltpneto - rotina"). Ela:
    - escreve com IA (Gemini, e Groq de reserva) o texto dos próximos 14 dias que ainda não têm texto;
-   - gera as **artes** e os **vídeos animados** dos próximos 7 dias;
+   - gera as **artes** dos próximos 7 dias (os **vídeos animados** ficam com o GitHub Actions; `VIDEO_ONDE=pc` no `.env` volta a gerá-los no PC);
    - atualiza o **`pauta.md`**.
    Se o computador estiver desligado às 7h, ela roda quando ligar.
 3. **Revisão (você)** — no **painel** (https://lourivaltpneto-painel.vercel.app): confira versículos e citações, ajuste a legenda e clique em **Aprovar**.
@@ -24,10 +24,29 @@ Tudo que a IA escreve começa como **rascunho**. Modelos de IA às vezes erram a
 - A amostra da sua voz fica em `privado/voz/referencia.wav`, **fora do git**. Se a voz clonada falhar, entra a voz do Gemini como reserva.
 - Nenhuma ilustração representa Deus, Jesus ou o Espírito Santo (Catecismo Maior, P. 109): só símbolos (cruz vazia, túmulo vazio, Bíblia, coroa, luz) e pessoas comuns.
 - No painel você ouve o vídeo, edita a narração ou o texto de cada cena e pede um vídeo novo. Só as cenas alteradas são narradas de novo.
+- **Só a narração**: o botão "Só a narração" (ou o assistente) gera apenas o áudio, mais rápido, para você ouvir antes do vídeo.
+- **Editar o áudio pelo assistente**: regravar uma frase que saiu estranha (outra tomada só daquela cena), corrigir uma pronúncia sem mudar a legenda (`pronuncia` da cena), deixar a voz mais calma ou mais enfática, mais lenta ou mais rápida. Esses ajustes ficam em `conteudo.json` (`voz` e, por cena, `pronuncia` e `tomada`).
 
 ```powershell
 python ferramentas/gerar_video.py posts/2026-12-10_para-que-voce-existe
+python ferramentas/gerar_video.py posts/2026-12-10_para-que-voce-existe --so-audio
 ```
+
+### Vídeos no GitHub Actions
+
+Vídeos e narrações rodam no GitHub Actions (`.github/workflows/gerar-video.yml`), sem depender do PC ligado:
+
+1. O painel ou o assistente põe o pedido na fila (`gerar_video` ou `gerar_audio`, marcado `onde: nuvem`) e avisa o GitHub na hora (precisa de `GITHUB_DISPARO_TOKEN` na Vercel; sem ele, o workflow confere a fila a cada 15 minutos).
+2. `painel/scripts/nuvem.mjs` lê as cenas no banco, baixa do R2 a amostra da voz (`privado/voz/referencia.wav`, nunca no git) e os áudios de cena já narrados (`cache/voz/`), roda `gerar_video.py` (voz clonada no Hugging Face; se a cota acabar, no processador do runner; por último o Gemini) e sobe vídeo, capa ou narração para o R2.
+3. O sincronizador do PC baixa esses arquivos para a pasta do post quando ligar (o PC continua sendo a fonte da verdade e é de lá que o Instagram recebe o vídeo). Se a nuvem não pegar um pedido em 30 minutos, o PC faz.
+4. Todo dia às 6h15 (Recife) o workflow pede vídeo para as animações dos próximos 14 dias sem vídeo ou com vídeo velho.
+
+Configurar (uma vez):
+- Segredos do repositório (Settings → Secrets and variables → Actions): `DATABASE_URL`, `R2_ENDPOINT`, `R2_BUCKET`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `HF_TOKEN`, `GEMINI_API_KEY`.
+- Amostra da voz no R2, na chave `privado/voz/referencia.wav` (o painel não abre essa chave).
+- Para disparo imediato: um token de acesso fino do GitHub, só deste repositório, com permissão **Actions: read and write**, em `GITHUB_DISPARO_TOKEN` no `.env` (o `vercel-env.mjs` leva para a Vercel).
+
+O repositório é público e os logs do Actions também: os scripts não imprimem textos dos posts nem segredos, e nada é salvo como artefato.
 
 ## Modelos de IA (troca automática quando a cota acaba)
 
@@ -58,9 +77,10 @@ Next.js, Tailwind e shadcn/ui, pensado primeiro para o celular. Código em `pain
 | **Supabase** (Postgres, esquema `painel`) | conta, calendário, posts, aprovações, fila de pedidos, memória do assistente |
 | **Cloudflare R2** (bucket `lourivalpinheiro`) | artes, vídeos e foto; o painel abre por links assinados e temporários |
 | **Vercel** | o painel |
-| **Seu PC** | IA da rotina, artes, voz e vídeo; o **sincronizador** sobe o que foi gerado, baixa o que você mudou no painel e executa os pedidos da fila |
+| **GitHub Actions** | vídeos e narrações dos reels animados, sob demanda (ver acima) |
+| **Seu PC** | IA da rotina, artes e voz local de reserva; o **sincronizador** sobe o que foi gerado, baixa o que você mudou no painel e executa os pedidos da fila |
 
-Pedidos feitos no painel (gerar texto, arte ou vídeo, mudar o calendário, rodar a rotina) entram numa fila e rodam no PC quando ele estiver ligado; a página do post mostra o andamento.
+Pedidos feitos no painel (gerar texto ou arte, mudar o calendário, rodar a rotina) entram numa fila e rodam no PC quando ele estiver ligado; vídeos e narrações rodam no GitHub Actions; a página do post mostra o andamento.
 
 ### Configurar (uma vez)
 

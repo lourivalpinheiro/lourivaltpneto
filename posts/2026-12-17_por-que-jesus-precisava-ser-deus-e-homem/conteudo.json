@@ -1,0 +1,80 @@
+{
+  "data": "2026-12-17",
+  "formato": "animacao",
+  "serie": "Breve Catecismo",
+  "tema": "Por que Jesus precisava ser Deus e homem?",
+  "base": "BCW 21; Hb 2.14-17",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-3-flash-preview",
+  "verificar": [
+    "Hebreus 2.14 na Almeida Revista e Atualizada"
+  ],
+  "para_voce": {
+    "resumo": "O vídeo explica a necessidade das duas naturezas de Cristo para a nossa salvação. Ele precisava ser homem para pagar a dívida humana e Deus para suportar a ira divina e vencer a morte.",
+    "perguntas": [
+      {
+        "pergunta": "Jesus deixou de ser Deus quando se tornou homem?",
+        "resposta": "Não. Ele permaneceu plenamente Deus, mas assumiu a natureza humana. Ele é Deus e homem em duas naturezas distintas em uma só pessoa."
+      },
+      {
+        "pergunta": "Por que um anjo não poderia ser o nosso Redentor?",
+        "resposta": "Porque o Redentor deveria ser humano para representar a humanidade e sofrer em nosso lugar, e deveria ser Deus para que seu sacrifício tivesse valor infinito."
+      }
+    ],
+    "pastor": "O autor deve focar na eficácia da mediação de Cristo; se surgirem debates técnicos sobre a união hipostática, é prudente sugerir uma conversa com o pastor."
+  },
+  "titulo": "Por que Jesus é Deus e homem?",
+  "etiqueta": "Breve Catecismo · Pergunta 21",
+  "cenas": [
+    {
+      "narracao": "Por que Jesus precisava ser Deus e homem ao mesmo tempo? Isso não é apenas uma curiosidade, é o fundamento da nossa esperança e salvação.",
+      "texto": "Jesus: Deus e Homem",
+      "destaque": "Deus e Homem",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "O pecado criou um abismo entre nós e Deus. Como pecadores, precisávamos de um Mediador perfeito que unisse o céu e a terra.",
+      "texto": "O abismo do pecado",
+      "destaque": "abismo",
+      "visual": "correntes"
+    },
+    {
+      "narracao": "O Breve Catecismo ensina que Jesus, o eterno Filho de Deus, se fez homem para nos resgatar da condenação eterna.",
+      "texto": "O único Redentor",
+      "destaque": "Redentor",
+      "visual": "biblia"
+    },
+    {
+      "narracao": "Como homem, Ele pôde sofrer em nosso lugar, pagar nossa dívida e obedecer perfeitamente à lei de Deus por nós.",
+      "texto": "Verdadeiro Homem",
+      "destaque": "Homem",
+      "visual": "pessoa"
+    },
+    {
+      "narracao": "Visto, pois, que os filhos têm participação comum de carne e sangue, destes também ele, igualmente, participou, para que, pela morte, destruísse aquele que tem o poder da morte.",
+      "texto": "Venceu a morte",
+      "destaque": "morte",
+      "visual": "versiculo",
+      "referencia": "Hebreus 2.14"
+    },
+    {
+      "narracao": "Mas um homem comum não suportaria o juízo divino. Sendo Deus, Cristo teve poder para vencer o pecado e a morte para sempre.",
+      "texto": "Verdadeiro Deus",
+      "destaque": "Deus",
+      "visual": "luz"
+    },
+    {
+      "narracao": "Jesus é uma só pessoa com duas naturezas. Ele entende nossas dores e tem todo o poder para nos salvar.",
+      "texto": "Ele nos entende",
+      "destaque": "entende",
+      "visual": "coracao"
+    },
+    {
+      "narracao": "Hoje, Ele intercede por nós. Que essa verdade traga paz. Procure uma igreja fiel e descanse na obra perfeita de Cristo.",
+      "texto": "Descanse em Cristo",
+      "destaque": "Cristo",
+      "visual": "igreja"
+    }
+  ]
+}

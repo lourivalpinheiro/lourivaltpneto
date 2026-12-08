@@ -16,6 +16,7 @@ Para aprovar um post: abra o conteudo.json e troque "status": "rascunho" por "ap
 import argparse
 import csv
 import json
+import os
 import re
 import sys
 import traceback
@@ -203,7 +204,10 @@ def main() -> None:
                 if a.sem_groq:
                     log(f"{e['data']} geraria arte em {p.name}")
                     continue
-                if e["formato"] == "animacao":
+                if e["formato"] == "animacao" and os.environ.get("VIDEO_ONDE", "nuvem").strip().lower() != "pc":
+                    # o GitHub Actions faz o vídeo (painel/scripts/nuvem.mjs --varrer); VIDEO_ONDE=pc no .env volta a gerar aqui
+                    log(f"{e['data']} vídeo fica com a nuvem (GitHub Actions)")
+                elif e["formato"] == "animacao":
                     gerar_video.gerar(p, log=log)
                     log(f"{e['data']} vídeo gerado em {p.relative_to(RAIZ)}")
                 else:

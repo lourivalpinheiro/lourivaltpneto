@@ -1,0 +1,35 @@
+{
+  "data": "2026-12-22",
+  "formato": "post",
+  "serie": "Advento",
+  "tema": "Vindo a plenitude do tempo",
+  "base": "Gl 4.4-5",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-3-flash-preview",
+  "verificar": [
+    "Gálatas 4.4-5 (Almeida Revista e Atualizada)"
+  ],
+  "para_voce": {
+    "resumo": "O post explica que a encarnação de Cristo ocorreu no momento exato planejado por Deus na história. Destaca que Jesus se submeteu à lei como nosso substituto para garantir nossa adoção como filhos.",
+    "perguntas": [
+      {
+        "pergunta": "O que significa 'plenitude do tempo'?",
+        "resposta": "Significa o momento exato e perfeito que Deus escolheu na história para enviar Jesus, quando todas as condições políticas e sociais estavam prontas."
+      },
+      {
+        "pergunta": "Por que Jesus precisou nascer 'sob a lei'?",
+        "resposta": "Para que pudesse cumprir perfeitamente todas as exigências de Deus em nosso lugar e pagar a dívida que nós não conseguíamos pagar."
+      }
+    ],
+    "pastor": "Você pode falar sobre o controle de Deus na história e o conforto da nossa adoção, mas se o assunto entrar em detalhes técnicos sobre a relação entre lei e graça, é melhor recomendar uma conversa com o pastor."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Advento",
+      "texto": "Vindo, porém, a plenitude do tempo, Deus enviou seu Filho, nascido de mulher, nascido sob a lei, para resgatar os que estavam sob a lei, a fim de que recebêssemos a adoção de filhos.",
+      "referencia": "Gálatas 4.4-5"
+    }
+  ]
+}

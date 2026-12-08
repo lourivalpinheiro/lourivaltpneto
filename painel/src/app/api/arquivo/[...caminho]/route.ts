@@ -3,7 +3,7 @@ import { linkAssinado } from "@/lib/server/r2";
 import { sessaoAtual } from "@/lib/server/sessao";
 
 // Só estas chaves do R2 podem ser abertas (nada de caminhos arbitrários).
-const RE_MIDIA = /^midia\/(posts|reels)\/\d{4}-\d{2}-\d{2}_[a-z0-9-]+\/[a-z0-9_-]+\.(png|mp4)$/;
+const RE_MIDIA = /^midia\/(posts|reels)\/\d{4}-\d{2}-\d{2}_[a-z0-9-]+\/[a-z0-9_-]+\.(png|mp4|m4a)$/;
 
 /** Confere a sessão e redireciona para um link assinado e temporário do arquivo no R2. */
 export async function GET(_req: Request, { params }: { params: Promise<{ caminho: string[] }> }) {

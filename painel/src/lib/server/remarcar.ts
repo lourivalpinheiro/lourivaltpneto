@@ -166,7 +166,7 @@ async function aplicar(tx: Tx, plano: Plano, motivo: string, origem: string, ext
   // pedidos ainda na fila acompanham o post
   await tx`
     update painel.tarefas t set data = m.para from unnest(${de}::date[], ${para}::date[]) as m(de, para)
-    where t.status = 'pendente' and t.tipo in ('gerar_texto', 'gerar_arte', 'gerar_video') and t.data = m.de`;
+    where t.status = 'pendente' and t.tipo in ('gerar_texto', 'gerar_arte', 'gerar_video', 'gerar_audio') and t.data = m.de`;
 
   const [t] = await tx<{ id: number }[]>`
     insert into painel.tarefas (tipo, data, args)

@@ -2,7 +2,7 @@
 
 Roda dentro de voz/.venv (Python 3.11). Chamado por ferramentas/gerar_video.py:
     voz/.venv/Scripts/python.exe voz/falar.py --motor space --ref privado/voz/referencia.wav --entrada pedidos.json
-pedidos.json = [{"texto": "...", "saida": "caminho.wav"}, ...]
+pedidos.json = [{"texto": "...", "saida": "caminho.wav", "exageracao": 0.45, "semente": 7}, ...]  (os dois últimos são opcionais)
 
 Motores:
   space  Space oficial da Resemble no Hugging Face, mesmo modelo do motor local (placa de vídeo, segundos por
@@ -58,7 +58,8 @@ def motor_space(itens: list[dict], a) -> None:
         for f in frases(item["texto"]):
             for tentativa in range(3):
                 try:
-                    arq = cliente.predict(f, "pt", ref, a.exageracao, 0.8, a.semente, a.cfg, api_name="/generate_tts_audio")
+                    arq = cliente.predict(f, "pt", ref, item.get("exageracao", a.exageracao), 0.8, item.get("semente", a.semente), a.cfg,
+                                          api_name="/generate_tts_audio")
                     break
                 except Exception as e:
                     msg = str(e).lower()
@@ -81,15 +82,14 @@ def motor_local(itens: list[dict], a) -> None:
     t0 = time.time()
     modelo = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
     print(f"modelo carregado em {time.time() - t0:.0f} s", flush=True)
-    if a.semente:
-        torch.manual_seed(a.semente)
     pausa = torch.zeros(1, int(modelo.sr * PAUSA))
     for n, item in enumerate(itens, 1):
         t1 = time.time()
+        torch.manual_seed(item.get("semente", a.semente))
         partes = []
         for f in frases(item["texto"]):
             partes += [modelo.generate(f, language_id="pt", audio_prompt_path=a.ref,
-                                       exaggeration=a.exageracao, cfg_weight=a.cfg), pausa]
+                                       exaggeration=item.get("exageracao", a.exageracao), cfg_weight=a.cfg), pausa]
         ta.save(item["saida"], torch.cat(partes[:-1], dim=1), modelo.sr)
         print(f"cena {n}: {len(item['texto'].split())} palavras em {time.time() - t1:.0f} s (PC)", flush=True)
 

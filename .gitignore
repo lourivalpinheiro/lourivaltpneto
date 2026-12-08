@@ -25,3 +25,8 @@ voz/saida/
 posts/**/*.mp4
 posts/**/capa.png
 posts/**/video.json
+
+# trabalho do gerador na nuvem (painel/scripts/nuvem.mjs) quando roda fora do GitHub Actions
+/.nuvem/
+/node_modules/
+posts/**/*.m4a

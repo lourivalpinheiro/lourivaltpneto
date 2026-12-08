@@ -1,0 +1,5 @@
+# Voz clonada no GitHub Actions (Linux, só processador). O torch/torchaudio "+cpu" é instalado antes,
+# pelo índice do PyTorch (o workflow faz isso), para não baixar a versão com placa de vídeo.
+# Mesmas versões do voz/.venv do PC.
+chatterbox-tts==0.1.7
+gradio_client==2.2.0

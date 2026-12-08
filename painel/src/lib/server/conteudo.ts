@@ -1,6 +1,7 @@
 import "server-only";
 import { RE_DATA, validarData } from "./caminhos";
 import { sql } from "./db";
+import { dispararNuvem, ondeGerarVideo } from "./nuvem";
 
 // Fonte da verdade: banco no Supabase. O que precisa do computador (IA, Python, voz, render)
 // vira uma tarefa na fila; o sincronizador do PC (painel/scripts/sincronizar.mjs) executa e devolve.
@@ -19,8 +20,18 @@ export type Entrada = {
 };
 
 export type Slide = Record<string, string>;
-export type Cena = { narracao: string; texto: string; destaque?: string; visual: string; referencia?: string };
-export type Midia = { nome: string; chave: string; tamanho: number; mtime: number; versao: string };
+export type Cena = {
+  narracao: string; texto: string; destaque?: string; visual: string; referencia?: string;
+  pronuncia?: string; // falado no lugar da narração (a legenda do vídeo continua com a narração)
+  tomada?: number;    // muda para refazer só o áudio desta cena
+};
+/** Ajustes da voz do vídeo (conteudo.voz). */
+export type AjustesVoz = { motor?: "clone" | "gemini"; expressividade?: number; velocidade?: number };
+export type InfoGeracao = { gerado_em?: string; voz?: string; duracao?: number; cenas?: number; ajustes?: AjustesVoz };
+export type Midia = {
+  nome: string; chave: string; tamanho: number; mtime: number; versao: string;
+  nuvem?: boolean; info?: InfoGeracao; assinatura?: string; // gerado no GitHub Actions e ainda não baixado pelo PC
+};
 export type Tarefa = { id: number; tipo: string; status: "pendente" | "rodando" | "feito" | "erro"; resultado: string | null; criadoEm: string };
 
 export type Resumo = Entrada & { status: Status; pasta: string | null; capa: string | null };
@@ -30,6 +41,10 @@ export type ParaVoce = { resumo: string; perguntas: { pergunta: string; resposta
 export type Detalhe = Resumo & {
   imagens: string[];
   video: string | null;
+  narracao: string | null; // prévia só do áudio (narracao.m4a)
+  videoInfo: InfoGeracao | null;
+  narracaoInfo: InfoGeracao | null;
+  voz: AjustesVoz;
   legenda: string;
   slides: Slide[];
   cenas: Cena[];
@@ -47,7 +62,7 @@ export const VISUAIS = ["pergunta", "pessoa", "multidao", "criacao", "cruz", "tu
   "versiculo", "texto"] as const;
 
 export const NOME_TAREFA: Record<string, string> = {
-  gerar_texto: "gerar o texto", gerar_arte: "gerar a arte", gerar_video: "gerar o vídeo",
+  gerar_texto: "gerar o texto", gerar_arte: "gerar a arte", gerar_video: "gerar o vídeo", gerar_audio: "gerar a narração",
   alterar_calendario: "atualizar o calendário", rotina: "rodar a rotina", remarcar: "remarcar datas",
 };
 
@@ -63,12 +78,16 @@ type LinhaCal = Entrada & LinhaPost & { data: string };
 function midiasDe(formato: string, midias: Midia[] | null) {
   const lista = [...(midias ?? [])].sort((a, b) => a.nome.localeCompare(b.nome));
   const video = lista.find((m) => m.nome.endsWith(".mp4")) ?? null;
+  const narracao = lista.find((m) => m.nome === "narracao.m4a") ?? null;
   const pngs = lista.filter((m) => m.nome.endsWith(".png"));
   const capa = formato === "animacao" ? pngs.find((m) => m.nome === "capa.png") : pngs[0];
   return {
     imagens: (formato === "animacao" ? [] : pngs).map(urlMidia),
     video: video ? urlMidia(video) : null,
     capa: capa ? urlMidia(capa) : null,
+    narracao: narracao ? urlMidia(narracao) : null,
+    videoInfo: video?.info ?? null,
+    narracaoInfo: narracao?.info ?? null,
   };
 }
 
@@ -118,6 +137,7 @@ export async function detalhe(data: string): Promise<Detalhe> {
   const { pasta, status, midias: _m, conteudo: _c, legenda, roteiro, ...e } = l;
   return {
     ...e, pasta, status: statusDe(e.formato, status), capa: m.capa, imagens: m.imagens, video: m.video,
+    narracao: m.narracao, videoInfo: m.videoInfo, narracaoInfo: m.narracaoInfo, voz: (j.voz as AjustesVoz | undefined) ?? {},
     legenda: legenda ?? "", roteiro: (roteiro ?? "").replace(/^<!--[\s\S]*?-->\s*/, ""),
     slides: (j.slides as Slide[]) ?? [], cenas: (j.cenas as Cena[]) ?? [],
     titulo: String(j.titulo ?? ""), etiqueta: String(j.etiqueta ?? ""),
@@ -148,6 +168,18 @@ export async function enfileirar(tipo: keyof typeof NOME_TAREFA, data: string | 
 }
 
 export const AVISO_FILA = "Pedido na fila: seu computador processa assim que estiver ligado (o painel atualiza sozinho).";
+
+/** Pede vídeo ou só a narração de um reels animado: na nuvem (GitHub Actions) ou no PC, conforme VIDEO_ONDE. */
+export async function pedirVideo(data: string, tipo: "gerar_video" | "gerar_audio" = "gerar_video"): Promise<string> {
+  const onde = ondeGerarVideo();
+  const id = await enfileirar(tipo, data, { onde });
+  const oque = tipo === "gerar_audio" ? "A narração" : "O vídeo";
+  if (onde === "pc") return AVISO_FILA;
+  const prazo = tipo === "gerar_audio" ? "alguns minutos" : "uns 10 a 20 minutos";
+  return (await dispararNuvem(id))
+    ? `Pedido enviado ao GitHub Actions. ${oque} fica pronto em ${prazo} (se a voz clonada precisar rodar no processador, até uma hora); o painel atualiza sozinho.`
+    : `Pedido na fila da nuvem: o GitHub Actions confere a fila a cada 15 minutos. ${oque} leva ${prazo} depois de começar; se a nuvem não pegar em 30 minutos, seu computador faz.`;
+}
 
 export async function definirStatus(data: string, status: "rascunho" | "aprovado") {
   await postObrigatorio(data);
@@ -196,7 +228,7 @@ export async function editarSlide(data: string, numero: number, campos: Record<s
   await enfileirar("gerar_arte", data);
 }
 
-const CAMPOS_CENA = ["narracao", "texto", "destaque", "visual", "referencia"];
+const CAMPOS_CENA = ["narracao", "texto", "destaque", "visual", "referencia", "pronuncia"];
 
 export async function editarCenas(data: string, mudancas: { numero: number; campos: Partial<Cena> }[]) {
   const l = await entradaDe(data);
@@ -209,19 +241,49 @@ export async function editarCenas(data: string, mudancas: { numero: number; camp
       for (const [k, v] of Object.entries(campos)) {
         if (!CAMPOS_CENA.includes(k)) throw new Error(`Campo de cena desconhecido: ${k}`);
         if (k === "visual" && !(VISUAIS as readonly string[]).includes(String(v))) throw new Error(`Visual "${v}" não existe. Use: ${VISUAIS.join(", ")}`);
-        if (k === "narracao" && String(v).split(/\s+/).length > 40) throw new Error(`Cena ${numero}: a narração passou de 40 palavras.`);
-        (c as Record<string, unknown>)[k] = String(v).trim();
+        if ((k === "narracao" || k === "pronuncia") && String(v).split(/\s+/).length > 40) throw new Error(`Cena ${numero}: o texto falado passou de 40 palavras.`);
+        if (k === "pronuncia" && !String(v).trim()) delete c.pronuncia;
+        else (c as Record<string, unknown>)[k] = String(v).trim();
       }
     }
   });
-  await enfileirar("gerar_video", data);
+  return pedirVideo(data);
+}
+
+/** Muda a voz do vídeo (motor, expressividade, velocidade) e/ou refaz o áudio de cenas; depois pede narração ou vídeo. */
+export async function ajustarVoz(data: string, ajustes: AjustesVoz & { refazerCenas?: number[] }, depois: "audio" | "video") {
+  const l = await entradaDe(data);
+  if (l.formato !== "animacao") throw new Error("Só reels animados têm narração.");
+  const { refazerCenas = [], ...voz } = ajustes;
+  if (voz.expressividade !== undefined && (voz.expressividade < 0.25 || voz.expressividade > 0.9)) throw new Error("Expressividade vai de 0,25 a 0,9 (padrão 0,45).");
+  if (voz.velocidade !== undefined && (voz.velocidade < 0.8 || voz.velocidade > 1.25)) throw new Error("Velocidade vai de 0,8 a 1,25 (padrão 1).");
+  await alterarConteudo(data, (j) => {
+    const atual = (j.voz as AjustesVoz | undefined) ?? {};
+    const nova = { ...atual, ...Object.fromEntries(Object.entries(voz).filter(([, v]) => v !== undefined)) };
+    if (Object.keys(nova).length) j.voz = nova;
+    const cenas = (j.cenas as Cena[]) ?? [];
+    for (const n of refazerCenas) {
+      const c = cenas[n - 1];
+      if (!c) throw new Error(`O vídeo tem ${cenas.length} cena(s); não existe a cena ${n}.`);
+      c.tomada = (c.tomada ?? 0) + 1;
+    }
+  });
+  return pedirVideo(data, depois === "audio" ? "gerar_audio" : "gerar_video");
+}
+
+/** Gera só a narração (mais rápido) para o autor ouvir antes do vídeo. Não muda o status do post. */
+export async function gerarNarracao(data: string) {
+  const l = await postObrigatorio(data);
+  if (l.formato !== "animacao") throw new Error("Só reels animados têm narração.");
+  return pedirVideo(data, "gerar_audio");
 }
 
 /** Pede ao computador para refazer a arte (post/carrossel) ou o vídeo (animação). */
 export async function gerarArte(data: string) {
   const l = await postObrigatorio(data);
   if (l.formato === "reels") throw new Error("Reels gravado não tem arte gerada; o roteiro é para você gravar.");
-  await enfileirar(l.formato === "animacao" ? "gerar_video" : "gerar_arte", data);
+  if (l.formato === "animacao") return pedirVideo(data);
+  await enfileirar("gerar_arte", data);
   return AVISO_FILA;
 }
 

@@ -5,11 +5,13 @@
 //
 // Fluxo: o que a rotina gera no PC sobe para o Supabase (texto) e o R2 (artes, vídeos).
 // O que você muda no painel (aprovar, legenda, slides, cenas) desce para os arquivos locais.
-// Pedidos do painel (gerar texto/arte/vídeo, mudar calendário, rodar rotina) rodam aqui, com Python e a voz local.
+// Pedidos do painel (gerar texto/arte, mudar calendário, rodar rotina) rodam aqui, com Python e a voz local.
+// Vídeos e narrações vão para o GitHub Actions (scripts/nuvem.mjs); o PC baixa o resultado e só gera aqui
+// se o pedido for marcado para o PC ou ficar mais de 30 minutos parado na fila da nuvem.
 // A partir das 19h (PUBLICAR_HORA), os posts aprovados do dia são publicados no Instagram (scripts/instagram.mjs).
 import { createHash } from "node:crypto";
 import { spawn } from "node:child_process";
-import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, unlinkSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, unlinkSync, utimesSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { RAIZ, TIPOS, banco, carregarEnv, r2 } from "./_comum.mjs";
 import { publicarDoDia } from "./instagram.mjs";
@@ -194,9 +196,55 @@ function escreverLocal(pasta, p) {
 }
 
 let avisoR2 = false;
+const RE_MIDIA = /^[a-z0-9_-]+\.(png|mp4|m4a)$/;
+
+/** Informações da geração que vão junto do vídeo/narração no banco (o assistente lê; a nuvem compara a assinatura). */
+function infoLocal(dir, nome) {
+  const json = (arq) => { try { return JSON.parse(readFileSync(arq, "utf-8")); } catch { return undefined; } };
+  if (nome === "video.mp4") return { info: json(path.join(dir, "video.json")), assinatura: ler(path.join(dir, ".html", "assinatura.txt")).trim() || undefined };
+  if (nome === "narracao.m4a") return { info: json(path.join(dir, ".html", "video", "narracao.json")) };
+  return {};
+}
+
+/** Vídeos e narrações feitos no GitHub Actions (marcados "nuvem") descem para a pasta do post. */
+async function descerDaNuvem(pasta, atuais) {
+  if (!arm || !atuais.some((m) => m.nuvem)) return null;
+  const dir = path.join(RAIZ, pasta);
+  const lista = [];
+  let video = false;
+  for (const m of atuais) {
+    if (!m.nuvem) { lista.push(m); continue; }
+    try {
+      const corpo = await arm.baixar(m.chave);
+      if (!corpo) { log(`  ${m.chave} sumiu do R2; ignorado`); continue; }
+      const arq = path.join(dir, m.nome);
+      writeFileSync(arq, corpo);
+      utimesSync(arq, new Date(), new Date(m.mtime));
+      if (m.nome === "video.mp4") {
+        video = true;
+        if (m.info) writeFileSync(path.join(dir, "video.json"), JSON.stringify(m.info, null, 2), "utf-8");
+        if (m.assinatura) { mkdirSync(path.join(dir, ".html"), { recursive: true }); writeFileSync(path.join(dir, ".html", "assinatura.txt"), m.assinatura, "utf-8"); }
+      }
+      if (m.nome === "narracao.m4a" && m.info) {
+        mkdirSync(path.join(dir, ".html", "video"), { recursive: true });
+        writeFileSync(path.join(dir, ".html", "video", "narracao.json"), JSON.stringify(m.info, null, 2), "utf-8");
+      }
+      const { nuvem, ...resto } = m;
+      lista.push({ ...resto, tamanho: corpo.length, mtime: Math.floor(statSync(arq).mtimeMs) });
+      log(`  baixado da nuvem: ${pasta}/${m.nome} (${(corpo.length / 1024 / 1024).toFixed(1)} MB)`);
+    } catch (e) {
+      lista.push(m); // tenta de novo na próxima volta; enquanto isso a cópia da nuvem é preservada
+      log(`  erro ao baixar ${m.chave}: ${e.message}`);
+    }
+  }
+  // vídeo novo da nuvem: a prévia de narração antiga do PC não vale mais
+  if (video && !lista.some((m) => m.nome === "narracao.m4a")) { try { unlinkSync(path.join(dir, "narracao.m4a")); } catch {} }
+  return lista;
+}
+
 async function sincronizarMidias(pasta, atuais) {
   const dir = path.join(RAIZ, pasta);
-  const locais = readdirSync(dir).filter((n) => /^[a-z0-9_-]+\.(png|mp4)$/.test(n)).sort();
+  const locais = readdirSync(dir).filter((n) => RE_MIDIA.test(n)).sort();
   if (!arm) {
     if (!avisoR2) { log("R2 sem chaves (R2_ACCESS_KEY_ID/R2_SECRET_ACCESS_KEY no .env): artes e vídeos não sobem ainda."); avisoR2 = true; }
     return null;
@@ -208,14 +256,19 @@ async function sincronizarMidias(pasta, atuais) {
     const velho = atuais.find((m) => m.nome === nome);
     const chave = `midia/${pasta}/${nome}`;
     if (velho && velho.chave === chave && velho.tamanho === st.size && velho.mtime === Math.floor(st.mtimeMs)) { lista.push(velho); continue; }
+    if (velho?.nuvem) { lista.push(velho); continue; } // ainda não desceu da nuvem: a cópia de lá vale
     const corpo = readFileSync(path.join(dir, nome));
     await arm.enviar(chave, corpo, TIPOS[path.extname(nome)]);
     if (velho && velho.chave !== chave) await arm.apagar(velho.chave).catch(() => {}); // pasta remarcada: some a cópia antiga
-    lista.push({ nome, chave, tamanho: st.size, mtime: Math.floor(st.mtimeMs), versao: sha1(corpo).slice(0, 10) });
+    lista.push({ nome, chave, tamanho: st.size, mtime: Math.floor(st.mtimeMs), versao: sha1(corpo).slice(0, 10), ...infoLocal(dir, nome) });
     mudou = true;
     log(`  enviado ${chave} (${(st.size / 1024 / 1024).toFixed(1)} MB)`);
   }
-  for (const m of atuais) if (!locais.includes(m.nome)) { await arm.apagar(m.chave).catch(() => {}); mudou = true; }
+  for (const m of atuais) {
+    if (locais.includes(m.nome)) continue;
+    if (m.nuvem) { lista.push(m); continue; } // nunca apaga o que a nuvem gerou e o PC ainda não baixou
+    await arm.apagar(m.chave).catch(() => {}); mudou = true;
+  }
   return mudou ? lista : null;
 }
 
@@ -243,8 +296,17 @@ async function sincronizarPosts() {
       row = { ...row, midias: row && row.pasta === pasta ? row.midias : [] };
       subiu++;
     }
-    const midias = await sincronizarMidias(pasta, row?.midias ?? []);
-    if (midias) await sql`update painel.posts set midias = ${sql.json(midias)}, atualizado_em = now() where data = ${data}`;
+    let atuais = row?.midias ?? [];
+    const descidas = await descerDaNuvem(pasta, atuais);
+    if (descidas) {
+      // só grava se a nuvem não mexeu nas mídias enquanto baixava (senão a próxima volta resolve)
+      await sql`update painel.posts set midias = ${sql.json(descidas)}, atualizado_em = now()
+        where data = ${data} and coalesce(midias, '[]'::jsonb) = ${sql.json(atuais)}`;
+      atuais = descidas;
+    }
+    const midias = await sincronizarMidias(pasta, atuais);
+    if (midias) await sql`update painel.posts set midias = ${sql.json(midias)}, atualizado_em = now()
+      where data = ${data} and coalesce(midias, '[]'::jsonb) = ${sql.json(atuais)}`;
   }
   // pastas que sumiram do PC (apagadas ou movidas para posts/_arquivo)
   for (const [data, row] of banco) {
@@ -286,8 +348,9 @@ async function executar(t) {
       if (!pasta) return { ok: false, saida: "O post ainda não tem texto." };
       return rodarPython(["ferramentas/gerar_posts.py", path.join(RAIZ, pasta)], 10);
     case "gerar_video":
+    case "gerar_audio":
       if (!pasta) return { ok: false, saida: "O post ainda não tem texto." };
-      return rodarPython(["ferramentas/gerar_video.py", path.join(RAIZ, pasta)]);
+      return rodarPython(["ferramentas/gerar_video.py", path.join(RAIZ, pasta), ...(t.tipo === "gerar_audio" ? ["--so-audio"] : [])]);
     case "alterar_calendario":
       gravarNoCalendario(t.args.campos);
       return rodarPython(["ferramentas/montar_calendario.py", "--so-markdown"], 2);
@@ -323,7 +386,10 @@ async function processarPedidos() {
   for (;;) {
     const [t] = await sql`
       update painel.tarefas set status = 'rodando', iniciado_em = now()
-      where id = (select id from painel.tarefas where status = 'pendente' and tipo <> 'remarcar' order by id limit 1 for update skip locked)
+      where id = (select id from painel.tarefas where status = 'pendente' and tipo <> 'remarcar'
+        -- pedidos da nuvem (GitHub Actions) só caem aqui se ficarem 30 min sem ninguém pegar
+        and (coalesce(args->>'onde', 'pc') <> 'nuvem' or criado_em < now() - interval '30 minutes')
+        order by id limit 1 for update skip locked)
       returning id::int, tipo, data::text, args`;
     if (!t) return feitos;
     log(`pedido #${t.id}: ${t.tipo}${t.data ? ` ${t.data}` : ""}`);
