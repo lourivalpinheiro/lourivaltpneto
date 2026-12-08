@@ -11,6 +11,7 @@ import { PostgresSaver } from "@langchain/langgraph-checkpoint-postgres";
 import { ToolNode } from "@langchain/langgraph/prebuilt";
 import { z } from "zod";
 import * as conteudo from "./conteudo";
+import { sql } from "./db";
 import * as datas from "./remarcar";
 
 // Cadeia do assistente do painel (conversa): modelos rápidos primeiro. A geração dos posts usa LLM_MODELOS (qualidade).
@@ -360,6 +361,8 @@ export async function conversar(conversa: string, mensagemOriginal: string) {
     }
   }
   const ultima = r.messages.at(-1)!;
+  await registrar(conversa, mensagem, r.messages.filter((m) => m.getType() === "human" || (m.getType() === "ai" && textoDe(m).trim())).length)
+    .catch((e) => console.error("índice de conversas:", e));
   const aviso = removeu
     ? "⚠️ Sua mensagem tinha algo parecido com uma senha ou chave. Removi da conversa antes de enviar à IA. Se era uma credencial de verdade, troque-a no serviço de origem e guarde só no arquivo .env do computador.\n\n"
     : "";
@@ -369,4 +372,70 @@ export async function conversar(conversa: string, mensagemOriginal: string) {
     imagens: [...imagens],
     modelo: String((ultima.response_metadata as Record<string, unknown>)?.model_name ?? ""),
   };
+}
+
+// ------------------------------------------------------------- conversas
+// Índice em painel.conversas (título, datas, contagem); as mensagens ficam no LangGraph (painel_agente).
+
+export type MensagemTela = { de: "eu" | "agente"; texto: string; imagens?: string[]; ferramentas?: string[] };
+export type ConversaResumo = { id: string; titulo: string; mensagens: number; criadaEm: string; atualizadaEm: string };
+
+const RE_CONVERSA = /^[a-zA-Z0-9-]{8,64}$/;
+const tituloDe = (texto: string) => { const t = texto.replace(/\s+/g, " ").trim(); return t.length > 70 ? `${t.slice(0, 67)}…` : t; };
+
+async function mensagensSalvas(conversa: string): Promise<BaseMessage[]> {
+  const t = await memoria().getTuple({ configurable: { thread_id: conversa } });
+  return ((t?.checkpoint.channel_values as { messages?: BaseMessage[] } | undefined)?.messages) ?? [];
+}
+
+/** Mensagens da conversa no formato da tela: perguntas do autor e respostas finais, com as ferramentas usadas em cada uma. */
+export async function historico(conversa: string): Promise<MensagemTela[]> {
+  if (!RE_CONVERSA.test(conversa)) return [];
+  const saida: MensagemTela[] = [];
+  let ferramentas: string[] = [], imagens: string[] = [];
+  for (const m of await mensagensSalvas(conversa)) {
+    const tipo = m.getType();
+    if (tipo === "human") { saida.push({ de: "eu", texto: textoDe(m) }); ferramentas = []; imagens = []; }
+    else if (tipo === "tool") {
+      ferramentas.push(String((m as unknown as { name?: string }).name ?? "ferramenta"));
+      imagens.push(...(textoDe(m).match(/\/api\/arquivo\/[^"\\s]+\.png\?v=[a-z0-9]+/g) ?? []));
+    } else if (tipo === "ai" && textoDe(m).trim()) {
+      saida.push({ de: "agente", texto: ocultarSegredos(textoDe(m)), ferramentas, imagens: [...new Set(imagens)] });
+      ferramentas = []; imagens = [];
+    }
+  }
+  return saida;
+}
+
+async function registrar(conversa: string, mensagem: string, total: number) {
+  await sql`
+    insert into painel.conversas (id, titulo, mensagens) values (${conversa}, ${tituloDe(mensagem)}, ${total})
+    on conflict (id) do update set mensagens = excluded.mensagens, atualizada_em = now()`;
+}
+
+/** Lista as conversas (as antigas, de antes do índice, entram na primeira listagem). */
+export async function listarConversas(): Promise<ConversaResumo[]> {
+  const soltas = await sql<{ thread_id: string }[]>`
+    select distinct thread_id from painel_agente.checkpoints c
+    where thread_id not like 'teste-%' and not exists (select 1 from painel.conversas v where v.id = c.thread_id)`;
+  for (const { thread_id } of soltas) {
+    const msgs = await historico(thread_id);
+    const primeira = msgs.find((m) => m.de === "eu");
+    if (primeira) await registrar(thread_id, primeira.texto, msgs.length);
+  }
+  return sql<ConversaResumo[]>`
+    select id, titulo, mensagens, criada_em::text as "criadaEm", atualizada_em::text as "atualizadaEm"
+    from painel.conversas order by atualizada_em desc limit 200`;
+}
+
+export async function apagarConversa(conversa: string) {
+  if (!RE_CONVERSA.test(conversa)) throw new Error("Conversa inválida.");
+  await memoria().deleteThread(conversa);
+  await sql`delete from painel.conversas where id = ${conversa}`;
+}
+
+export async function apagarTodasConversas() {
+  const ids = await sql<{ id: string }[]>`select id from painel.conversas`;
+  for (const { id } of ids) await memoria().deleteThread(id);
+  await sql`delete from painel.conversas`;
 }

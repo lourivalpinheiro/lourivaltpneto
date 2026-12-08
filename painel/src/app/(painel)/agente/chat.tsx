@@ -1,10 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { Bot, LoaderCircle, MessageSquarePlus, SendHorizontal, Wrench } from "lucide-react";
+import { Bot, History, LoaderCircle, MessageSquarePlus, SendHorizontal, Wrench } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -20,32 +21,29 @@ const SUGESTOES = [
   "Crie um post para o próximo sábado convidando para a reunião da UMP, com base em Sl 133.1.",
 ];
 
-const CHAVE = "conversa-agente";
 const novoId = () => crypto.randomUUID();
 
-function salvo(): { id: string; msgs: Msg[] } | null {
-  try { return JSON.parse(sessionStorage.getItem(CHAVE) ?? "null"); } catch { return null; }
-}
-
-// Renderizado só no navegador (ver chat-cliente.tsx), então pode ler o sessionStorage direto.
-export function Chat() {
+/** Conversa com o assistente. O histórico fica no banco; o endereço (/agente?c=…) diz qual conversa está aberta. */
+export function Chat({ conversaSalva, inicial }: { conversaSalva: string | null; inicial: Msg[] }) {
   const router = useRouter();
-  const [conversa, setConversa] = useState(() => salvo()?.id ?? novoId());
-  const [msgs, setMsgs] = useState<Msg[]>(() => salvo()?.msgs ?? []);
+  const [conversa, setConversa] = useState(() => conversaSalva ?? novoId());
+  const [msgs, setMsgs] = useState<Msg[]>(inicial);
   const [texto, setTexto] = useState("");
   const [pensando, setPensando] = useState(false);
   const fim = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (conversa) sessionStorage.setItem(CHAVE, JSON.stringify({ id: conversa, msgs }));
-    fim.current?.scrollIntoView({ behavior: "smooth" });
-  }, [msgs, conversa, pensando]);
+    const calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    fim.current?.scrollIntoView({ behavior: msgs.length > inicial.length && !calmo ? "smooth" : "instant" });
+  }, [msgs, pensando, inicial.length]);
 
   async function enviar(mensagem: string) {
     mensagem = mensagem.trim();
     if (!mensagem || pensando) return;
     setMsgs((m) => [...m, { de: "eu", texto: mensagem }]);
     setTexto("");
+    // a conversa ganha endereço próprio: dá para voltar a ela depois (tela Conversas)
+    if (!window.location.search.includes(conversa)) window.history.replaceState(null, "", `/agente?c=${conversa}`);
     setPensando(true);
     try {
       const r = await fetch("/api/agente", {
@@ -68,6 +66,7 @@ export function Chat() {
   function nova() {
     setConversa(novoId());
     setMsgs([]);
+    window.history.replaceState(null, "", "/agente");
   }
 
   return (
@@ -77,19 +76,24 @@ export function Chat() {
           <h1 className="font-heading text-2xl font-bold md:text-3xl">Assistente</h1>
           <p className="hidden text-sm text-muted-foreground sm:block">Peça textos, artes e mudanças no calendário. A aprovação continua sendo sua.</p>
         </div>
-        <Button variant="outline" size="lg" className="shrink-0" onClick={nova} disabled={pensando} aria-label="Nova conversa">
-          <MessageSquarePlus /><span className="hidden sm:inline">Nova conversa</span>
-        </Button>
+        <div className="flex shrink-0 gap-2">
+          <Button variant="ghost" size="lg" nativeButton={false} render={<Link href="/agente/conversas" />} aria-label="Conversas anteriores">
+            <History /><span className="hidden sm:inline">Conversas</span>
+          </Button>
+          <Button variant="outline" size="lg" onClick={nova} disabled={pensando} aria-label="Nova conversa">
+            <MessageSquarePlus /><span className="hidden sm:inline">Nova conversa</span>
+          </Button>
+        </div>
       </div>
 
-      <Card className="min-h-0 flex-1 overflow-y-auto p-3 md:p-4">
+      <Card className="min-h-0 flex-1 overflow-y-auto p-3 md:p-4" role="log" aria-live="polite" aria-label="Conversa com o assistente">
         {msgs.length === 0 && (
           <div className="grid gap-3 py-2 text-center md:py-6">
             <Bot className="mx-auto size-8 text-primary md:size-10" />
             <p className="text-muted-foreground">Experimente:</p>
             <div className="grid gap-2 sm:grid-cols-2">
               {SUGESTOES.map((s) => (
-                <button key={s} onClick={() => enviar(s)} className="rounded-lg border p-3 text-left text-sm transition-colors hover:bg-muted">
+                <button key={s} onClick={() => enviar(s)} className="rounded-lg border p-3 text-left text-sm transition-colors outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50">
                   {s}
                 </button>
               ))}
@@ -129,7 +133,7 @@ export function Chat() {
             </div>
           ))}
           {pensando && (
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <div role="status" className="flex items-center gap-2 text-sm text-muted-foreground">
               <LoaderCircle className="size-4 animate-spin" /> Trabalhando… (gerar texto e arte pode levar 1 minuto)
             </div>
           )}
@@ -146,6 +150,7 @@ export function Chat() {
           onChange={(e) => setTexto(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && window.matchMedia("(pointer: fine)").matches) { e.preventDefault(); enviar(texto); } }}
           placeholder="Escreva sua mensagem…"
+          aria-label="Mensagem para o assistente"
           rows={2}
           className="max-h-40 min-h-12 resize-none text-base md:text-sm"
           disabled={pensando}

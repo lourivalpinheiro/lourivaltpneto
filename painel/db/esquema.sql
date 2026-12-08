@@ -68,6 +68,16 @@ create table if not exists painel.config (
   atualizado_em timestamptz not null default now()
 );
 
+-- índice das conversas com o assistente (as mensagens ficam em painel_agente, pelo LangGraph)
+create table if not exists painel.conversas (
+  id            text primary key,
+  titulo        text not null default '',
+  mensagens     int  not null default 0,
+  criada_em     timestamptz not null default now(),
+  atualizada_em timestamptz not null default now()
+);
+create index if not exists conversas_recentes on painel.conversas (atualizada_em desc);
+
 create table if not exists painel.falhas_login (
   id bigserial primary key,
   em timestamptz not null default now()
@@ -79,4 +89,5 @@ alter table painel.posts        enable row level security;
 alter table painel.tarefas      enable row level security;
 alter table painel.falhas_login enable row level security;
 alter table painel.config       enable row level security;
+alter table painel.conversas    enable row level security;
 revoke all on schema painel from anon, authenticated;

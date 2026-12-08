@@ -1,7 +1,13 @@
+import { historico } from "@/lib/server/agente";
 import { exigirSessao } from "@/lib/server/sessao";
-import { ChatCliente } from "./chat-cliente";
+import { Chat } from "./chat";
 
-export default async function PaginaAgente() {
+// /agente           → conversa nova
+// /agente?c=<id>    → continua uma conversa salva (o histórico vem do banco)
+export default async function PaginaAgente({ searchParams }: PageProps<"/agente">) {
   await exigirSessao();
-  return <ChatCliente />;
+  const c = (await searchParams).c;
+  const id = typeof c === "string" && /^[a-zA-Z0-9-]{8,64}$/.test(c) ? c : null;
+  const msgs = id ? await historico(id) : [];
+  return <Chat key={id ?? "nova"} conversaSalva={id} inicial={msgs} />;
 }

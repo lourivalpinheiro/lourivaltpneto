@@ -15,18 +15,18 @@ import { rodarRotina } from "./acoes";
 function CartaoPost({ item, hoje }: { item: Resumo; hoje: string }) {
   const passado = item.data < hoje;
   const conteudo = (
-    <Card className={`group h-full gap-0 overflow-hidden p-0 transition-shadow hover:shadow-md ${passado ? "opacity-60" : ""}`}>
+    <Card className={`group h-full gap-0 overflow-hidden p-0 transition-shadow hover:shadow-md ${passado ? "bg-muted/60" : ""}`}>
       <div className="relative aspect-[4/5] bg-gradient-to-br from-[#13643f] via-[#0D5131] to-[#063A23]">
         {item.capa ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={item.capa} alt={item.tema} className={`h-full w-full object-cover ${item.formato === "animacao" ? "object-top" : ""}`} loading="lazy" />
+          <img src={item.capa} alt="" className={`h-full w-full object-cover ${item.formato === "animacao" ? "object-top" : ""} ${passado ? "opacity-50 grayscale" : ""}`} loading="lazy" />
         ) : (
           <div className="flex h-full items-center justify-center text-[#B9D532]/70">
             {item.formato === "reels" || item.formato === "animacao" ? <Clapperboard className="size-10" /> : item.formato === "story" ? <Sparkles className="size-10" /> : <ImageIcon className="size-10" />}
           </div>
         )}
         <div className="absolute top-1.5 left-1.5 rounded-md bg-black/60 px-1.5 py-0.5 text-[11px] font-semibold text-white sm:top-2 sm:left-2 sm:px-2 sm:py-1 sm:text-xs">
-          {dataCurta(item.data, item.dia)}
+          {dataCurta(item.data, item.dia)}{passado ? " · passou" : ""}
         </div>
         <StatusBadge status={item.status} className="absolute bottom-1.5 left-1.5 sm:top-2 sm:right-2 sm:bottom-auto sm:left-auto" />
       </div>
@@ -41,7 +41,12 @@ function CartaoPost({ item, hoje }: { item: Resumo; hoje: string }) {
     </Card>
   );
   if (item.formato === "story") return <div title="Stories são feitos direto no app">{conteudo}</div>;
-  return <Link href={`/post/${item.data}`} prefetch={false}>{conteudo}</Link>;
+  return (
+    <Link href={`/post/${item.data}`} prefetch={false} aria-label={`${dataCurta(item.data, item.dia)}: ${item.tema}`}
+      className="rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/60">
+      {conteudo}
+    </Link>
+  );
 }
 
 function Grade({ itens, hoje, vazio }: { itens: Resumo[]; hoje: string; vazio: string }) {

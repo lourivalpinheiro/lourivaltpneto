@@ -22,7 +22,7 @@ export function AvisoPausa({ estado }: { estado: EstadoPublicacao }) {
   if (!estado.pausada) {
     return (
       <div className="flex justify-end">
-        <Button variant="ghost" size="sm" disabled={ocupado} onClick={() => rodar(() => pausarPublicacao(""))} className="text-muted-foreground">
+        <Button variant="ghost" size="sm" disabled={ocupado} onClick={() => rodar(() => pausarPublicacao(""))} className="h-11 text-muted-foreground sm:h-8">
           {ocupado ? <LoaderCircle className="animate-spin" /> : <CirclePause />} Pausar publicação
         </Button>
       </div>
@@ -37,7 +37,7 @@ export function AvisoPausa({ estado }: { estado: EstadoPublicacao }) {
         {estado.motivo && <> Motivo: {estado.motivo}.</>}
         {desde && <span className="text-amber-800 dark:text-amber-300"> (desde {desde}{estado.por === "assistente" ? ", pelo assistente" : ""})</span>}
       </p>
-      <Button size="sm" disabled={ocupado} onClick={() => rodar(retomarPublicacao)}>
+      <Button size="sm" className="h-11 sm:h-8" disabled={ocupado} onClick={() => rodar(retomarPublicacao)}>
         {ocupado ? <LoaderCircle className="animate-spin" /> : <CirclePlay />} Retomar
       </Button>
     </div>

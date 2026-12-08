@@ -103,7 +103,7 @@ export function EditorPost({ post }: { post: Detalhe }) {
       </div>
       <div className="flex items-start justify-between gap-4">
         <div className="grid min-w-0 gap-1">
-          <Link href="/" className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+          <Link href="/" className="-my-1.5 flex w-fit items-center gap-1 py-1.5 text-sm text-muted-foreground hover:text-foreground">
             <ArrowLeft className="size-4" /> Pauta
           </Link>
           <h1 className="font-heading text-2xl leading-tight font-bold break-words md:text-3xl">{post.tema}</h1>
@@ -148,7 +148,7 @@ export function EditorPost({ post }: { post: Detalhe }) {
                   <CardTitle>Vídeo</CardTitle>
                   <CardDescription>{post.video ? "Reels animado, 1080×1920, narrado com a sua voz." : "Ainda sem vídeo."}</CardDescription>
                   <CardAction>
-                    <Button variant="outline" size="sm" disabled={ocupado || !temTexto || naFila.length > 0} onClick={() => rodar("arte", () => gerarArte(post.data))}>
+                    <Button variant="outline" size="sm" className="h-11 sm:h-8" disabled={ocupado || !temTexto || naFila.length > 0} onClick={() => rodar("arte", () => gerarArte(post.data))}>
                       {ocupado && acao === "arte" ? <LoaderCircle className="animate-spin" /> : <Clapperboard />} {post.video ? "Refazer" : "Gerar vídeo"}
                     </Button>
                   </CardAction>
@@ -177,7 +177,7 @@ export function EditorPost({ post }: { post: Detalhe }) {
                           <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">{i + 1}</span>
                           <Input value={c.texto} onChange={(e) => mudar("texto", e.target.value)} aria-label={`Texto na tela da cena ${i + 1}`} className="h-9 min-w-0 flex-1 font-semibold uppercase" />
                           <select value={c.visual} onChange={(e) => mudar("visual", e.target.value)} aria-label={`Ilustração da cena ${i + 1}`}
-                            className="h-9 w-full rounded-md border bg-background px-2 text-sm sm:w-auto sm:max-w-36 sm:shrink-0">
+                            className="h-9 w-full rounded-md border border-input bg-background px-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:w-auto sm:max-w-36 sm:shrink-0">
                             {VISUAIS.map((v) => <option key={v} value={v}>{v.replace("_", " ")}</option>)}
                           </select>
                         </div>
@@ -210,7 +210,7 @@ export function EditorPost({ post }: { post: Detalhe }) {
                 <CardTitle>Artes</CardTitle>
                 <CardDescription>{post.imagens.length ? `${post.imagens.length} imagem(ns), 1080×1350` : "Ainda sem arte."}</CardDescription>
                 <CardAction>
-                  <Button variant="outline" size="sm" disabled={ocupado || !temTexto} onClick={() => rodar("arte", () => gerarArte(post.data))}>
+                  <Button variant="outline" size="sm" className="h-11 sm:h-8" disabled={ocupado || !temTexto} onClick={() => rodar("arte", () => gerarArte(post.data))}>
                     {ocupado && acao === "arte" ? <LoaderCircle className="animate-spin" /> : <ImagePlay />} Gerar arte
                   </Button>
                 </CardAction>
@@ -221,7 +221,7 @@ export function EditorPost({ post }: { post: Detalhe }) {
                     <figure key={src} className="group relative w-[78%] shrink-0 snap-center overflow-hidden rounded-lg border sm:w-auto">
                       <a href={src} target="_blank" rel="noreferrer">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={src} alt={`Slide ${i + 1}`} className="aspect-[4/5] w-full object-cover" />
+                        <img src={src} alt={`Arte ${i + 1} de ${post.imagens.length}: ${post.tema}`} className="aspect-[4/5] w-full object-cover" />
                       </a>
                       <a
                         href={src}
@@ -243,13 +243,22 @@ export function EditorPost({ post }: { post: Detalhe }) {
               <CardTitle>Legenda</CardTitle>
               <CardDescription>Editar volta o post para rascunho.</CardDescription>
               <CardAction>
-                <Button variant="outline" size="sm" onClick={() => { navigator.clipboard.writeText(legenda); toast.success("Legenda copiada."); }}>
+                <Button variant="outline" size="sm" className="h-11 sm:h-8" onClick={() => { navigator.clipboard.writeText(legenda); toast.success("Legenda copiada."); }}>
                   <Copy /> Copiar
                 </Button>
               </CardAction>
             </CardHeader>
             <CardContent className="grid gap-3">
-              <Textarea value={legenda} onChange={(e) => setLegenda(e.target.value)} rows={14} className="font-[inherit] text-sm" />
+              <Textarea value={legenda} onChange={(e) => setLegenda(e.target.value)} rows={14} className="font-[inherit] text-base md:text-sm" aria-label="Legenda do post" aria-describedby="contador-legenda" />
+              {(() => {
+                const hashtags = (legenda.match(/#[\p{L}\p{N}_]+/gu) ?? []).length;
+                const passou = legenda.length > 2200 || hashtags > 30;
+                return (
+                  <p id="contador-legenda" className={`text-xs ${passou ? "font-medium text-destructive" : "text-muted-foreground"}`}>
+                    {legenda.length}/2200 caracteres · {hashtags}/30 hashtags{passou ? " · o Instagram não aceita mais que isso" : ""}
+                  </p>
+                );
+              })()}
               <div className="flex justify-end gap-2">
                 {legendaMudou && <Button variant="ghost" onClick={() => setLegenda(post.legenda)}><RotateCcw /> Desfazer</Button>}
                 <Button variant="secondary" disabled={!legendaMudou || ocupado} onClick={() => rodar("legenda", () => salvarLegenda(post.data, legenda))}>
