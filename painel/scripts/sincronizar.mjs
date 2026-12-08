@@ -288,7 +288,9 @@ const git = (...args) => { try { return execFileSync("git", args, { cwd: RAIZ, e
 function bancoMaisNovo(pasta, row) {
   if (!NA_NUVEM || !row || row.pasta !== pasta || !row.atualizado_em) return false;
   if (git("status", "--porcelain", "--", pasta).trim()) return false; // mudou nesta rodada (rotina ou pedido): o arquivo vale
-  const commit = Number(git("log", "-1", "--format=%ct", "--", pasta).trim()) * 1000;
+  // só os arquivos de texto contam (uma arte nova commitada depois não torna o texto do git mais novo)
+  const textos = ["conteudo.json", "legenda.txt", "roteiro.md"].map((n) => `${pasta}/${n}`);
+  const commit = Number(git("log", "-1", "--format=%ct", "--", ...textos).trim()) * 1000;
   return Boolean(commit) && commit < new Date(row.atualizado_em).getTime();
 }
 
