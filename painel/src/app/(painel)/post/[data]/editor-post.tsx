@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { toast } from "sonner";
 import {
-  ArrowLeft, Check, Copy, Download, ImagePlay, LoaderCircle, RotateCcw, Sparkles, Undo2,
+  ArrowLeft, BookOpen, Check, Clapperboard, Clock, Copy, Download, ExternalLink, ImagePlay, LoaderCircle, RotateCcw, Save, Sparkles, TriangleAlert, Undo2,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -16,8 +16,16 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { dataCurta, FORMATO, StatusBadge } from "@/components/status";
-import type { Detalhe } from "@/lib/server/conteudo";
-import { aprovar, gerarArte, gerarTexto, salvarLegenda, voltarParaRascunho, type Resultado } from "../../acoes";
+import { Input } from "@/components/ui/input";
+import type { Cena, Detalhe } from "@/lib/server/conteudo";
+import { referencias, type Fonte } from "@/lib/referencias";
+import { aprovar, gerarArte, gerarTexto, salvarCenas, salvarLegenda, voltarParaRascunho, type Resultado } from "../../acoes";
+
+const NOME_TAREFA: Record<string, string> = {
+  gerar_texto: "Gerar o texto", gerar_arte: "Gerar a arte", gerar_video: "Gerar o vídeo",
+  alterar_calendario: "Atualizar o calendário", rotina: "Rodar a rotina",
+};
+const VISUAIS = ["pergunta", "pessoa", "multidao", "criacao", "cruz", "tumulo_vazio", "biblia", "coroa", "coracao", "luz", "caminho", "correntes", "balanca", "tabuas", "pao_calice", "agua", "mundo", "igreja", "trono", "estrela", "lampada", "ovelha", "versiculo", "texto"];
 
 export function EditorPost({ post }: { post: Detalhe }) {
   const router = useRouter();
@@ -27,6 +35,19 @@ export function EditorPost({ post }: { post: Detalhe }) {
   const [instrucoes, setInstrucoes] = useState("");
   const [conferidos, setConferidos] = useState<boolean[]>(post.verificar.map(() => false));
 
+  const [cenas, setCenas] = useState<Cena[]>(post.cenas);
+  const cenasMudaram = JSON.stringify(cenas) !== JSON.stringify(post.cenas);
+  const animacao = post.formato === "animacao";
+  const naFila = post.tarefas.filter((t) => t.status === "pendente" || t.status === "rodando");
+  const comErro = post.tarefas.find((t) => t.status === "erro");
+
+  // enquanto o computador trabalha num pedido, a página se atualiza sozinha
+  useEffect(() => {
+    if (!naFila.length) return;
+    const id = setInterval(() => router.refresh(), 10000);
+    return () => clearInterval(id);
+  }, [naFila.length, router]);
+
   const tudoConferido = conferidos.every(Boolean);
   const legendaMudou = legenda.trim() !== post.legenda.trim();
   const temTexto = post.status !== "sem texto";
@@ -35,13 +56,14 @@ export function EditorPost({ post }: { post: Detalhe }) {
     setAcao(nome);
     iniciar(async () => {
       const r = await fn();
-      if (r.ok) toast.success(r.msg);
+      if (r.ok) toast.success(r.msg, { duration: 8000 });
       else toast.error(r.erro, { duration: 10000 });
       router.refresh();
     });
   }
 
-  const pendencia = !temTexto ? "Gere o texto primeiro" : legendaMudou ? "Salve a legenda antes" : !tudoConferido ? "Marque os itens conferidos" : "";
+  const pendencia = !temTexto ? "Gere o texto primeiro" : animacao && !post.video ? "Falta o vídeo" : naFila.length ? "Aguarde o pedido na fila"
+    : legendaMudou || cenasMudaram ? "Salve as mudanças antes" : !tudoConferido ? "Marque os itens conferidos" : "";
   const botaoStatus = post.status === "aprovado" ? (
     <Button size="lg" variant="outline" className="w-full md:w-auto" disabled={ocupado} onClick={() => rodar("rascunho", () => voltarParaRascunho(post.data))}>
       {ocupado && acao === "rascunho" ? <LoaderCircle className="animate-spin" /> : <Undo2 />} Voltar para rascunho
@@ -85,9 +107,83 @@ export function EditorPost({ post }: { post: Detalhe }) {
         <div className="hidden md:flex">{botaoStatus}</div>
       </div>
 
+      {naFila.map((t) => (
+        <div key={t.id} className="flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">
+          {t.status === "rodando" ? <LoaderCircle className="mt-0.5 size-4 shrink-0 animate-spin" /> : <Clock className="mt-0.5 size-4 shrink-0" />}
+          <p>
+            <b>{NOME_TAREFA[t.tipo] ?? t.tipo}</b>: {t.status === "rodando" ? "seu computador está trabalhando nisso agora" : "na fila; seu computador faz assim que estiver ligado"}
+            {" "}(pedido em {t.criadoEm}). Esta página se atualiza sozinha.
+          </p>
+        </div>
+      ))}
+      {!naFila.length && comErro && (
+        <details className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm">
+          <summary className="flex cursor-pointer items-center gap-2 font-medium text-destructive">
+            <TriangleAlert className="size-4" /> {NOME_TAREFA[comErro.tipo] ?? comErro.tipo} deu erro ({comErro.criadoEm})
+          </summary>
+          <pre className="mt-2 max-h-48 overflow-auto text-xs whitespace-pre-wrap text-muted-foreground">{comErro.resultado?.slice(-1500)}</pre>
+        </details>
+      )}
+
       <div className="grid min-w-0 gap-5 pb-16 md:gap-6 md:pb-0 lg:grid-cols-[1.4fr_1fr]">
         <div className="grid min-w-0 content-start gap-5 md:gap-6">
-          {post.formato === "reels" ? (
+          {animacao ? (
+            <>
+              <Card>
+                <CardHeader>
+                  <CardTitle>Vídeo</CardTitle>
+                  <CardDescription>{post.video ? "Reels animado, 1080×1920, narrado com a sua voz." : "Ainda sem vídeo."}</CardDescription>
+                  <CardAction>
+                    <Button variant="outline" size="sm" disabled={ocupado || !temTexto || naFila.length > 0} onClick={() => rodar("arte", () => gerarArte(post.data))}>
+                      {ocupado && acao === "arte" ? <LoaderCircle className="animate-spin" /> : <Clapperboard />} {post.video ? "Refazer" : "Gerar vídeo"}
+                    </Button>
+                  </CardAction>
+                </CardHeader>
+                {post.video && (
+                  <CardContent className="grid justify-items-center gap-3">
+                    <video key={post.video} src={post.video} poster={post.capa ?? undefined} controls playsInline preload="metadata"
+                      className="aspect-[9/16] max-h-[70svh] w-full max-w-sm rounded-xl border bg-black object-contain" />
+                    <a href={post.video} download={`${post.data}_animacao.mp4`} className="flex items-center gap-1.5 text-sm text-primary hover:underline">
+                      <Download className="size-4" /> Baixar vídeo para postar
+                    </a>
+                  </CardContent>
+                )}
+              </Card>
+              <Card>
+                <CardHeader>
+                  <CardTitle>Cenas</CardTitle>
+                  <CardDescription>A narração é o que a voz fala; o texto aparece grande na tela. Salvar pede um vídeo novo.</CardDescription>
+                </CardHeader>
+                <CardContent className="grid gap-4">
+                  {cenas.map((c, i) => {
+                    const mudar = (campo: keyof Cena, valor: string) => setCenas((a) => a.map((x, j) => (j === i ? { ...x, [campo]: valor } : x)));
+                    return (
+                      <div key={i} className="grid gap-2 rounded-lg border p-3">
+                        <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
+                          <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">{i + 1}</span>
+                          <Input value={c.texto} onChange={(e) => mudar("texto", e.target.value)} aria-label={`Texto na tela da cena ${i + 1}`} className="h-9 min-w-0 flex-1 font-semibold uppercase" />
+                          <select value={c.visual} onChange={(e) => mudar("visual", e.target.value)} aria-label={`Ilustração da cena ${i + 1}`}
+                            className="h-9 w-full rounded-md border bg-background px-2 text-sm sm:w-auto sm:max-w-36 sm:shrink-0">
+                            {VISUAIS.map((v) => <option key={v} value={v}>{v.replace("_", " ")}</option>)}
+                          </select>
+                        </div>
+                        <Textarea value={c.narracao} onChange={(e) => mudar("narracao", e.target.value)} rows={3} aria-label={`Narração da cena ${i + 1}`} className="text-base md:text-sm" />
+                      </div>
+                    );
+                  })}
+                  {cenasMudaram && (
+                    <div className="flex justify-end gap-2">
+                      <Button variant="ghost" onClick={() => setCenas(post.cenas)}><RotateCcw /> Desfazer</Button>
+                      <Button disabled={ocupado} onClick={() => rodar("cenas", () => salvarCenas(post.data,
+                        cenas.map((c, i) => ({ numero: i + 1, campos: c })).filter((m, i) => JSON.stringify(m.campos) !== JSON.stringify(post.cenas[i]))))}>
+                        {ocupado && acao === "cenas" ? <LoaderCircle className="animate-spin" /> : <Save />} Salvar e gerar vídeo
+                      </Button>
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            </>
+          ) : post.formato === "reels" ? (
             <Card>
               <CardHeader><CardTitle>Roteiro</CardTitle><CardDescription>Para você gravar. Depois eu ajudo a editar o vídeo.</CardDescription></CardHeader>
               <CardContent className="prose prose-sm max-w-none [&_table]:w-full [&_td]:border [&_td]:p-2 [&_th]:border [&_th]:p-2 [&_th]:bg-muted [&_h1]:font-heading [&_h1]:text-xl [&_h2]:mt-4 [&_h2]:font-semibold">
@@ -151,10 +247,36 @@ export function EditorPost({ post }: { post: Detalhe }) {
         </div>
 
         <div className="grid min-w-0 content-start gap-5 md:gap-6">
+          {post.paraVoce && (
+            <Card className="border-primary/30 bg-primary/5">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2"><BookOpen className="size-4 text-primary" /> Para você (não é publicado)</CardTitle>
+                <CardDescription>Leia antes de aprovar. Só publique o que você entende e conseguiria explicar com as suas palavras.</CardDescription>
+              </CardHeader>
+              <CardContent className="grid gap-4 text-sm leading-relaxed">
+                <p>{post.paraVoce.resumo}</p>
+                {post.paraVoce.perguntas?.length > 0 && (
+                  <div className="grid gap-2">
+                    <p className="font-medium">Se alguém perguntar</p>
+                    {post.paraVoce.perguntas.map((q, i) => (
+                      <div key={i} className="rounded-md border bg-background p-3">
+                        <p className="font-medium">{q.pergunta}</p>
+                        <p className="mt-1 text-muted-foreground">{q.resposta}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {post.paraVoce.pastor && (
+                  <p className="rounded-md bg-background p-3"><span className="font-medium">Até onde ir: </span>{post.paraVoce.pastor}</p>
+                )}
+              </CardContent>
+            </Card>
+          )}
+
           <Card>
             <CardHeader>
               <CardTitle>Conferir antes de aprovar</CardTitle>
-              <CardDescription>Confira cada citação na Bíblia (ARA) e na edição da Cultura Cristã.</CardDescription>
+              <CardDescription>Abra cada fonte e compare palavra por palavra. Bíblia: Almeida Revista e Atualizada (ARA). Catecismos e Confissão: compare também com a edição usada na sua igreja, porque as traduções variam um pouco.</CardDescription>
             </CardHeader>
             <CardContent className="grid gap-3">
               {post.verificar.length === 0 && <p className="text-sm text-muted-foreground">Nenhuma citação listada pela IA. Ainda assim, leia o post inteiro.</p>}
@@ -165,9 +287,23 @@ export function EditorPost({ post }: { post: Detalhe }) {
                     onCheckedChange={(c) => setConferidos((a) => a.map((x, j) => (j === i ? Boolean(c) : x)))}
                     className="mt-0.5"
                   />
-                  <span>{v}</span>
+                  <span className="grid gap-1.5">
+                    <span>{v}</span>
+                    <LinksFonte fontes={referencias(v)} />
+                  </span>
                 </Label>
               ))}
+              {(() => {
+                const listadas = new Set(post.verificar.flatMap((v) => referencias(v).map((f) => f.rotulo)));
+                const texto = [legenda, ...post.slides.map((s) => Object.values(s).join(" ")), ...cenas.map((c) => `${c.narracao ?? ""} ${c.referencia ?? ""}`)].join(" ");
+                const extras = referencias(texto).filter((f) => !listadas.has(f.rotulo));
+                return extras.length > 0 && (
+                  <div className="grid gap-1.5 border-t pt-3">
+                    <p className="text-sm font-medium">Também citado na legenda, nos slides ou nas cenas</p>
+                    <LinksFonte fontes={extras} />
+                  </div>
+                );
+              })()}
               {post.geradoPor && <p className="text-xs text-muted-foreground">Gerado por {post.geradoPor}</p>}
             </CardContent>
           </Card>
@@ -185,9 +321,9 @@ export function EditorPost({ post }: { post: Detalhe }) {
                   placeholder="Ex.: fale com quem está longe da igreja; use uma ilustração do dia a dia; carrossel com 6 slides."
                   rows={4}
                 />
-                <Button variant={temTexto ? "outline" : "default"} disabled={ocupado} onClick={() => rodar("texto", () => gerarTexto(post.data, instrucoes))}>
+                <Button variant={temTexto ? "outline" : "default"} disabled={ocupado || naFila.length > 0} onClick={() => rodar("texto", () => gerarTexto(post.data, instrucoes))}>
                   {ocupado && acao === "texto" ? <LoaderCircle className="animate-spin" /> : <Sparkles />}
-                  {ocupado && acao === "texto" ? "Gerando (pode levar 1 min)…" : temTexto ? "Gerar outra versão" : "Gerar texto e arte"}
+                  {temTexto ? "Gerar outra versão" : animacao ? "Gerar roteiro e vídeo" : "Gerar texto e arte"}
                 </Button>
               </CardContent>
             </Card>
@@ -202,5 +338,20 @@ export function EditorPost({ post }: { post: Detalhe }) {
         </div>
       </div>
     </div>
+  );
+}
+
+function LinksFonte({ fontes }: { fontes: Fonte[] }) {
+  if (!fontes.length) return null;
+  return (
+    <span className="flex flex-wrap gap-1.5">
+      {fontes.map((f) => (
+        <a key={f.rotulo} href={f.url} target="_blank" rel="noopener noreferrer"
+          className="inline-flex min-h-8 items-center gap-1 rounded-md border px-2 py-1 text-xs font-medium text-primary hover:bg-muted"
+          onClick={(e) => e.stopPropagation()}>
+          <ExternalLink className="size-3.5" /> {f.rotulo}
+        </a>
+      ))}
+    </span>
   );
 }

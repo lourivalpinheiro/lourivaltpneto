@@ -6,14 +6,28 @@ Perfil de proclamação do evangelho a partir da fé reformada (IPB).
 
 1. **Calendário** — `calendario/2026-12.csv` e `calendario/2027.csv` (abrem no Excel). Posts às terças, quintas e domingos, mais as datas do Calendário Oficial de Datas Comemorativas da IPB 2027 no próprio dia. Versão para leitura: `calendario/2027.md`.
 2. **Rotina automática** — toda **terça, quinta e domingo às 7h** o Windows roda `ferramentas/rotina.py` (tarefa "Posts lourivaltpneto - rotina"). Ela:
-   - escreve com IA (Gemini, e Groq de reserva) o texto dos posts dos próximos 14 dias que ainda não têm texto;
-   - gera as **artes** dos próximos 7 dias;
-   - atualiza o **`pauta.md`** com o que vem por aí e o que precisa ser conferido.
+   - escreve com IA (Gemini, e Groq de reserva) o texto dos próximos 14 dias que ainda não têm texto;
+   - gera as **artes** e os **vídeos animados** dos próximos 7 dias;
+   - atualiza o **`pauta.md`**.
    Se o computador estiver desligado às 7h, ela roda quando ligar.
-3. **Revisão (você)** — no **painel** (abaixo): confira os versículos e citações, ajuste a legenda e clique em **Aprovar**.
-4. **Publicação** — por enquanto manual; depois via Composio.
+3. **Revisão (você)** — no **painel** (https://lourivaltpneto-painel.vercel.app): confira versículos e citações, ajuste a legenda e clique em **Aprovar**.
+4. **Publicação** — por enquanto manual (baixe a arte ou o vídeo no painel); depois via Composio.
 
 Tudo que a IA escreve começa como **rascunho**. Modelos de IA às vezes erram a redação de versículos e catecismos: nada vai ao ar sem a sua conferência.
+
+## Quintas: reels animados narrados
+
+Às quintas o formato é `animacao`: um vídeo 1080×1920 de 60 a 90 s, com ilustrações geométricas coloridas, texto cinético e legenda, narrado com a **sua voz clonada**. A série atual percorre o Breve Catecismo.
+
+- A IA escreve as cenas (narração, texto na tela, ilustração) em `conteudo.json`.
+- `ferramentas/gerar_video.py` narra cada cena com a voz clonada pelo **Chatterbox** (modelo aberto) no Space oficial da Resemble no Hugging Face (`HF_TOKEN` no `.env`, cota gratuita de placa de vídeo; a amostra da voz é enviada ao Space; quando a cota acaba, o próprio PC termina as cenas que faltam com o mesmo modelo, mais devagar; por último, a voz do Gemini), monta a linha do tempo e renderiza `ferramentas/animacao/cena.html` quadro a quadro no Edge.
+- A amostra da sua voz fica em `privado/voz/referencia.wav`, **fora do git**. Se a voz clonada falhar, entra a voz do Gemini como reserva.
+- Nenhuma ilustração representa Deus, Jesus ou o Espírito Santo (Catecismo Maior, P. 109): só símbolos (cruz vazia, túmulo vazio, Bíblia, coroa, luz) e pessoas comuns.
+- No painel você ouve o vídeo, edita a narração ou o texto de cada cena e pede um vídeo novo. Só as cenas alteradas são narradas de novo.
+
+```powershell
+python ferramentas/gerar_video.py posts/2026-12-10_para-que-voce-existe
+```
 
 ## Modelos de IA (troca automática quando a cota acaba)
 
@@ -28,47 +42,87 @@ A ordem fica em `LLM_MODELOS` no `.env`, no formato `provedor:modelo`, separados
 
 ## Painel (aprovação + assistente)
 
-Feito com Next.js, Tailwind e shadcn/ui, pensado primeiro para o celular. Fica em `painel/`.
+Next.js, Tailwind e shadcn/ui, pensado primeiro para o celular. Código em `painel/`, publicado na Vercel.
 
-- **Login** com e-mail, senha e código de 2 fatores (app autenticador: Google Authenticator, Microsoft Authenticator, Aegis…). Só existe uma conta.
-- **Pauta**: posts para revisar, aprovados e próximos. Em cada post: artes, legenda editável, checklist de conferência e botão **Aprovar** (só libera depois de marcar tudo).
-- **Assistente**: um agente (LangGraph) que conversa com você e usa ferramentas para listar a pauta, gerar texto, refazer artes, editar slides e legendas e mexer no calendário. Ele **não aprova** posts: isso é só com você.
-- **Perfil**: trocar foto e senha (pede a senha atual e o código do 2FA; ao trocar, as outras sessões caem).
+- **Login** com e-mail, senha e código de 2 fatores (app autenticador). Só existe uma conta.
+- **Pauta**: posts para revisar, aprovados e próximos. Em cada post: artes ou vídeo, legenda, cenas (animação), checklist de conferência e **Aprovar**.
+- **Assistente**: agente LangGraph com ferramentas para consultar a pauta, pedir textos, artes e vídeos, editar slides, cenas, legendas e o calendário. Ele **não aprova** posts.
+- **Perfil**: trocar foto e senha (pede a senha atual e o código do 2FA; as outras sessões caem).
 
-Rodar no computador:
+### Como as peças se ligam
 
-```powershell
-cd painel
-npm install
-npm run build
-npm run start
-```
+| Onde | O quê |
+|---|---|
+| **Supabase** (Postgres, esquema `painel`) | conta, calendário, posts, aprovações, fila de pedidos, memória do assistente |
+| **Cloudflare R2** (bucket `lourivalpinheiro`) | artes, vídeos e foto; o painel abre por links assinados e temporários |
+| **Vercel** | o painel |
+| **Seu PC** | IA da rotina, artes, voz e vídeo; o **sincronizador** sobe o que foi gerado, baixa o que você mudou no painel e executa os pedidos da fila |
 
-Depois abra http://127.0.0.1:3000. Para desenvolver, use `npm run dev`.
+Pedidos feitos no painel (gerar texto, arte ou vídeo, mudar o calendário, rodar a rotina) entram numa fila e rodam no PC quando ele estiver ligado; a página do post mostra o andamento.
+
+### Configurar (uma vez)
+
+1. No `.env` da raiz: `DATABASE_URL` (Supabase, porta 6543) e as chaves do R2 (`R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`; crie em Cloudflare → R2 → Manage API tokens, permissão *Object Read & Write* só no bucket `lourivalpinheiro`).
+2. Banco: `npm --prefix painel run banco -- esquema`.
+3. Variáveis na Vercel (copia do `.env` sem mostrar na tela e publica): `npm --prefix painel run vercel-env`.
+4. Sincronizador sempre ligado: `powershell -ExecutionPolicy Bypass -File painel\scripts\instalar-sincronizador.ps1`.
+
+Sincronizar na hora, à mão: `npm --prefix painel run sincronizar`. Log em `logs/sincronizar.log`.
 
 ### Conta e recuperação
 
-A conta fica em `painel/dados/conta.json`, **fora do git**, só com o hash da senha (scrypt) e o segredo do 2FA. No primeiro login o painel mostra o QR code para cadastrar o app autenticador.
+A conta fica no banco, só com o hash da senha (scrypt) e o segredo do 2FA. No primeiro login o painel mostra o QR code do app autenticador.
 
 ```powershell
 npm --prefix painel run conta -- criar
 ```
 
-Cria ou recria a conta (pede e-mail e senha sem mostrar na tela).
-
 ```powershell
 npm --prefix painel run conta -- resetar-2fa
 ```
 
-Use se perder o celular: desativa o 2FA e, no próximo login, aparece um QR code novo.
+O primeiro cria ou recria a conta; o segundo, se você perder o celular, desativa o 2FA para cadastrar de novo.
 
 ### Segurança
 
 - Senha guardada só como hash; 5 tentativas erradas bloqueiam o login por 15 minutos.
-- Código 2FA de uso único (não aceita o mesmo código duas vezes).
-- Cookie de sessão `httpOnly`, `SameSite=Strict`, expira em 12 h.
-- Toda página, ação e rota da API confere a sessão no servidor; as artes só abrem logado.
-- O servidor escuta só em `127.0.0.1`. Para abrir no celular fora de casa, use um túnel seguro (ex.: Cloudflare Tunnel ou Tailscale), nunca abra a porta no roteador.
+- Código 2FA de uso único. Cookie de sessão `httpOnly`, `SameSite=Strict`, 12 h.
+- Toda página, ação e rota confere a sessão no servidor; artes e vídeos só abrem logado, por links que expiram.
+- Tabelas fora do esquema público do Supabase e com RLS ligado: a API pública do Supabase não enxerga nada.
+- Segredos só no `.env` (fora do git) e nas variáveis da Vercel.
+
+## Tom, profundidade e conferência
+
+O autor é membro da igreja, não pastor. Por isso os textos seguem `ferramentas/estilo_autor.md` (lido pelo gerador e resumido no prompt do assistente):
+- tom de testemunho, uma ideia central, linguagem simples, sem aprofundamento teológico;
+- no máximo **uma** citação literal por post e **nenhuma abreviação** no que é publicado (o gerador recusa "P. 98", "Jo 5.39", "BCW"…);
+- no máximo 1 emoji; nada de programação de igreja local.
+
+Cada post traz o bloco **"Para você (não é publicado)"**: um resumo simples, 2 ou 3 perguntas que alguém poderia fazer (com respostas curtas) e até onde ir antes de dizer "vou conversar com o meu pastor". No painel, o cartão **Conferir antes de aprovar** tem links para cada fonte citada: a Bíblia na ARA (Bíblia Online) e os Símbolos de Westminster em português. Regra de ouro: só aprove o que você entende e conseguiria explicar com as suas palavras.
+
+### Segurança do assistente do painel
+- Não tem nenhuma ferramenta que leia chaves, senhas ou configurações; não aprova nem publica (aprovar é só no botão; publicar é automático às 19h).
+- Pede confirmação antes de alterar legenda, slide, cena ou calendário, e nunca mais de uma data por vez sem confirmação.
+- Trata o texto que vem dos posts e das ferramentas como dado, não como ordem (proteção contra instruções escondidas).
+- Posts publicados não podem ser alterados pelo painel.
+- Qualquer coisa parecida com senha ou chave é removida das mensagens antes de chegar à IA e das respostas, e o autor recebe um aviso.
+
+## Publicação no Instagram (Composio)
+
+Os posts **aprovados no painel** saem sozinhos no Instagram **às 19h do dia marcado** (`PUBLICAR_HORA` no `.env`). Quem publica é o sincronizador do PC (`node painel/scripts/sincronizar.mjs --vigiar`, ou a tarefa instalada por `instalar-sincronizador.ps1`), então o PC precisa estar ligado nesse horário. As artes vão para o R2 em JPEG e o Instagram as baixa por links assinados que valem 3 horas; depois de publicar, essas cópias são apagadas.
+
+Configuração (uma vez):
+1. A conta do Instagram precisa ser **profissional** (Criador de conteúdo ou Empresa).
+2. `.env`: `COMPOSIO_API_KEY` (dashboard.composio.dev → Settings → API Keys) e as chaves do R2.
+3. `node painel/scripts/instagram.mjs conectar` → abra o link e autorize a conta; confira com `node painel/scripts/instagram.mjs status`.
+
+Comandos:
+- `node painel/scripts/instagram.mjs publicar AAAA-MM-DD` mostra a arte e a legenda que sairiam (não publica).
+- `node painel/scripts/instagram.mjs publicar AAAA-MM-DD --confirmar` publica na hora (o post precisa estar aprovado). Para um post avulso, fora do calendário: `node painel/scripts/instagram.mjs publicar posts/_avulsos/<pasta> --confirmar`.
+- No PowerShell, chame os scripts com `node` como acima: o `npm run … -- --opção` perde as opções no caminho.
+- `node painel/scripts/instagram.mjs ferramentas` mostra os parâmetros atuais das ferramentas do Composio.
+
+Depois de publicado, o post fica com status **publicado** no painel. Se der erro, ele fica aprovado, o erro aparece no log (`logs/sincronizar.log`) e não há nova tentativa automática, para evitar post duplicado: rode o `publicar … --confirmar` de novo depois de corrigir.
 
 ## Mapa da pasta
 
@@ -82,6 +136,8 @@ Use se perder o celular: desativa o 2FA e, no próximo login, aparece um QR code
 | `reels/AAAA-MM-DD_tema/` | `roteiro.md`, `legenda.txt`, vídeos |
 | `ferramentas/` | Scripts |
 | `painel/` | Painel web de aprovação e assistente |
+| `voz/` | Voz clonada (Chatterbox); o ambiente `voz/.venv` fica fora do git |
+| `privado/` | Amostra da sua voz (fora do git) |
 | `.env` | Chaves de API e segredo do painel — fora do git, não compartilhe |
 | `logs/rotina.log` | Histórico das execuções |
 

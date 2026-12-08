@@ -1,0 +1,90 @@
+{
+  "data": "2026-12-10",
+  "formato": "animacao",
+  "serie": "Breve Catecismo",
+  "tema": "Para que você existe?",
+  "base": "BCW 1; 1Co 10.31; Sl 73.25",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-3.5-flash",
+  "verificar": [
+    "1 Coríntios 10.31 (ARA), citado na cena 5: 'Portanto, quer comais, quer bebais ou façais outra coisa qualquer, fazei tudo para a glória de Deus.'"
+  ],
+  "titulo": "Para que você existe?",
+  "etiqueta": "Breve Catecismo · Pergunta 1",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar no motivo real da sua existência? Em um mundo cheio de distrações, é fácil viver no piloto automático.",
+      "texto": "Para que você existe?",
+      "destaque": "você existe",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "A primeira pergunta do Breve Catecismo de Westminster vai direto ao ponto: qual é o fim principal do homem?",
+      "texto": "Qual o seu propósito?",
+      "destaque": "propósito",
+      "visual": "pessoa"
+    },
+    {
+      "narracao": "A resposta é profunda e libertadora: o propósito principal do ser humano é glorificar a Deus.",
+      "texto": "Glorificar a Deus",
+      "destaque": "Glorificar",
+      "visual": "luz"
+    },
+    {
+      "narracao": "E não para por aí. Nós fomos criados também para nos alegrarmos nele para sempre.",
+      "texto": "Alegrar-se nele",
+      "destaque": "Alegrar-se",
+      "visual": "coracao"
+    },
+    {
+      "narracao": "O apóstolo Paulo escreveu em Primeira Coríntios, capítulo dez: quer comais, quer bebais ou façais outra coisa qualquer, fazei tudo para a glória de Deus.",
+      "texto": "Fazei tudo para a glória",
+      "destaque": "glória",
+      "visual": "versiculo",
+      "referencia": "1 Coríntios 10.31"
+    },
+    {
+      "narracao": "Mas o pecado nos afastou desse propósito. Tentamos buscar satisfação em coisas passageiras e nos esquecemos do Criador.",
+      "texto": "Afastados do propósito",
+      "destaque": "propósito",
+      "visual": "correntes"
+    },
+    {
+      "narracao": "Por isso, Jesus Cristo veio ao mundo, viveu perfeitamente para a glória do Pai e morreu na cruz para nos resgatar.",
+      "texto": "Cristo nos resgatou",
+      "destaque": "resgatou",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Na ressurreição de Cristo, nossa vida ganha novo sentido. Pela graça, temos acesso à verdadeira alegria em Deus.",
+      "texto": "Nova vida em Cristo",
+      "destaque": "Nova vida",
+      "visual": "tumulo_vazio"
+    },
+    {
+      "narracao": "Hoje, cada tarefa simples do seu dia, desde o trabalho até os estudos, pode ser um ato de adoração.",
+      "texto": "Tudo é adoração",
+      "destaque": "adoração",
+      "visual": "caminho"
+    }
+  ],
+  "para_voce": {
+    "resumo": "O vídeo explica a primeira pergunta do Breve Catecismo de Westminster, um resumo da fé adotado pela Igreja Presbiteriana: \"Qual é o fim principal do homem?\". A resposta é glorificar a Deus e gozá-lo para sempre. \"Fim\" quer dizer propósito, e \"gozá-lo\" quer dizer alegrar-se nele.",
+    "perguntas": [
+      {
+        "pergunta": "O que é o Breve Catecismo?",
+        "resposta": "Um conjunto de 107 perguntas e respostas sobre a fé cristã, escrito no século 17 pela Assembleia de Westminster, na Inglaterra. A Igreja Presbiteriana do Brasil o adota como resumo do que a Bíblia ensina; ele não está acima da Bíblia."
+      },
+      {
+        "pergunta": "O que é glorificar a Deus?",
+        "resposta": "Reconhecer e mostrar quem Deus é com a vida inteira: confiar nele, obedecer e agradecer. E alegrar-se nele é encontrar em Deus a maior alegria."
+      },
+      {
+        "pergunta": "Então trabalhar e estudar não importam?",
+        "resposta": "Importam, sim. O ponto é que até essas coisas podem ser feitas para Deus, com gratidão e honestidade (1 Coríntios 10.31)."
+      }
+    ],
+    "pastor": "Perguntas como \"por que existe sofrimento, se fomos criados para a alegria em Deus?\" ou sobre predestinação são para conversar com o pastor."
+  }
+}

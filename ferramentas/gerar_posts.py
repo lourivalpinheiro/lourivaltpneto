@@ -14,6 +14,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).parent))
+import assinatura  # noqa: E402
+
 RAIZ = Path(__file__).resolve().parent.parent
 TEMPLATE_CSS = (Path(__file__).parent / "estilo.css").read_text(encoding="utf-8")
 NAVEGADORES = [
@@ -102,6 +105,7 @@ def gerar(pasta: Path) -> None:
     build = pasta / ".html"
     build.mkdir(exist_ok=True)
     nav = navegador()
+    feitos = set()
     for i, s in enumerate(slides, 1):
         arq_html = build / f"{i:02d}.html"
         arq_html.write_text(slide_html(s, i, len(slides), perfil), encoding="utf-8")
@@ -112,7 +116,12 @@ def gerar(pasta: Path) -> None:
              f"--screenshot={png}", arq_html.as_uri()],
             check=True, capture_output=True,
         )
+        feitos.add(png.name)
         print("ok", png.relative_to(RAIZ))
+    for velho in pasta.glob("*.png"):  # slides que deixaram de existir
+        if velho.name not in feitos:
+            velho.unlink()
+    assinatura.marcar(pasta)
 
 
 if __name__ == "__main__":

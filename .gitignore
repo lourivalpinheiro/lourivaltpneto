@@ -8,10 +8,20 @@ painel/dados/
 
 # gerados localmente
 logs/
-posts/*/.html/
+posts/**/.html/
 __pycache__/
 .claude/
 
 # vídeos brutos (pesados demais para o git)
 reels/**/*.mp4
 reels/**/*.mov
+
+# voz clonada: amostra da sua voz e ambiente do modelo (nunca no git público)
+privado/
+voz/.venv/
+voz/saida/
+
+# vídeos e capas gerados (pesados; a fonte é o conteudo.json e ficam no R2)
+posts/**/*.mp4
+posts/**/capa.png
+posts/**/video.json

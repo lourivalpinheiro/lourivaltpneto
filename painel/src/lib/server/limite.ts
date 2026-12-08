@@ -1,28 +1,24 @@
 import "server-only";
+import { sql } from "./db";
 
 // Painel de um único usuário: um limite global de tentativas erradas basta.
-const JANELA = 15 * 60 * 1000;
+// Fica no banco porque na Vercel cada requisição pode cair numa instância diferente.
+const JANELA_MIN = 15;
 const MAXIMO = 5;
 
-const g = globalThis as unknown as { __falhasLogin?: number[] };
-const falhas = (g.__falhasLogin ??= []);
-
-function limpar() {
-  const corte = Date.now() - JANELA;
-  while (falhas.length && falhas[0] < corte) falhas.shift();
-}
-
 /** Minutos restantes de bloqueio, ou 0 se pode tentar. */
-export function bloqueio(): number {
-  limpar();
-  if (falhas.length < MAXIMO) return 0;
-  return Math.ceil((falhas[0] + JANELA - Date.now()) / 60000);
+export async function bloqueio(): Promise<number> {
+  await sql`delete from painel.falhas_login where em < now() - make_interval(mins => ${JANELA_MIN})`;
+  const [r] = await sql<{ n: number; primeira: Date | null }[]>`
+    select count(*)::int as n, min(em) as primeira from painel.falhas_login`;
+  if (r.n < MAXIMO || !r.primeira) return 0;
+  return Math.max(1, Math.ceil((r.primeira.getTime() + JANELA_MIN * 60000 - Date.now()) / 60000));
 }
 
-export function registrarFalha() {
-  falhas.push(Date.now());
+export async function registrarFalha() {
+  await sql`insert into painel.falhas_login default values`;
 }
 
-export function zerarFalhas() {
-  falhas.length = 0;
+export async function zerarFalhas() {
+  await sql`delete from painel.falhas_login`;
 }

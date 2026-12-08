@@ -24,7 +24,9 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+import assinatura  # noqa: E402
 import gerar_posts  # noqa: E402
+import gerar_video  # noqa: E402
 import gerar_texto  # noqa: E402
 import llm  # noqa: E402
 
@@ -70,32 +72,51 @@ def tem_texto(p: Path | None, formato: str) -> bool:
 
 
 def exemplo() -> dict | None:
-    arq = next((RAIZ / "posts").glob("2026-12-10_*/conteudo.json"), None)
+    arq = next((RAIZ / "posts").glob("_arquivo/2026-12-10_*/conteudo.json"), None)
     if not arq:
         return None
     d = json.loads(arq.read_text(encoding="utf-8"))
     return {"slides": d["slides"]}
 
 
+def para_voce_md(pv: dict | None) -> str:
+    """Explicação para o autor no roteiro dos reels (não é publicada)."""
+    if not pv:
+        return ""
+    perguntas = "\n".join(f"- **{q.get('pergunta', '')}** {q.get('resposta', '')}" for q in pv.get("perguntas", []))
+    return (f"\n## Para você (não é publicado)\n\n{pv.get('resumo', '')}\n\n**Se perguntarem:**\n\n{perguntas}\n\n"
+            f"**Até onde ir:** {pv.get('pastor', '')}\n")
+
+
 def escrever(p: Path, e: dict, d: dict) -> None:
     (p / "legenda.txt").write_text(d["legenda"].strip() + "\n", encoding="utf-8")
     meta = {"data": e["data"], "formato": e["formato"], "serie": e["serie"], "tema": e["tema"],
             "base": e["base"], "ocasiao_ipb": e["ocasiao_ipb"], "status": "rascunho",
-            "gerado_por": d.get("modelo", "ia"), "verificar": d.get("verificar", [])}
+            "gerado_por": d.get("modelo", "ia"), "verificar": d.get("verificar", []),
+            "para_voce": d.get("para_voce")}  # explicação só para o autor (não é publicada)
     if e["formato"] == "reels":
         verif = "\n".join(f"- [ ] {v}" for v in meta["verificar"]) or "- (nada)"
         (p / "roteiro.md").write_text(
             f"<!-- status: rascunho · gerado por {meta['gerado_por']} -->\n\n{d['roteiro_md'].strip()}\n\n"
-            f"## Conferir antes de gravar\n\n{verif}\n", encoding="utf-8")
+            f"## Conferir antes de gravar\n\n{verif}\n" + para_voce_md(meta["para_voce"]), encoding="utf-8")
+    elif e["formato"] == "animacao":
+        meta.update(titulo=d["titulo"], etiqueta=d.get("etiqueta", ""), cenas=d["cenas"])
+        (p / "conteudo.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     else:
         meta["slides"] = d["slides"]
         (p / "conteudo.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def precisa_arte(p: Path) -> bool:
+    """Refaz só quando o que aparece na arte/vídeo mudou (aprovar ou editar a legenda não conta)."""
     cj = p / "conteudo.json"
-    pngs = list(p.glob("*.png"))
-    return cj.exists() and (not pngs or max(x.stat().st_mtime for x in pngs) < cj.stat().st_mtime)
+    if not cj.exists():
+        return False
+    animacao = json.loads(cj.read_text(encoding="utf-8")).get("formato") == "animacao"
+    pronto = (p / "video.mp4").exists() if animacao else any(p.glob("*.png"))
+    if pronto and not (p / ".html" / "assinatura.txt").exists():
+        assinatura.marcar(p)  # arte feita antes desta regra: considera em dia
+    return not pronto or not assinatura.em_dia(p)
 
 
 def status_de(p: Path | None, formato: str) -> str:
@@ -182,8 +203,12 @@ def main() -> None:
                 if a.sem_groq:
                     log(f"{e['data']} geraria arte em {p.name}")
                     continue
-                gerar_posts.gerar(p)
-                log(f"{e['data']} arte gerada em {p.relative_to(RAIZ)}")
+                if e["formato"] == "animacao":
+                    gerar_video.gerar(p, log=log)
+                    log(f"{e['data']} vídeo gerado em {p.relative_to(RAIZ)}")
+                else:
+                    gerar_posts.gerar(p)
+                    log(f"{e['data']} arte gerada em {p.relative_to(RAIZ)}")
         except Exception as ex_:  # segue para as próximas datas
             erros += 1
             log(f"{e['data']} ERRO: {ex_}")

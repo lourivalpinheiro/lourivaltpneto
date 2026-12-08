@@ -1,0 +1,285 @@
+// Sincronizador do computador: liga as pastas locais (posts/, reels/, calendario/) ao painel na nuvem.
+//
+//   npm run sincronizar              sincroniza uma vez e executa os pedidos pendentes
+//   npm run sincronizar -- --vigiar  fica rodando (a tarefa do Windows inicia assim ao entrar no PC)
+//
+// Fluxo: o que a rotina gera no PC sobe para o Supabase (texto) e o R2 (artes, vídeos).
+// O que você muda no painel (aprovar, legenda, slides, cenas) desce para os arquivos locais.
+// Pedidos do painel (gerar texto/arte/vídeo, mudar calendário, rodar rotina) rodam aqui, com Python e a voz local.
+// A partir das 19h (PUBLICAR_HORA), os posts aprovados do dia são publicados no Instagram (scripts/instagram.mjs).
+import { createHash } from "node:crypto";
+import { spawn } from "node:child_process";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, unlinkSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { RAIZ, TIPOS, banco, carregarEnv, r2 } from "./_comum.mjs";
+import { publicarDoDia } from "./instagram.mjs";
+
+carregarEnv();
+const sql = banco();
+const arm = r2();
+const VIGIAR = process.argv.includes("--vigiar");
+const LOGS = path.join(RAIZ, "logs");
+mkdirSync(LOGS, { recursive: true });
+
+function log(msg) {
+  const linha = `${new Date().toLocaleString("pt-BR")} ${msg}`;
+  console.log(linha);
+  appendFileSync(path.join(LOGS, "sincronizar.log"), linha + "\n");
+}
+
+// só um sincronizador por vez
+const TRAVA = path.join(LOGS, "sincronizar.pid");
+if (existsSync(TRAVA)) {
+  const pid = Number(readFileSync(TRAVA, "utf-8"));
+  try { process.kill(pid, 0); if (pid !== process.pid) { console.log(`Já existe um sincronizador rodando (pid ${pid}).`); process.exit(0); } } catch { /* processo morto */ }
+}
+writeFileSync(TRAVA, String(process.pid));
+const soltar = () => { try { if (readFileSync(TRAVA, "utf-8") === String(process.pid)) unlinkSync(TRAVA); } catch {} };
+process.on("exit", soltar);
+process.on("SIGINT", () => process.exit(0));
+
+const sha1 = (b) => createHash("sha1").update(b).digest("hex");
+const ler = (arq) => (existsSync(arq) ? readFileSync(arq, "utf-8") : "");
+
+// ------------------------------------------------------------------ calendário
+function lerCsv(texto) {
+  const linhas = []; let campo = "", linha = [], aspas = false;
+  texto = texto.replace(/^﻿/, "");
+  for (let i = 0; i < texto.length; i++) {
+    const c = texto[i];
+    if (aspas) { if (c === '"' && texto[i + 1] === '"') { campo += '"'; i++; } else if (c === '"') aspas = false; else campo += c; }
+    else if (c === '"') aspas = true;
+    else if (c === ";") { linha.push(campo); campo = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && texto[i + 1] === "\n") i++; linha.push(campo); campo = ""; if (linha.some((x) => x !== "")) linhas.push(linha); linha = []; }
+    else campo += c;
+  }
+  if (campo !== "" || linha.length) { linha.push(campo); linhas.push(linha); }
+  return linhas;
+}
+const escreverCsv = (linhas) => "﻿" + linhas.map((l) => l.map((v) => (/[;"\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v)).join(";")).join("\n") + "\n";
+const CAL = path.join(RAIZ, "calendario");
+const arquivoDoAno = (data) => path.join(CAL, data.startsWith("2026-12") ? "2026-12.csv" : `${data.slice(0, 4)}.csv`);
+
+function lerCalendario() {
+  const todas = [];
+  for (const f of readdirSync(CAL).filter((f) => f.endsWith(".csv"))) {
+    const [cab, ...linhas] = lerCsv(readFileSync(path.join(CAL, f), "utf-8"));
+    for (const l of linhas) { const e = Object.fromEntries(cab.map((c, i) => [c, l[i] ?? ""])); if (e.data) todas.push(e); }
+  }
+  return todas;
+}
+
+// a planilha do PC é a fonte do calendário: o banco recebe uma cópia inteira (dentro de uma transação)
+async function enviarCalendario() {
+  const vistos = new Set();
+  const linhas = lerCalendario()
+    .map(({ data, dia, formato, serie, tema, base, ocasiao_ipb, notas }) => ({ data, dia, formato, serie, tema, base, ocasiao_ipb, notas }))
+    .filter((l) => !vistos.has(l.data + l.formato) && vistos.add(l.data + l.formato));
+  await sql.begin(async (tx) => {
+    await tx`delete from painel.calendario`;
+    for (let i = 0; i < linhas.length; i += 200) await tx`insert into painel.calendario ${tx(linhas.slice(i, i + 200))}`;
+  });
+  return linhas.length;
+}
+
+function gravarNoCalendario(campos) {
+  const arq = arquivoDoAno(campos.data);
+  let linhas = existsSync(arq) ? lerCsv(readFileSync(arq, "utf-8")) : [["data", "dia", "formato", "serie", "tema", "base", "ocasiao_ipb", "notas"]];
+  const [cab, ...resto] = linhas;
+  const nova = cab.map((c) => String(campos[c] ?? ""));
+  const iF = cab.indexOf("formato");
+  const i = resto.findIndex((l) => l[0] === campos.data && l[iF] === (campos.formatoAnterior ?? campos.formato));
+  if (i >= 0) resto[i] = nova; else resto.push(nova);
+  resto.sort((a, b) => a[0].localeCompare(b[0]));
+  writeFileSync(arq, escreverCsv([cab, ...resto]), "utf-8");
+}
+
+// ---------------------------------------------------------------------- posts
+function pastasLocais() {
+  const out = new Map(); // data -> "posts/2026-12-10_tema"
+  for (const base of ["posts", "reels"]) {
+    const dir = path.join(RAIZ, base);
+    if (!existsSync(dir)) continue;
+    for (const nome of readdirSync(dir).sort()) {
+      if (/^\d{4}-\d{2}-\d{2}_[a-z0-9-]+$/.test(nome) && statSync(path.join(dir, nome)).isDirectory() && !out.has(nome.slice(0, 10)))
+        out.set(nome.slice(0, 10), `${base}/${nome}`);
+    }
+  }
+  return out;
+}
+
+function lerLocal(pasta) {
+  const dir = path.join(RAIZ, pasta);
+  const bruto = ler(path.join(dir, "conteudo.json")), legenda = ler(path.join(dir, "legenda.txt")), roteiro = ler(path.join(dir, "roteiro.md"));
+  const conteudo = bruto ? JSON.parse(bruto) : null;
+  const status = conteudo?.status ?? roteiro.slice(0, 200).match(/status:\s*(\w+)/)?.[1] ?? "rascunho";
+  const formato = conteudo?.formato ?? (pasta.startsWith("reels/") ? "reels" : "post");
+  return { conteudo, legenda, roteiro, status, formato, hash: sha1(`${bruto}\0${legenda}\0${roteiro}`), temTexto: Boolean(bruto || roteiro) };
+}
+
+function escreverLocal(pasta, p) {
+  const dir = path.join(RAIZ, pasta);
+  if (p.formato === "reels") {
+    const r = ler(path.join(dir, "roteiro.md"));
+    writeFileSync(path.join(dir, "roteiro.md"), /^<!--[\s\S]*?-->/.test(r) ? r.replace(/status:\s*\w+/, `status: ${p.status}`) : `<!-- status: ${p.status} -->\n\n${r}`, "utf-8");
+  } else {
+    const c = { ...p.conteudo, status: p.status };
+    if (p.status === "aprovado" || p.status === "publicado") c.aprovado_em = p.aprovado_em ?? new Date().toISOString(); else delete c.aprovado_em;
+    writeFileSync(path.join(dir, "conteudo.json"), JSON.stringify(c, null, 2), "utf-8");
+  }
+  writeFileSync(path.join(dir, "legenda.txt"), p.legenda, "utf-8");
+}
+
+let avisoR2 = false;
+async function sincronizarMidias(pasta, atuais) {
+  const dir = path.join(RAIZ, pasta);
+  const locais = readdirSync(dir).filter((n) => /^[a-z0-9_-]+\.(png|mp4)$/.test(n)).sort();
+  if (!arm) {
+    if (!avisoR2) { log("R2 sem chaves (R2_ACCESS_KEY_ID/R2_SECRET_ACCESS_KEY no .env): artes e vídeos não sobem ainda."); avisoR2 = true; }
+    return null;
+  }
+  let mudou = false;
+  const lista = [];
+  for (const nome of locais) {
+    const st = statSync(path.join(dir, nome));
+    const velho = atuais.find((m) => m.nome === nome);
+    if (velho && velho.tamanho === st.size && velho.mtime === Math.floor(st.mtimeMs)) { lista.push(velho); continue; }
+    const corpo = readFileSync(path.join(dir, nome));
+    const chave = `midia/${pasta}/${nome}`;
+    await arm.enviar(chave, corpo, TIPOS[path.extname(nome)]);
+    lista.push({ nome, chave, tamanho: st.size, mtime: Math.floor(st.mtimeMs), versao: sha1(corpo).slice(0, 10) });
+    mudou = true;
+    log(`  enviado ${chave} (${(st.size / 1024 / 1024).toFixed(1)} MB)`);
+  }
+  for (const m of atuais) if (!locais.includes(m.nome)) { await arm.apagar(m.chave).catch(() => {}); mudou = true; }
+  return mudou ? lista : null;
+}
+
+async function sincronizarPosts() {
+  const locais = pastasLocais();
+  const banco = new Map((await sql`select data::text, pasta, formato, status, conteudo, legenda, roteiro, midias, hash_local, pendente_local, aprovado_em from painel.posts`).map((r) => [r.data, r]));
+  let subiu = 0, desceu = 0;
+  for (const [data, pasta] of locais) {
+    let row = banco.get(data);
+    let local = lerLocal(pasta);
+    if (!local.temTexto) continue;
+    if (row?.pendente_local && row.pasta === pasta) {
+      escreverLocal(pasta, row);               // o que mudou no painel vale
+      local = lerLocal(pasta);
+      await sql`update painel.posts set hash_local = ${local.hash}, pendente_local = false where data = ${data}`;
+      desceu++;
+    } else if (!row || row.hash_local !== local.hash || row.pasta !== pasta) {
+      const v = { data, pasta, formato: local.formato, status: ["rascunho", "aprovado", "publicado"].includes(local.status) ? local.status : "rascunho",
+        conteudo: sql.json(local.conteudo ?? {}), legenda: local.legenda, roteiro: local.roteiro, hash_local: local.hash };
+      await sql`
+        insert into painel.posts ${sql(v)}
+        on conflict (data) do update set pasta = excluded.pasta, formato = excluded.formato, status = excluded.status, conteudo = excluded.conteudo,
+          legenda = excluded.legenda, roteiro = excluded.roteiro, hash_local = excluded.hash_local, pendente_local = false, atualizado_em = now()`;
+      if (row && row.pasta !== pasta) for (const m of row.midias ?? []) await arm?.apagar(m.chave).catch(() => {});
+      row = { ...row, midias: row && row.pasta === pasta ? row.midias : [] };
+      subiu++;
+    }
+    const midias = await sincronizarMidias(pasta, row?.midias ?? []);
+    if (midias) await sql`update painel.posts set midias = ${sql.json(midias)}, atualizado_em = now() where data = ${data}`;
+  }
+  // pastas que sumiram do PC (apagadas ou movidas para posts/_arquivo)
+  for (const [data, row] of banco) {
+    if (!locais.has(data)) {
+      for (const m of row.midias ?? []) await arm?.apagar(m.chave).catch(() => {});
+      await sql`delete from painel.posts where data = ${data}`;
+      log(`  removido do painel: ${row.pasta}`);
+    }
+  }
+  if (subiu || desceu) log(`posts: ${subiu} enviado(s), ${desceu} recebido(s) do painel`);
+}
+
+async function sincronizarTudo() {
+  await sincronizarPosts();
+  await enviarCalendario();
+}
+
+// ----------------------------------------------------------------- pedidos
+function rodarPython(args, limiteMin = 60) {
+  return new Promise((ok) => {
+    let saida = "";
+    const p = spawn(process.env.PYTHON || "python", ["-u", ...args], { cwd: RAIZ, env: { ...process.env, PYTHONIOENCODING: "utf-8" }, windowsHide: true });
+    const t = setTimeout(() => { saida += "\n[tempo esgotado]"; p.kill(); }, limiteMin * 60000);
+    p.stdout.on("data", (d) => (saida += d));
+    p.stderr.on("data", (d) => (saida += d));
+    p.on("close", (c) => { clearTimeout(t); ok({ ok: c === 0 && !/\bERRO\b/.test(saida), saida }); });
+  });
+}
+
+async function executar(t) {
+  const pasta = t.data ? pastasLocais().get(t.data) : null;
+  switch (t.tipo) {
+    case "gerar_texto": {
+      const args = ["ferramentas/rotina.py", "--data", t.data, "--refazer"];
+      if (t.args?.instrucoes) args.push("--instrucoes", t.args.instrucoes);
+      return rodarPython(args);
+    }
+    case "gerar_arte":
+      if (!pasta) return { ok: false, saida: "O post ainda não tem texto." };
+      return rodarPython(["ferramentas/gerar_posts.py", path.join(RAIZ, pasta)], 10);
+    case "gerar_video":
+      if (!pasta) return { ok: false, saida: "O post ainda não tem texto." };
+      return rodarPython(["ferramentas/gerar_video.py", path.join(RAIZ, pasta)]);
+    case "alterar_calendario":
+      gravarNoCalendario(t.args.campos);
+      return rodarPython(["ferramentas/montar_calendario.py", "--so-markdown"], 2);
+    case "rotina":
+      return rodarPython(["ferramentas/rotina.py"], 120);
+    default:
+      return { ok: false, saida: `Tipo de pedido desconhecido: ${t.tipo}` };
+  }
+}
+
+async function processarPedidos() {
+  let feitos = 0;
+  for (;;) {
+    const [t] = await sql`
+      update painel.tarefas set status = 'rodando', iniciado_em = now()
+      where id = (select id from painel.tarefas where status = 'pendente' order by id limit 1 for update skip locked)
+      returning id::int, tipo, data::text, args`;
+    if (!t) return feitos;
+    log(`pedido #${t.id}: ${t.tipo}${t.data ? ` ${t.data}` : ""}`);
+    await sincronizarPosts(); // traz antes o que foi editado no painel
+    let r;
+    try { r = await executar(t); } catch (e) { r = { ok: false, saida: String(e?.stack || e) }; }
+    await sincronizarTudo().catch((e) => log(`erro ao sincronizar: ${e.message}`));
+    await sql`update painel.tarefas set status = ${r.ok ? "feito" : "erro"}, resultado = ${r.saida.slice(-3000)}, concluido_em = now() where id = ${t.id}`;
+    log(`pedido #${t.id} ${r.ok ? "concluído" : "com erro"}`);
+    feitos++;
+  }
+}
+
+// -------------------------------------------------------------------- laço
+async function ciclo(completo) {
+  await processarPedidos(); // primeiro os pedidos: mudanças de calendário do painel entram na planilha antes da cópia
+  if (completo) {
+    await sincronizarTudo();
+    await publicarDoDia(log); // posts aprovados de hoje saem no Instagram a partir das 19h
+  }
+}
+
+await sql`update painel.tarefas set status = 'erro', resultado = 'Interrompido (o computador foi desligado ou o sincronizador parou).', concluido_em = now()
+          where status = 'rodando' and iniciado_em < now() - interval '2 hours'`;
+if (!VIGIAR) {
+  await ciclo(true);
+  log("sincronização concluída");
+  await sql.end();
+  process.exit(0);
+}
+log("sincronizador iniciado (vigiando)");
+let ultimoCompleto = 0;
+for (;;) {
+  const completo = Date.now() - ultimoCompleto > 3 * 60000;
+  if (process.env.SINC_DEBUG) console.log(new Date().toLocaleTimeString("pt-BR"), "volta", completo ? "completa" : "só pedidos");
+  try {
+    await ciclo(completo);
+    if (completo) ultimoCompleto = Date.now();
+  } catch (e) {
+    log(`erro: ${e.message}`);
+  }
+  await new Promise((r) => setTimeout(r, 15000));
+}

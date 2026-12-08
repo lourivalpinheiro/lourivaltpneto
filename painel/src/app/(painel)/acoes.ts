@@ -2,7 +2,6 @@
 
 import { revalidatePath } from "next/cache";
 import * as conteudo from "@/lib/server/conteudo";
-import { rodarPython } from "@/lib/server/python";
 import { exigirSessao } from "@/lib/server/sessao";
 
 export type Resultado = { ok: true; msg?: string } | { ok: false; erro: string };
@@ -10,7 +9,8 @@ export type Resultado = { ok: true; msg?: string } | { ok: false; erro: string }
 async function executar(fn: () => Promise<unknown>, msg?: string): Promise<Resultado> {
   await exigirSessao(); // toda ação confere a sessão de novo
   try {
-    await fn();
+    const r = await fn();
+    if (typeof r === "string" && !msg) msg = r;
     revalidatePath("/", "layout");
     return { ok: true, msg };
   } catch (e) {
@@ -31,16 +31,17 @@ export async function salvarLegenda(data: string, legenda: string) {
 }
 
 export async function gerarTexto(data: string, instrucoes: string) {
-  return executar(() => conteudo.gerarTexto(data, instrucoes), "Texto gerado. Confira antes de aprovar.");
+  return executar(() => conteudo.gerarTexto(data, instrucoes));
 }
 
 export async function gerarArte(data: string) {
-  return executar(() => conteudo.gerarArte(data), "Arte gerada.");
+  return executar(() => conteudo.gerarArte(data));
 }
 
 export async function rodarRotina() {
-  return executar(async () => {
-    const r = await rodarPython("rotina.py", []);
-    if (!r.ok) throw new Error(r.saida);
-  }, "Rotina concluída: textos e artes atualizados.");
+  return executar(() => conteudo.rodarRotina());
+}
+
+export async function salvarCenas(data: string, mudancas: { numero: number; campos: Partial<conteudo.Cena> }[]) {
+  return executar(() => conteudo.editarCenas(data, mudancas), "Cenas salvas. O vídeo novo entrou na fila do seu computador.");
 }

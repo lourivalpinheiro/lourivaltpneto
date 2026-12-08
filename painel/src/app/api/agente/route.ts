@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { conversar } from "@/lib/server/agente";
 import { sessaoAtual } from "@/lib/server/sessao";
 
-export const maxDuration = 900;
+export const maxDuration = 300; // limite da Vercel; pedidos longos (texto, arte, vídeo) vão para a fila do PC
 
 export async function POST(req: Request) {
   const s = await sessaoAtual();

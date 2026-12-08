@@ -1,9 +1,7 @@
 "use server";
 
-import { promises as fs } from "node:fs";
-import path from "node:path";
 import { revalidatePath } from "next/cache";
-import { DADOS } from "@/lib/server/caminhos";
+import { apagarArquivo, enviarArquivo } from "@/lib/server/r2";
 import { conferirCodigo, conferirSenha, gerarHash, problemaNaSenha, salvarConta } from "@/lib/server/conta";
 import { bloqueio, registrarFalha, zerarFalhas } from "@/lib/server/limite";
 import { exigirSessao, iniciarSessao } from "@/lib/server/sessao";
@@ -27,11 +25,14 @@ export async function trocarFoto(_: Estado, form: FormData): Promise<Estado> {
   const ext = tipoImagem(dados);
   if (!ext) return { erro: "Use uma imagem PNG, JPG ou WEBP." };
 
-  await fs.mkdir(DADOS, { recursive: true });
-  const nome = `foto-${Date.now()}${ext}`;
-  await fs.writeFile(path.join(DADOS, nome), dados);
-  if (conta.foto) await fs.rm(path.join(DADOS, path.basename(conta.foto)), { force: true });
-  conta.foto = nome;
+  const chave = `perfil/foto-${Date.now()}${ext}`;
+  try {
+    await enviarArquivo(chave, dados, { ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp" }[ext]!);
+  } catch (e) {
+    return { erro: e instanceof Error ? e.message : "Não consegui enviar a imagem." };
+  }
+  if (conta.foto) await apagarArquivo(conta.foto).catch(() => {});
+  conta.foto = chave;
   await salvarConta(conta);
   revalidatePath("/", "layout");
   return { ok: "Foto atualizada." };
@@ -39,7 +40,7 @@ export async function trocarFoto(_: Estado, form: FormData): Promise<Estado> {
 
 export async function removerFoto(): Promise<Estado> {
   const { conta } = await exigirSessao();
-  if (conta.foto) await fs.rm(path.join(DADOS, path.basename(conta.foto)), { force: true });
+  if (conta.foto) await apagarArquivo(conta.foto).catch(() => {});
   conta.foto = null;
   await salvarConta(conta);
   revalidatePath("/", "layout");
@@ -48,7 +49,7 @@ export async function removerFoto(): Promise<Estado> {
 
 export async function trocarSenha(_: Estado, form: FormData): Promise<Estado> {
   const { conta } = await exigirSessao();
-  const espera = bloqueio();
+  const espera = await bloqueio();
   if (espera) return { erro: `Muitas tentativas. Tente de novo em ${espera} minuto(s).` };
 
   const atual = String(form.get("atual") ?? "");
@@ -57,12 +58,12 @@ export async function trocarSenha(_: Estado, form: FormData): Promise<Estado> {
   const codigo = String(form.get("codigo") ?? "").replace(/\D/g, "");
 
   if (!(await conferirSenha(atual, conta.senha))) {
-    registrarFalha();
+    await registrarFalha();
     return { erro: "A senha atual está incorreta." };
   }
   const passo = conta.totp?.ativo ? conferirCodigo(conta.totp.segredo, conta.email, codigo, conta.totp.ultimoPasso) : 0;
   if (passo === null) {
-    registrarFalha();
+    await registrarFalha();
     return { erro: "Código de verificação inválido ou já usado." };
   }
   if (nova !== confirmar) return { erro: "A confirmação não confere com a nova senha." };
@@ -74,7 +75,7 @@ export async function trocarSenha(_: Estado, form: FormData): Promise<Estado> {
   conta.versaoSessao += 1; // encerra as sessões abertas em outros navegadores
   if (conta.totp && passo) conta.totp.ultimoPasso = passo;
   await salvarConta(conta);
-  zerarFalhas();
+  await zerarFalhas();
   await iniciarSessao("ok", conta.versaoSessao); // mantém esta sessão
   return { ok: "Senha alterada. Outras sessões abertas foram encerradas." };
 }

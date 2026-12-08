@@ -43,3 +43,4 @@ next-env.d.ts
 # dados privados do painel (conta, hash da senha, segredo do 2FA, foto)
 /dados/
 
+.vercel

@@ -230,6 +230,8 @@ DEZ_2026 = [
 
 
 def linha(d: date, formato, serie, tema, base, ocasiao="", notas=""):
+    if d.weekday() == 3 and formato in ("carrossel", "post"):
+        formato = "animacao"  # quinta: reels animado narrado (pedido do autor)
     return {"data": d.isoformat(), "dia": DIAS[d.weekday()], "formato": formato, "serie": serie,
             "tema": tema, "base": base, "ocasiao_ipb": ocasiao, "notas": notas}
 

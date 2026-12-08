@@ -1,10 +1,8 @@
 import "server-only";
 import { randomBytes, scrypt, timingSafeEqual } from "node:crypto";
-import { promises as fs } from "node:fs";
-import path from "node:path";
 import { promisify } from "node:util";
 import * as OTPAuth from "otpauth";
-import { DADOS } from "./caminhos";
+import { sql } from "./db";
 
 const scryptAsync = promisify(scrypt) as (
   senha: string,
@@ -13,7 +11,6 @@ const scryptAsync = promisify(scrypt) as (
   opcoes: { N: number; r: number; p: number; maxmem: number },
 ) => Promise<Buffer>;
 
-const ARQ_CONTA = path.join(DADOS, "conta.json");
 const PARAMS = { N: 2 ** 15, r: 8, p: 1, maxmem: 64 * 1024 * 1024 };
 const EMISSOR = "Painel lourivaltpneto";
 
@@ -23,22 +20,23 @@ export type Conta = {
   versaoSessao: number; // muda ao trocar a senha: derruba sessões antigas
   totp: { segredo: string; ativo: boolean; ultimoPasso: number } | null;
   totpPendente?: string | null;
-  foto?: string | null;
+  foto?: string | null; // chave do arquivo no R2
 };
 
+type Linha = { email: string; senha: string; versao_sessao: string; totp: Conta["totp"]; totp_pendente: string | null; foto: string | null };
+
 export async function lerConta(): Promise<Conta | null> {
-  try {
-    return JSON.parse(await fs.readFile(ARQ_CONTA, "utf-8")) as Conta;
-  } catch {
-    return null;
-  }
+  const [l] = await sql<Linha[]>`select email, senha, versao_sessao, totp, totp_pendente, foto from painel.conta where id = 1`;
+  if (!l) return null;
+  return { email: l.email, senha: l.senha, versaoSessao: Number(l.versao_sessao), totp: l.totp, totpPendente: l.totp_pendente, foto: l.foto };
 }
 
-export async function salvarConta(conta: Conta): Promise<void> {
-  await fs.mkdir(DADOS, { recursive: true });
-  const tmp = ARQ_CONTA + ".tmp";
-  await fs.writeFile(tmp, JSON.stringify(conta, null, 2), { encoding: "utf-8", mode: 0o600 });
-  await fs.rename(tmp, ARQ_CONTA);
+export async function salvarConta(c: Conta): Promise<void> {
+  await sql`
+    update painel.conta set email = ${c.email}, senha = ${c.senha}, versao_sessao = ${c.versaoSessao},
+      totp = ${c.totp ? sql.json(c.totp) : null}, totp_pendente = ${c.totpPendente ?? null}, foto = ${c.foto ?? null},
+      atualizado_em = now()
+    where id = 1`;
 }
 
 export async function gerarHash(senha: string): Promise<string> {

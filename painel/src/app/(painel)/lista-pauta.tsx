@@ -19,10 +19,10 @@ function CartaoPost({ item, hoje }: { item: Resumo; hoje: string }) {
       <div className="relative aspect-[4/5] bg-gradient-to-br from-[#13643f] via-[#0D5131] to-[#063A23]">
         {item.capa ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={item.capa} alt={item.tema} className="h-full w-full object-cover" loading="lazy" />
+          <img src={item.capa} alt={item.tema} className={`h-full w-full object-cover ${item.formato === "animacao" ? "object-top" : ""}`} loading="lazy" />
         ) : (
           <div className="flex h-full items-center justify-center text-[#B9D532]/70">
-            {item.formato === "reels" ? <Clapperboard className="size-10" /> : item.formato === "story" ? <Sparkles className="size-10" /> : <ImageIcon className="size-10" />}
+            {item.formato === "reels" || item.formato === "animacao" ? <Clapperboard className="size-10" /> : item.formato === "story" ? <Sparkles className="size-10" /> : <ImageIcon className="size-10" />}
           </div>
         )}
         <div className="absolute top-1.5 left-1.5 rounded-md bg-black/60 px-1.5 py-0.5 text-[11px] font-semibold text-white sm:top-2 sm:left-2 sm:px-2 sm:py-1 sm:text-xs">
@@ -77,12 +77,12 @@ export function ListaPauta({ itens, hoje }: { itens: Resumo[]; hoje: string }) {
           disabled={rodando}
           onClick={() => iniciar(async () => {
             const r = await rodarRotina();
-            if (r.ok) toast.success(r.msg);
+            if (r.ok) toast.success(r.msg, { duration: 8000 });
             else toast.error(r.erro);
           })}
         >
           {rodando ? <LoaderCircle className="animate-spin" /> : <RefreshCw />}
-          <span className="hidden sm:inline">{rodando ? "Gerando…" : "Rodar rotina agora"}</span>
+          <span className="hidden sm:inline">{rodando ? "Pedindo…" : "Rodar rotina agora"}</span>
         </Button>
       </div>
 

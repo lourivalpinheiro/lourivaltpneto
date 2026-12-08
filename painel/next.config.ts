@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
   experimental: {
     serverActions: { bodySizeLimit: "4mb" }, // upload da foto de perfil
   },
-  serverExternalPackages: ["@langchain/langgraph", "@langchain/core", "@langchain/google-genai", "@langchain/groq"],
+  serverExternalPackages: ["@langchain/langgraph", "@langchain/core", "@langchain/google-genai", "@langchain/groq", "@langchain/langgraph-checkpoint-postgres", "pg", "postgres"],
   turbopack: {
     rules: {
       "*.css": {

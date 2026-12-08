@@ -1,0 +1,6 @@
+# nunca enviar para a Vercel: dados privados e segredos locais
+dados/
+.env
+.env.*
+node_modules/
+.next/

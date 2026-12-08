@@ -12,7 +12,7 @@ export type Estado = { erro?: string; email?: string } | undefined;
 const MSG_BLOQUEIO = (m: number) => `Muitas tentativas. Tente de novo em ${m} minuto(s).`;
 
 export async function entrar(_: Estado, form: FormData): Promise<Estado> {
-  const espera = bloqueio();
+  const espera = await bloqueio();
   if (espera) return { erro: MSG_BLOQUEIO(espera) };
 
   const email = String(form.get("email") ?? "").trim().toLowerCase();
@@ -22,7 +22,7 @@ export async function entrar(_: Estado, form: FormData): Promise<Estado> {
 
   const ok = email === conta.email.toLowerCase() && (await conferirSenha(senha, conta.senha));
   if (!ok) {
-    registrarFalha();
+    await registrarFalha();
     return { erro: "E-mail ou senha incorretos.", email };
   }
   if (!conta.totp?.ativo) {
@@ -34,7 +34,7 @@ export async function entrar(_: Estado, form: FormData): Promise<Estado> {
 }
 
 export async function confirmarCodigo(_: Estado, form: FormData): Promise<Estado> {
-  const espera = bloqueio();
+  const espera = await bloqueio();
   if (espera) return { erro: MSG_BLOQUEIO(espera) };
 
   const s = await sessaoAtual();
@@ -49,13 +49,13 @@ export async function confirmarCodigo(_: Estado, form: FormData): Promise<Estado
 
   const passo = conferirCodigo(segredo, conta.email, codigo, conta.totp?.ultimoPasso ?? 0);
   if (passo === null) {
-    registrarFalha();
+    await registrarFalha();
     return { erro: "Código inválido ou já usado. Confira o horário do celular e tente de novo." };
   }
   conta.totp = { segredo, ativo: true, ultimoPasso: passo };
   conta.totpPendente = null;
   await salvarConta(conta);
-  zerarFalhas();
+  await zerarFalhas();
   await iniciarSessao("ok", conta.versaoSessao);
   redirect("/");
 }

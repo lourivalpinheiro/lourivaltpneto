@@ -27,4 +27,4 @@ export function dataCurta(data: string, dia?: string) {
   return `${dia ? `${dia}, ` : ""}${d} ${MESES[Number(m) - 1]}`;
 }
 
-export const FORMATO: Record<string, string> = { post: "Post", carrossel: "Carrossel", reels: "Reels", story: "Story" };
+export const FORMATO: Record<string, string> = { post: "Post", carrossel: "Carrossel", reels: "Reels", animacao: "Animação", story: "Story" };

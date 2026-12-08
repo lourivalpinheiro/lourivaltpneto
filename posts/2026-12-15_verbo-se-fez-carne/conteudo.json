@@ -10,5 +10,26 @@
       "referencia": "João 1.14",
       "curva": "M-40 1120 C 260 1300, 700 960, 1120 1160"
     }
+  ],
+  "para_voce": {
+    "resumo": "João 1.14 chama Jesus de \"Verbo\", isto é, a Palavra de Deus, e diz que ele se fez carne: tornou-se um ser humano verdadeiro. A igreja crê que Jesus é ao mesmo tempo Deus e homem, numa só pessoa (o Breve Catecismo resume isso na pergunta 21). O post explica de forma simples por que isso foi necessário para a nossa salvação.",
+    "perguntas": [
+      {
+        "pergunta": "Jesus era metade Deus e metade homem?",
+        "resposta": "Não. Ele é totalmente Deus e totalmente homem, numa só pessoa. A Bíblia ensina isso e a igreja confessa, mesmo sem conseguir explicar tudo."
+      },
+      {
+        "pergunta": "Por que ele precisava ser homem?",
+        "resposta": "Porque quem pecou foi o ser humano, e era preciso um ser humano para obedecer e morrer em nosso lugar (Hebreus 2.17)."
+      },
+      {
+        "pergunta": "O que é Advento?",
+        "resposta": "São as semanas antes do Natal em que muitas igrejas se preparam para celebrar a vinda de Cristo."
+      }
+    ],
+    "pastor": "Detalhes sobre como as duas naturezas de Cristo se relacionam, ou debates antigos sobre a pessoa de Cristo, são para conversar com o pastor."
+  },
+  "verificar": [
+    "João 1.14 (ARA): 'E o Verbo se fez carne e habitou entre nós, cheio de graça e de verdade.'"
   ]
 }

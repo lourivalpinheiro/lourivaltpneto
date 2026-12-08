@@ -1,0 +1,30 @@
+"""Assinatura do que aparece na arte/vídeo de um post.
+
+A arte só precisa ser refeita quando slides, cenas, título ou etiqueta mudam. Status e legenda
+(que mudam ao aprovar ou editar no painel) não contam.
+"""
+import hashlib
+import json
+from pathlib import Path
+
+CAMPOS = ("formato", "slides", "cenas", "titulo", "etiqueta")
+
+
+def calcular(pasta: Path) -> str:
+    d = json.loads((pasta / "conteudo.json").read_text(encoding="utf-8"))
+    return hashlib.sha1(json.dumps({k: d.get(k) for k in CAMPOS}, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def _arquivo(pasta: Path) -> Path:
+    return pasta / ".html" / "assinatura.txt"
+
+
+def marcar(pasta: Path) -> None:
+    a = _arquivo(pasta)
+    a.parent.mkdir(parents=True, exist_ok=True)
+    a.write_text(calcular(pasta), encoding="utf-8")
+
+
+def em_dia(pasta: Path) -> bool:
+    a = _arquivo(pasta)
+    return a.exists() and a.read_text(encoding="utf-8").strip() == calcular(pasta)

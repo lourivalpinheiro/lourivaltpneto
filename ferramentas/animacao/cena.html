@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- Motor dos reels animados (1080x1920). O renderizador chama window.render(t) quadro a quadro.
+     Regra teológica: nenhuma figura representa Deus, Jesus ou o Espírito Santo (Catecismo Maior, P. 109).
+     Só símbolos (cruz vazia, túmulo vazio, Bíblia, coroa, luz) e pessoas comuns. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@500;600;700&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #palco { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  .cena { position: absolute; inset: 0; overflow: hidden; }
+  .cena svg.ilus { position: absolute; left: 90px; top: 610px; width: 900px; height: 900px; overflow: visible; }
+  .texto { position: absolute; left: 80px; right: 80px; top: 300px; font-family: Archivo, sans-serif;
+           font-weight: 900; font-stretch: 78%; text-transform: uppercase; line-height: .98; letter-spacing: -.5px; }
+  .texto.centro { top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+  .palavra { display: inline-block; position: relative; margin-right: .22em; will-change: transform; }
+  .palavra .marca { position: absolute; left: -.12em; right: -.12em; top: .06em; bottom: -.02em; z-index: -1;
+                    transform-origin: left center; border-radius: 6px; }
+  .linha { position: relative; z-index: 1; }
+  .etiqueta { font-family: Inter, sans-serif; font-weight: 700; font-size: 30px; letter-spacing: 6px;
+              text-transform: uppercase; margin-bottom: 26px; font-stretch: 100%; }
+  .ref { font-family: Inter, sans-serif; font-weight: 700; font-size: 40px; letter-spacing: 2px; margin-top: 28px; text-transform: none; }
+  #barra { position: absolute; left: 80px; right: 80px; top: 236px; display: flex; gap: 10px; z-index: 5; }
+  #barra i { flex: 1; height: 7px; border-radius: 4px; background: rgba(255,255,255,.28); overflow: hidden; position: relative; }
+  #barra i b { position: absolute; inset: 0; transform-origin: left; }
+  #legenda { position: absolute; left: 70px; right: 70px; top: 1500px; display: flex; justify-content: center; z-index: 6; }
+  #legenda span { font-family: Inter, sans-serif; font-weight: 600; font-size: 46px; line-height: 1.28; color: #fff;
+                  background: rgba(18,22,20,.8); padding: 14px 28px; border-radius: 18px; text-align: center; max-width: 900px; }
+  #grao { position: absolute; inset: 0; z-index: 9; pointer-events: none; opacity: .09; mix-blend-mode: multiply; }
+</style>
+</head>
+<body>
+<div id="palco">
+  <div class="cena" id="cA"></div>
+  <div class="cena" id="cB"></div>
+  <div id="barra"></div>
+  <div id="legenda"></div>
+  <canvas id="grao" width="540" height="960"></canvas>
+</div>
+<script>
+/* ---------- paleta ---------- */
+const COR = { creme:"#F4EBDD", papel:"#EADFCB", ouro:"#F2C14E", ocre:"#E9B44C", ceu:"#9CC3E6", azul:"#3F6CB5",
+  rosa:"#F4C9C0", coral:"#E8735A", terracota:"#B6553A", oliva:"#6E7F3A", verde:"#0D5131", lima:"#B9D532",
+  carvao:"#1E2421", areia:"#D9C3A0", lilas:"#B9A6E0", branco:"#FFFDF8" };
+const TEMAS = {
+  creme:  { bg: COR.creme,  ink: COR.carvao, marca: COR.ouro,  sol: COR.ouro,  chao: COR.oliva,     chao2: "#A9B85A", fig: COR.azul,  fig2: COR.coral, luz: "#FFF7E6", det: COR.carvao, barra: COR.carvao },
+  verde:  { bg: COR.verde,  ink: COR.creme,  marca: COR.lima,  sol: COR.ouro,  chao: "#0A3F26",     chao2: COR.lima,  fig: COR.creme, fig2: COR.coral, luz: "#F6E7B0", det: COR.creme,  barra: COR.lima },
+  ocre:   { bg: COR.ocre,   ink: COR.carvao, marca: COR.creme, sol: "#FFF1D6", chao: COR.terracota, chao2: COR.oliva, fig: COR.azul,  fig2: COR.verde, luz: "#FFF7E6", det: COR.carvao, barra: COR.carvao },
+  ceu:    { bg: COR.ceu,    ink: COR.carvao, marca: COR.ouro,  sol: COR.ouro,  chao: COR.oliva,     chao2: COR.verde, fig: COR.coral, fig2: COR.creme, luz: "#FFFFFF", det: COR.carvao, barra: COR.carvao },
+  carvao: { bg: COR.carvao, ink: COR.creme,  marca: COR.ouro,  sol: COR.ouro,  chao: "#33403A",     chao2: COR.verde, fig: COR.ceu,   fig2: COR.coral, luz: "#F6E7B0", det: COR.creme,  barra: COR.ouro },
+  rosa:   { bg: COR.rosa,   ink: COR.carvao, marca: COR.ouro,  sol: COR.ouro,  chao: COR.terracota, chao2: COR.oliva, fig: COR.azul,  fig2: COR.verde, luz: "#FFF7E6", det: COR.carvao, barra: COR.carvao },
+  lilas:  { bg: COR.lilas,  ink: COR.carvao, marca: COR.ouro,  sol: COR.ouro,  chao: COR.verde,     chao2: COR.oliva, fig: COR.coral, fig2: COR.creme, luz: "#FFFFFF", det: COR.carvao, barra: COR.carvao },
+};
+const ORDEM_TEMAS = ["creme", "verde", "ocre", "ceu", "carvao", "rosa", "lilas"];
+const PELES = ["#8A5A3C", "#C98B5E", "#5B3A29", "#E0B08A", "#A86E4A"];
+
+/* ---------- utilidades de tempo ---------- */
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const eOut = (x) => 1 - Math.pow(1 - x, 3);
+const eInOut = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eBack = (x) => { const c1 = 1.55, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const ap = (t, ini, dur = .6, f = eOut) => f(cl((t - ini) / dur));
+const lerp = (a, b, p) => a + (b - a) * p;
+// elementos que "brotam" com escala elástica a partir de um ponto
+const pop = (t, ini, cx, cy, svg, dur = .55) => { const p = cl((t - ini) / dur); const s = p <= 0 ? 0 : eBack(p);
+  return `<g transform="translate(${cx} ${cy}) scale(${s}) translate(${-cx} ${-cy})" opacity="${cl(p * 3)}">${svg}</g>`; };
+const sobe = (t, ini, svg, dy = 140, dur = .7) => { const p = ap(t, ini, dur);
+  return `<g transform="translate(0 ${(1 - p) * dy})" opacity="${cl(p * 2)}">${svg}</g>`; };
+const traco = (t, ini, dur, d, cor, w, extra = "") => { const p = ap(t, ini, dur, eInOut);
+  return `<path d="${d}" fill="none" stroke="${cor}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1 - p}" ${extra}/>`; };
+const flutua = (t, amp = 10, vel = 1.2, fase = 0) => Math.sin(t * vel + fase) * amp;
+
+/* ---------- peças reutilizáveis ---------- */
+function pessoa(x, y, s, corpo, pele, t = 0, fase = 0) {
+  const r = flutua(t, 4, 2, fase);
+  return `<g transform="translate(${x} ${y + r}) scale(${s})">
+    <path d="M -70 0 C -70 -120 -45 -170 0 -170 C 45 -170 70 -120 70 0 Z" fill="${corpo}"/>
+    <circle cx="0" cy="-215" r="48" fill="${pele}"/>
+  </g>`;
+}
+function raios(cx, cy, r1, r2, n, cor, op, giro) {
+  let s = "";
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2 + giro, b = a + Math.PI / n * .55;
+    s += `<path d="M ${cx + Math.cos(a) * r1} ${cy + Math.sin(a) * r1} L ${cx + Math.cos(a) * r2} ${cy + Math.sin(a) * r2} L ${cx + Math.cos(b) * r2} ${cy + Math.sin(b) * r2} L ${cx + Math.cos(b) * r1} ${cy + Math.sin(b) * r1} Z" fill="${cor}" opacity="${op}"/>`;
+  }
+  return s;
+}
+const brilho = (x, y, r, cor, op = 1) => `<path d="M ${x} ${y - r} Q ${x} ${y} ${x + r} ${y} Q ${x} ${y} ${x} ${y + r} Q ${x} ${y} ${x - r} ${y} Q ${x} ${y} ${x} ${y - r} Z" fill="${cor}" opacity="${op}"/>`;
+const colinas = (t, P, ini = 0) =>
+  sobe(t, ini + .1, `<ellipse cx="250" cy="980" rx="520" ry="230" fill="${P.chao2}"/>`, 220) +
+  sobe(t, ini, `<ellipse cx="760" cy="1010" rx="560" ry="250" fill="${P.chao}"/>`, 260);
+
+/* ---------- biblioteca de ilustrações (caixa 1000x1000) ---------- */
+const ILUS = {
+  pergunta(t, P) {
+    return pop(t, 0, 500, 470, `<circle cx="500" cy="470" r="330" fill="${P.sol}"/>`, .7)
+      + `<g transform="rotate(${flutua(t, 3, 1)} 500 470)">`
+      + traco(t, .25, .9, "M 370 360 C 370 220 630 220 630 360 C 630 460 500 470 500 590", P.det, 74)
+      + pop(t, 1.0, 500, 715, `<circle cx="500" cy="715" r="44" fill="${P.det}"/>`) + `</g>`
+      + pop(t, .6, 180, 260, `<circle cx="${180 + flutua(t, 12, 1.3)}" cy="260" r="38" fill="${P.fig2}"/>`)
+      + pop(t, .8, 830, 700, `<circle cx="830" cy="${700 + flutua(t, 12, 1.1, 2)}" r="28" fill="${P.fig}"/>`)
+      + pop(t, .9, 820, 230, brilho(820, 230, 46, P.luz));
+  },
+  pessoa(t, P) {
+    const sol = ap(t, 0, 1.1);
+    return `<circle cx="500" cy="${lerp(760, 470, sol)}" r="270" fill="${P.sol}" opacity="${sol}"/>`
+      + `<g opacity="${sol * .5}">${raios(500, lerp(760, 470, sol), 300, 520, 14, P.luz, .35, t * .08)}</g>`
+      + colinas(t, P, .1)
+      + sobe(t, .5, pessoa(500, 830, 1.5, P.fig, PELES[0], t), 300, .8);
+  },
+  multidao(t, P) {
+    const gente = [[170, 860, 1.0, P.fig2, 1], [330, 880, 1.15, P.fig, 0], [500, 850, 1.3, COR.verde, 3], [670, 880, 1.1, COR.coral, 2], [830, 860, 1.0, COR.azul, 4]];
+    return pop(t, 0, 500, 900, `<path d="M 60 900 A 440 440 0 0 1 940 900 Z" fill="${P.sol}"/>`, .7)
+      + gente.map(([x, y, s, c, k], i) => sobe(t, .3 + i * .12, pessoa(x, y, s, c, PELES[k], t, i), 260, .7)).join("")
+      + `<rect x="0" y="880" width="1000" height="140" fill="${P.chao}"/>`;
+  },
+  cruz(t, P) {
+    const c = ap(t, .5, .9, eOut);
+    return pop(t, 0, 500, 430, `<circle cx="500" cy="430" r="300" fill="${P.sol}"/>`, .8)
+      + `<g opacity="${ap(t, .4, 1)}">${raios(500, 430, 320, 620, 16, P.luz, .3, t * .06)}</g>`
+      + `<g transform="translate(500 760) scale(1 ${c}) translate(-500 -760)">
+           <rect x="468" y="210" width="64" height="560" rx="6" fill="${P.det}"/>
+           <rect x="345" y="330" width="310" height="60" rx="6" fill="${P.det}"/></g>`
+      + sobe(t, 0, `<path d="M -40 1020 C 160 720 360 690 500 700 C 640 690 840 720 1040 1020 Z" fill="${P.chao}"/>`, 300);
+  },
+  tumulo_vazio(t, P) {
+    const rola = ap(t, .9, 1.2, eInOut), luz = ap(t, 1.4, 1);
+    return pop(t, 0, 500, 330, `<circle cx="500" cy="330" r="200" fill="${P.sol}"/>`, .7)
+      + sobe(t, 0, `<path d="M -40 1020 L -40 520 C 200 380 800 380 1040 520 L 1040 1020 Z" fill="${P.chao}"/>`, 260)
+      + `<path d="M 330 900 L 330 650 A 170 170 0 0 1 670 650 L 670 900 Z" fill="${COR.carvao}" opacity="${ap(t, .3, .5)}"/>`
+      + `<g opacity="${luz}">${raios(500, 760, 60, 420, 10, P.luz, .55, -.2 + t * .05)}</g>`
+      + `<path d="M 330 900 L 330 650 A 170 170 0 0 1 670 650 L 670 900 Z" fill="${P.luz}" opacity="${luz * .35}"/>`
+      + `<g transform="translate(${lerp(500, 820, rola)} 760) rotate(${rola * 200})">
+           <circle r="185" fill="${COR.areia}"/><circle r="185" fill="none" stroke="${COR.terracota}" stroke-width="14" stroke-dasharray="40 30" opacity=".5"/></g>`
+      + `<rect x="-40" y="900" width="1080" height="120" fill="${P.chao2}"/>`;
+  },
+  biblia(t, P) {
+    const vira = ap(t, 1.5, 1.1, eInOut), sx = Math.cos(vira * Math.PI);
+    let linhas = "";
+    for (let i = 0; i < 6; i++) {
+      linhas += `<rect x="215" y="${470 + i * 50}" width="${200 * ap(t, .8 + i * .1, .4)}" height="14" rx="7" fill="${COR.carvao}" opacity=".35"/>`;
+      linhas += `<rect x="585" y="${470 + i * 50}" width="${200 * ap(t, 1.0 + i * .1, .4)}" height="14" rx="7" fill="${COR.carvao}" opacity=".35"/>`;
+    }
+    return pop(t, 0, 500, 520, `<circle cx="500" cy="520" r="${360 + flutua(t, 8, 1.4)}" fill="${P.sol}"/>`, .7)
+      + `<g opacity="${ap(t, .3, .8)}">${raios(500, 520, 380, 600, 18, P.luz, .3, t * .07)}</g>`
+      + sobe(t, .2, `<path d="M 150 400 L 500 440 L 850 400 L 850 800 L 500 840 L 150 800 Z" fill="${COR.verde}"/>
+          <path d="M 180 390 Q 340 370 490 420 L 490 810 Q 340 770 180 790 Z" fill="${COR.branco}"/>
+          <path d="M 820 390 Q 660 370 510 420 L 510 810 Q 660 770 820 790 Z" fill="${COR.branco}"/>` + linhas
+          + `<g transform="translate(500 0) scale(${sx} 1) translate(-500 0)" opacity="${vira > 0 && vira < 1 ? 1 : 0}">
+               <path d="M 820 390 Q 660 370 510 420 L 510 810 Q 660 770 820 790 Z" fill="${COR.papel}"/></g>`, 220, .8)
+      + `<rect x="${492}" y="420" width="16" height="420" fill="${COR.lima}" opacity="${ap(t, .6, .4)}"/>`;
+  },
+  coroa(t, P) {
+    const cai = ap(t, .1, .8, eBack);
+    let br = "";
+    [[230, 330, 40, 1.4], [790, 300, 34, 1.7], [700, 180, 26, 2.0], [300, 170, 22, 2.2]].forEach(([x, y, r, d], i) => {
+      const k = .5 + .5 * Math.sin(t * 3 + i * 1.7); br += pop(t, d, x, y, brilho(x, y, r * (.6 + .4 * k), P.luz, .9));
+    });
+    return pop(t, 0, 500, 520, `<circle cx="500" cy="520" r="350" fill="${P.fig}" opacity=".9"/>`, .7)
+      + `<g transform="translate(0 ${(1 - cai) * -500}) rotate(${flutua(t, 2, 1.3)} 500 560)">
+           <path d="M 220 700 L 180 380 L 340 520 L 500 300 L 660 520 L 820 380 L 780 700 Z" fill="${P.sol}"/>
+           <rect x="220" y="690" width="560" height="80" rx="16" fill="${COR.terracota}"/></g>`
+      + pop(t, .9, 360, 610, `<circle cx="360" cy="610" r="30" fill="${COR.coral}"/>`)
+      + pop(t, 1.0, 500, 590, `<circle cx="500" cy="590" r="40" fill="${COR.azul}"/>`)
+      + pop(t, 1.1, 640, 610, `<circle cx="640" cy="610" r="30" fill="${COR.lima}"/>`) + br;
+  },
+  coracao(t, P) {
+    const bate = 1 + .06 * Math.max(0, Math.sin(t * 5.5)) * ap(t, 1, .4);
+    let aneis = "";
+    for (let i = 0; i < 3; i++) { const f = ((t * .5 + i / 3) % 1); aneis += `<circle cx="500" cy="520" r="${300 + f * 260}" fill="none" stroke="${P.fig2}" stroke-width="10" opacity="${(1 - f) * .5 * ap(t, .8, .5)}"/>`; }
+    return aneis + pop(t, .1, 500, 540, `<g transform="translate(500 540) scale(${bate}) translate(-500 -540)">
+        <path d="M 500 820 C 160 600 180 300 360 290 C 440 286 490 340 500 380 C 510 340 560 286 640 290 C 820 300 840 600 500 820 Z" fill="${COR.coral}"/>
+        <path d="M 330 380 C 300 400 290 440 300 480" stroke="${COR.branco}" stroke-width="22" fill="none" stroke-linecap="round" opacity=".6"/></g>`, .7);
+  },
+  luz(t, P) {
+    let circ = "";
+    for (let i = 0; i < 4; i++) circ += pop(t, .1 + i * .15, 500, 500, `<circle cx="500" cy="500" r="${420 - i * 90 + flutua(t, 6, 1.5, i)}" fill="${i % 2 ? P.sol : P.luz}" opacity="${.35 + i * .2}"/>`);
+    return `<g opacity="${ap(t, 0, 1)}">${raios(500, 500, 200, 700, 20, P.sol, .35, t * .1)}</g>` + circ
+      + pop(t, .8, 500, 500, `<circle cx="500" cy="500" r="110" fill="${COR.branco}"/>`);
+  },
+  criacao(t, P) {
+    const cresce = ap(t, .7, 1, eOut);
+    let aves = "";
+    for (let i = 0; i < 3; i++) { const x = ((t * 90 + i * 260) % 1300) - 150, y = 260 + i * 60 + flutua(t, 10, 2, i);
+      const asa = 18 * Math.sin(t * 8 + i); aves += `<path d="M ${x - 34} ${y - asa} Q ${x - 14} ${y} ${x} ${y + 4} Q ${x + 14} ${y} ${x + 34} ${y - asa}" stroke="${P.det}" stroke-width="8" fill="none" stroke-linecap="round" opacity="${ap(t, 1.2, .5)}"/>`; }
+    return `<circle cx="760" cy="${lerp(640, 330, ap(t, 0, 1.2))}" r="150" fill="${P.sol}"/>`
+      + colinas(t, P, .1)
+      + `<g transform="translate(330 860) scale(${cresce}) translate(-330 -860)">
+           <rect x="312" y="640" width="36" height="230" rx="10" fill="${COR.terracota}"/>
+           <circle cx="330" cy="560" r="130" fill="${COR.verde}"/><circle cx="250" cy="620" r="90" fill="${COR.lima}"/><circle cx="410" cy="620" r="95" fill="${COR.oliva}"/></g>`
+      + aves;
+  },
+  caminho(t, P) {
+    const anda = ap(t, 1.2, 3, (x) => x);
+    const px = lerp(560, 520, anda), py = lerp(930, 560, anda), s = lerp(.55, .2, anda);
+    return `<circle cx="500" cy="${lerp(560, 450, ap(t, 0, 1.4))}" r="180" fill="${P.sol}"/>`
+      + `<rect x="-40" y="520" width="1080" height="500" fill="${P.chao}"/>`
+      + traco(t, .3, 1.4, "M 560 1020 C 300 880 760 760 520 650 C 420 600 560 560 500 520", COR.areia, 90)
+      + traco(t, .3, 1.4, "M 560 1020 C 300 880 760 760 520 650 C 420 600 560 560 500 520", P.luz, 20, `opacity=".6"`)
+      + `<g opacity="${ap(t, 1.1, .4)}">${pessoa(px, py, s, P.fig2, PELES[1], t * 3)}</g>`;
+  },
+  correntes(t, P) {
+    const quebra = ap(t, 1.2, .7, eOut), d = quebra * 120;
+    let faiscas = "";
+    if (quebra > 0) for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; faiscas += `<line x1="${500 + Math.cos(a) * 60 * quebra}" y1="${500 + Math.sin(a) * 60 * quebra}" x2="${500 + Math.cos(a) * (60 + 200 * quebra)}" y2="${500 + Math.sin(a) * (60 + 200 * quebra)}" stroke="${P.sol}" stroke-width="16" stroke-linecap="round" opacity="${1 - quebra * .7}"/>`; }
+    const elo = (x, y, rot) => `<ellipse cx="${x}" cy="${y}" rx="130" ry="80" transform="rotate(${rot} ${x} ${y})" fill="none" stroke="${P.det}" stroke-width="40"/>`;
+    return pop(t, 0, 500, 500, `<circle cx="500" cy="500" r="330" fill="${P.fig}" opacity=".85"/>`, .7)
+      + `<g transform="translate(${-d} ${flutua(t, 5, 2)})">${sobe(t, .2, elo(230, 500, 0), 80)}<path d="M 400 440 A 130 80 0 0 0 400 560" fill="none" stroke="${P.det}" stroke-width="40" opacity="${ap(t, .4, .4)}"/></g>`
+      + `<g transform="translate(${d} ${-flutua(t, 5, 2)})">${sobe(t, .3, elo(770, 500, 0), 80)}<path d="M 600 440 A 130 80 0 0 1 600 560" fill="none" stroke="${P.det}" stroke-width="40" opacity="${ap(t, .4, .4)}"/></g>`
+      + faiscas;
+  },
+  balanca(t, P) {
+    const ang = Math.sin(cl(t - .6) * 2.2) * 14 * Math.exp(-cl(t - .6, 0, 10) * .6);
+    const prato = (x, y) => `<line x1="${x}" y1="${y}" x2="${x - 90}" y2="${y + 200}" stroke="${P.det}" stroke-width="8"/><line x1="${x}" y1="${y}" x2="${x + 90}" y2="${y + 200}" stroke="${P.det}" stroke-width="8"/><path d="M ${x - 130} ${y + 200} A 130 70 0 0 0 ${x + 130} ${y + 200} Z" fill="${P.sol}"/>`;
+    const r = ang * Math.PI / 180, lx = 500 - Math.cos(r) * 300, ly = 330 - Math.sin(r) * 300, rx = 500 + Math.cos(r) * 300, ry = 330 + Math.sin(r) * 300;
+    return pop(t, 0, 500, 520, `<circle cx="500" cy="520" r="360" fill="${P.fig}" opacity=".35"/>`, .7)
+      + sobe(t, .1, `<rect x="478" y="330" width="44" height="520" rx="10" fill="${P.det}"/><path d="M 360 880 L 640 880 L 580 830 L 420 830 Z" fill="${P.det}"/>`, 200)
+      + `<g opacity="${ap(t, .4, .4)}"><line x1="${lx}" y1="${ly}" x2="${rx}" y2="${ry}" stroke="${P.det}" stroke-width="28" stroke-linecap="round"/>${prato(lx, ly)}${prato(rx, ry)}<circle cx="500" cy="330" r="30" fill="${P.sol}"/></g>`;
+  },
+  tabuas(t, P) {
+    const tab = (x, d) => { let l = ""; for (let i = 0; i < 5; i++) l += `<rect x="${x + 50}" y="${430 + i * 75}" width="${160 * ap(t, d + .5 + i * .12, .3)}" height="22" rx="11" fill="${COR.terracota}" opacity=".7"/>`;
+      return sobe(t, d, `<path d="M ${x} 900 L ${x} 400 A 130 130 0 0 1 ${x + 260} 400 L ${x + 260} 900 Z" fill="${COR.areia}"/>` + l, 400, .8); };
+    return pop(t, 0, 500, 560, `<circle cx="500" cy="560" r="380" fill="${P.sol}"/>`, .7)
+      + `<g opacity="${ap(t, .5, 1)}">${raios(500, 560, 390, 620, 16, P.luz, .3, t * .05)}</g>`
+      + tab(215, .2) + tab(525, .35);
+  },
+  pao_calice(t, P) {
+    return pop(t, 0, 500, 520, `<circle cx="500" cy="520" r="360" fill="${P.sol}"/>`, .7)
+      + sobe(t, .1, `<rect x="80" y="820" width="840" height="40" rx="20" fill="${COR.terracota}"/>`, 120)
+      + sobe(t, .3, `<path d="M 560 420 L 800 420 C 800 560 740 620 680 630 L 680 760 L 760 800 L 600 800 L 680 760 L 680 630 C 620 620 560 560 560 420 Z" fill="${COR.verde}"/><path d="M 575 440 L 785 440 C 780 520 740 560 680 570 C 620 560 580 520 575 440 Z" fill="${COR.coral}"/>`, 260)
+      + sobe(t, .5, `<ellipse cx="330" cy="740" rx="200" ry="85" fill="${COR.areia}"/><path d="M 230 720 Q 260 690 290 720 M 310 705 Q 340 675 370 705 M 390 720 Q 420 690 450 720" stroke="${COR.terracota}" stroke-width="10" fill="none" stroke-linecap="round"/>`, 260)
+      + pop(t, 1.1, 690, 330, brilho(690, 330, 50, P.luz)) + pop(t, 1.3, 220, 560, brilho(220, 560, 36, P.luz));
+  },
+  agua(t, P) {
+    const onda = (y, amp, cor, fase, op) => { let d = `M -100 ${y}`; for (let x = -100; x <= 1100; x += 40) d += ` L ${x} ${y + Math.sin(x / 90 + t * 1.6 + fase) * amp}`; return `<path d="${d} L 1100 1050 L -100 1050 Z" fill="${cor}" opacity="${op}"/>`; };
+    const gota = cl((t - .6) / .8), gy = lerp(150, 560, gota * gota);
+    let aneis = ""; if (t > 1.4) for (let i = 0; i < 3; i++) { const f = ((t - 1.4) * .6 + i / 3) % 1; aneis += `<ellipse cx="500" cy="600" rx="${60 + f * 380}" ry="${16 + f * 90}" fill="none" stroke="${COR.branco}" stroke-width="8" opacity="${(1 - f) * .8}"/>`; }
+    return pop(t, 0, 500, 380, `<circle cx="500" cy="380" r="300" fill="${P.sol}" opacity=".9"/>`, .7)
+      + sobe(t, 0, onda(600, 22, COR.ceu, 0, 1) + onda(680, 26, COR.azul, 1.5, .9) + onda(780, 30, COR.verde, 3, .9), 300)
+      + (t < 1.45 ? `<path d="M 500 ${gy - 70} C 530 ${gy - 20} 545 ${gy} 545 ${gy + 15} A 45 45 0 0 1 455 ${gy + 15} C 455 ${gy} 470 ${gy - 20} 500 ${gy - 70} Z" fill="${COR.azul}" opacity="${ap(t, .4, .3)}"/>` : "")
+      + aneis;
+  },
+  mundo(t, P) {
+    let cont = "";
+    const desl = (t * 60) % 800;
+    [[0, 420, 120, 80], [200, 560, 160, 110], [420, 380, 100, 140], [600, 600, 140, 90]].forEach(([x, y, rx, ry]) => {
+      for (const k of [-800, 0]) cont += `<ellipse cx="${200 + x + desl + k}" cy="${y}" rx="${rx}" ry="${ry}" fill="${COR.lima}"/>`; });
+    let orb = "";
+    for (let i = 0; i < 7; i++) { const a = t * .7 + i / 7 * Math.PI * 2; orb += `<circle cx="${500 + Math.cos(a) * 420}" cy="${500 + Math.sin(a) * 140}" r="${22 + (Math.sin(a) > 0 ? 10 : 0)}" fill="${[COR.coral, COR.ouro, COR.branco, COR.rosa][i % 4]}" opacity="${Math.sin(a) > 0 ? 1 : .5}"/>`; }
+    return `<defs><clipPath id="globo"><circle cx="500" cy="500" r="300"/></clipPath></defs>`
+      + pop(t, 0, 500, 500, `<circle cx="500" cy="500" r="300" fill="${COR.azul}"/><g clip-path="url(#globo)">${cont}<circle cx="420" cy="400" r="300" fill="${COR.branco}" opacity=".08"/></g>`, .8)
+      + `<g opacity="${ap(t, .6, .6)}"><ellipse cx="500" cy="500" rx="420" ry="140" fill="none" stroke="${P.det}" stroke-width="6" stroke-dasharray="14 18" opacity=".5"/>${orb}</g>`;
+  },
+  igreja(t, P) {
+    const gente = [[170, 930, .55, COR.coral, 0], [300, 950, .6, COR.azul, 2], [720, 950, .6, COR.verde, 3], [850, 930, .55, COR.ouro, 1]];
+    return pop(t, 0, 500, 420, `<circle cx="500" cy="420" r="320" fill="${P.sol}"/>`, .7)
+      + `<rect x="-40" y="880" width="1080" height="140" fill="${P.chao}"/>`
+      + sobe(t, .2, `<rect x="300" y="520" width="400" height="380" fill="${COR.branco}"/>
+          <path d="M 270 540 L 500 330 L 730 540 Z" fill="${COR.terracota}"/>
+          <rect x="455" y="160" width="90" height="190" fill="${COR.branco}"/><path d="M 440 170 L 500 100 L 560 170 Z" fill="${COR.terracota}"/>
+          <rect x="492" y="40" width="16" height="70" fill="${P.det}"/><rect x="474" y="58" width="52" height="14" fill="${P.det}"/>
+          <path d="M 440 900 L 440 760 A 60 60 0 0 1 560 760 L 560 900 Z" fill="${COR.verde}"/>
+          <circle cx="380" cy="640" r="34" fill="${COR.ceu}"/><circle cx="620" cy="640" r="34" fill="${COR.ceu}"/>`, 300, .8)
+      + gente.map(([x, y, s, c, k], i) => sobe(t, .8 + i * .12, pessoa(x, y, s, c, PELES[k], t, i), 200)).join("");
+  },
+  trono(t, P) {
+    return `<g opacity="${ap(t, .3, 1)}">${raios(500, 420, 200, 700, 24, P.luz, .35, t * .05)}</g>`
+      + pop(t, 0, 500, 420, `<circle cx="500" cy="420" r="260" fill="${P.sol}"/>`, .8)
+      + sobe(t, .2, `<rect x="120" y="860" width="760" height="50" fill="${P.det}" opacity=".85"/><rect x="200" y="810" width="600" height="50" fill="${P.det}" opacity=".7"/><rect x="280" y="760" width="440" height="50" fill="${P.det}" opacity=".55"/>`, 120)
+      + sobe(t, .5, `<path d="M 380 760 L 380 360 Q 500 260 620 360 L 620 760 Z" fill="${COR.terracota}"/><rect x="340" y="560" width="320" height="70" rx="14" fill="${COR.ouro}"/><rect x="350" y="630" width="40" height="130" fill="${COR.ouro}"/><rect x="610" y="630" width="40" height="130" fill="${COR.ouro}"/>`, 240);
+  },
+  estrela(t, P) {
+    let ceu = ""; for (let i = 0; i < 14; i++) { const x = (i * 137) % 900 + 50, y = (i * 89) % 420 + 120, k = .4 + .6 * Math.abs(Math.sin(t * 2 + i)); ceu += `<circle cx="${x}" cy="${y}" r="${4 + (i % 3) * 2}" fill="${COR.branco}" opacity="${k * ap(t, .3 + i * .05, .3)}"/>`; }
+    return pop(t, 0, 500, 520, `<circle cx="500" cy="520" r="420" fill="${COR.azul}"/>`, .7) + ceu
+      + pop(t, .7, 500, 300, `<g transform="rotate(${t * 10} 500 300)">${brilho(500, 300, 120 + flutua(t, 10, 3), COR.ouro)}${brilho(500, 300, 60, COR.branco)}</g>`, .7)
+      + sobe(t, .2, `<path d="M -40 960 L -40 780 L 60 780 L 60 720 L 160 660 L 260 720 L 260 760 L 340 760 L 340 690 L 420 640 L 500 690 L 500 770 L 580 770 L 580 700 L 680 640 L 780 700 L 780 750 L 860 750 L 860 690 L 940 650 L 1040 700 L 1040 960 Z" fill="${COR.carvao}"/>
+          <rect x="190" y="740" width="26" height="34" fill="${COR.ouro}" opacity=".9"/><rect x="410" y="710" width="26" height="34" fill="${COR.ouro}" opacity=".9"/><rect x="690" y="700" width="26" height="34" fill="${COR.ouro}" opacity=".9"/>`, 200);
+  },
+  lampada(t, P) {
+    const ch = 1 + .08 * Math.sin(t * 9) + .05 * Math.sin(t * 13);
+    const fx = 700, fy = 520;
+    return pop(t, .2, fx, fy, `<circle cx="${fx}" cy="${fy}" r="${380 * ap(t, .2, 1.2)}" fill="${P.luz}" opacity=".55"/>`)
+      + pop(t, .4, fx, fy, `<circle cx="${fx}" cy="${fy}" r="190" fill="${P.sol}" opacity=".85"/>`)
+      + traco(t, 1.0, 1.4, "M 500 1000 C 420 900 600 860 520 780", COR.areia, 70, `opacity=".9"`)
+      + sobe(t, 0, `<ellipse cx="460" cy="640" rx="230" ry="95" fill="${COR.terracota}"/>
+          <path d="M 600 590 L ${fx + 20} ${fy + 50} L ${fx - 10} ${fy + 85} L 640 680 Z" fill="${COR.terracota}"/>
+          <circle cx="215" cy="620" r="55" fill="none" stroke="${COR.terracota}" stroke-width="26"/>
+          <ellipse cx="460" cy="575" rx="90" ry="24" fill="${COR.carvao}" opacity=".55"/>
+          <path d="M 260 650 Q 460 720 680 650" stroke="${COR.ouro}" stroke-width="14" fill="none" opacity=".7"/>`, 260)
+      + `<g transform="translate(${fx} ${fy + 40}) scale(${ch * ap(t, .7, .5)}) translate(${-fx} ${-fy - 40})"><path d="M ${fx} ${fy - 150} C ${fx + 60} ${fy - 70} ${fx + 60} ${fy - 10} ${fx} ${fy + 40} C ${fx - 60} ${fy - 10} ${fx - 60} ${fy - 70} ${fx} ${fy - 150} Z" fill="${COR.coral}"/><path d="M ${fx} ${fy - 80} C ${fx + 30} ${fy - 30} ${fx + 28} ${fy} ${fx} ${fy + 25} C ${fx - 28} ${fy} ${fx - 30} ${fy - 30} ${fx} ${fy - 80} Z" fill="${COR.ouro}"/></g>`;
+  },
+  ovelha(t, P) {
+    const bal = flutua(t, 6, 2.5);
+    let la = ""; [[400, 600, 90], [500, 560, 100], [600, 600, 90], [450, 680, 90], [560, 690, 90], [340, 680, 70], [650, 680, 70]].forEach(([x, y, r]) => la += `<circle cx="${x}" cy="${y}" r="${r}" fill="${COR.branco}"/>`);
+    return pop(t, 0, 500, 480, `<circle cx="500" cy="480" r="340" fill="${P.sol}"/>`, .7)
+      + `<rect x="-40" y="820" width="1080" height="200" fill="${P.chao2}"/>`
+      + sobe(t, .3, `<g transform="translate(0 ${bal})"><rect x="400" y="720" width="34" height="130" rx="12" fill="${COR.carvao}"/><rect x="560" y="720" width="34" height="130" rx="12" fill="${COR.carvao}"/>${la}
+          <ellipse cx="730" cy="560" rx="70" ry="90" fill="${COR.carvao}"/><circle cx="745" cy="545" r="12" fill="${COR.branco}"/></g>`, 260)
+      + traco(t, 1.0, 1.0, "M 200 880 L 200 360 C 200 250 330 250 330 350", COR.terracota, 26);
+  },
+  versiculo(t, P, c) {
+    return pop(t, 0, 500, 440, `<circle cx="500" cy="440" r="320" fill="${P.sol}" opacity=".9"/>`, .7)
+      + sobe(t, .2, `<text x="500" y="640" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="520" fill="${P.det}" opacity=".9">“</text>`, 120)
+      + sobe(t, .5, `<text x="500" y="860" text-anchor="middle" font-family="Inter" font-weight="700" font-size="74" fill="${P.ink}">${esc(c.referencia || "")}</text>`, 80);
+  },
+  texto() { return ""; },
+  final(t, P) {
+    return pop(t, 0, 500, 420, `<circle cx="500" cy="420" r="300" fill="${P.sol}"/>`, .7)
+      + `<g opacity="${ap(t, .3, .8)}">${raios(500, 420, 310, 560, 16, P.luz, .3, t * .08)}</g>`
+      + sobe(t, .3, `<rect x="468" y="190" width="64" height="460" rx="6" fill="${P.det}"/><rect x="360" y="300" width="280" height="56" rx="6" fill="${P.det}"/>`, 200)
+      + sobe(t, 0, `<path d="M -40 1020 C 160 700 360 640 500 650 C 640 640 840 700 1040 1020 Z" fill="${P.chao}"/>`, 260);
+  },
+};
+const VISUAIS = Object.keys(ILUS);
+
+/* ---------- texto cinético ---------- */
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/g, "");
+function textoCinetico(c, t, P) {
+  if (!c.texto) return "";
+  const palavras = c.texto.split(/\s+/).filter(Boolean);
+  const dest = new Set(String(c.destaque || "").split(/\s+/).map(norm).filter(Boolean));
+  const n = palavras.length, tam = c.visual === "texto" ? (n <= 3 ? 150 : n <= 6 ? 118 : 96) : (n <= 3 ? 124 : n <= 6 ? 104 : 86);
+  let html = "";
+  palavras.forEach((w, i) => {
+    const p = ap(t, .15 + i * .09, .55, eBack), y = (1 - p) * 60, ehDest = dest.has(norm(w));
+    const marca = ehDest ? `<span class="marca" style="background:${P.marca};transform:scaleX(${ap(t, .45 + i * .09, .45, eInOut)})"></span>` : "";
+    const cor = ehDest ? (P.marca === COR.creme || P.marca === COR.lima || P.marca === COR.ouro ? COR.carvao : P.ink) : P.ink;
+    html += `<span class="palavra" style="transform:translateY(${y}px);opacity:${cl(p * 2)};color:${cor}">${marca}<span class="linha">${esc(w)}</span></span>`;
+  });
+  const centro = c.visual === "texto";
+  const etiqueta = c.etiqueta ? `<div class="etiqueta" style="color:${P.ink};opacity:${ap(t, 0, .5)}">${esc(c.etiqueta)}</div>` : "";
+  const sub = c.subtexto ? `<div class="ref" style="color:${P.ink};opacity:${ap(t, .9, .5)}">${esc(c.subtexto)}</div>` : "";
+  return `<div class="texto${centro ? " centro" : ""}" style="font-size:${tam}px">${etiqueta}<div>${html}</div>${sub}</div>`;
+}
+
+/* ---------- composição de uma cena ---------- */
+function compor(c, t, i) {
+  const P = TEMAS[c.tema] || TEMAS[ORDEM_TEMAS[i % ORDEM_TEMAS.length]];
+  const dur = c.fim - c.inicio, zoom = 1 + .05 * cl(t / Math.max(dur, 1)), deriva = flutua(t, 6, .5);
+  const f = ILUS[c.visual] || ILUS.texto;
+  const svg = c.visual === "texto" ? "" :
+    `<svg class="ilus" viewBox="0 0 1000 1000"><g transform="translate(500 500) scale(${zoom}) translate(-500 ${-500 + deriva})">${f(t, P, c)}</g></svg>`;
+  return { html: svg + textoCinetico(c, t, P), bg: P.bg, P };
+}
+
+/* ---------- legenda (pedaços da narração) ---------- */
+function pedacos(c) {
+  if (c._pedacos) return c._pedacos;
+  const palavras = (c.narracao || "").split(/\s+/).filter(Boolean), grupos = [];
+  let atual = [];
+  palavras.forEach((w, i) => { atual.push(w); const fimFrase = /[.!?;:,]$/.test(w);
+    if (atual.length >= 7 || (fimFrase && atual.length >= 3) || i === palavras.length - 1) { grupos.push(atual.join(" ")); atual = []; } });
+  const total = grupos.reduce((s, g) => s + g.length, 0) || 1;
+  let t0 = c.fala_ini ?? c.inicio; const span = (c.fala_fim ?? c.fim) - t0;
+  c._pedacos = grupos.map((g) => { const d = span * g.length / total; const o = { t0, t1: t0 + d, texto: g }; t0 += d; return o; });
+  return c._pedacos;
+}
+
+/* ---------- quadro ---------- */
+const D = window.DADOS || DEMO();
+const A = document.getElementById("cA"), B = document.getElementById("cB"), leg = document.getElementById("legenda"), barra = document.getElementById("barra");
+barra.innerHTML = D.cenas.map(() => "<i><b></b></i>").join("");
+const TRANS = .55;
+
+window.render = function (t) {
+  const cenas = D.cenas;
+  let i = cenas.findIndex((c) => t < c.fim); if (i < 0) i = cenas.length - 1;
+  const c = cenas[i], tl = t - c.inicio, atual = compor(c, tl, i);
+  B.innerHTML = atual.html; B.style.background = atual.bg;
+  if (i > 0 && tl < TRANS) {
+    const ant = cenas[i - 1], a = compor(ant, t - ant.inicio, i - 1);
+    A.style.display = "block"; A.innerHTML = a.html; A.style.background = a.bg;
+    B.style.clipPath = `circle(${eInOut(cl(tl / TRANS)) * 1150}px at 540px 1060px)`;
+  } else { A.style.display = "none"; B.style.clipPath = "none"; }
+  // barra de progresso por cena
+  [...barra.children].forEach((el, k) => { const cc = cenas[k]; const p = cl((t - cc.inicio) / (cc.fim - cc.inicio));
+    el.firstChild.style.background = atual.P.barra; el.style.background = atual.P.barra + "40"; el.firstChild.style.transform = `scaleX(${p})`; });
+  barra.style.opacity = c.final || c.visual === "final" ? 0 : 1;
+  // legenda
+  const pd = pedacos(c).find((p) => t >= p.t0 && t < p.t1 + .15);
+  leg.innerHTML = pd ? `<span>${esc(pd.texto)}</span>` : "";
+};
+
+/* grão de papel (estático) */
+(() => { const cv = document.getElementById("grao"), g = cv.getContext("2d"), im = g.createImageData(cv.width, cv.height);
+  let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let k = 0; k < im.data.length; k += 4) { const v = 120 + rnd() * 135; im.data[k] = im.data[k + 1] = im.data[k + 2] = v; im.data[k + 3] = 255; }
+  g.putImageData(im, 0, 0); cv.style.width = "1080px"; cv.style.height = "1920px"; })();
+
+(async () => {
+  await Promise.all(["900 100px Archivo", "600 46px Inter", "700 40px Inter", "500 40px Inter"].map((f) => document.fonts.load(f, "ÁÉÍÕÇáéíõç?@")));
+  await document.fonts.ready;
+  window.render(0);
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  window.pronto = true;
+})();
+
+/* demonstração para abrir no navegador: ?t=segundos ou ?tocar */
+function DEMO() {
+  const vis = ["pergunta", "criacao", "pessoa", "biblia", "cruz", "tumulo_vazio", "coroa", "coracao", "luz", "caminho", "correntes", "balanca", "tabuas", "pao_calice", "agua", "mundo", "igreja", "trono", "estrela", "lampada", "ovelha", "versiculo", "texto", "final"];
+  let ini = 0;
+  return { cenas: vis.map((v, i) => { const c = { visual: v, inicio: ini, fim: ini + 4, texto: v === "final" ? "Compartilhe com alguém" : "Para que você existe?", subtexto: v === "final" ? "@lourivaltpneto" : "", destaque: "existe", narracao: "Esta é uma frase de exemplo para a legenda da cena.", referencia: "1 Coríntios 10.31", etiqueta: i === 0 ? "Breve Catecismo · Pergunta 1" : "" }; ini += 4; return c; }) };
+}
+const q = new URLSearchParams(location.search);
+if (q.has("tocar")) { const t0 = performance.now() - (+q.get("t") || 0) * 1000; const loop = () => { if (window.pronto) window.render((performance.now() - t0) / 1000); requestAnimationFrame(loop); }; loop(); }
+else if (q.has("t")) document.fonts.ready.then(() => window.render(+q.get("t")));
+</script>
+</body>
+</html>
