@@ -8,11 +8,14 @@ import json
 from pathlib import Path
 
 CAMPOS = ("formato", "slides", "cenas", "titulo", "etiqueta")
+OPCIONAIS = ("layout", "simbolo")  # layout fixo da arte (gerar_posts.py)
 
 
 def calcular(pasta: Path) -> str:
     d = json.loads((pasta / "conteudo.json").read_text(encoding="utf-8"))
-    return hashlib.sha1(json.dumps({k: d.get(k) for k in CAMPOS}, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+    campos = {k: d.get(k) for k in CAMPOS}
+    campos.update({k: d[k] for k in OPCIONAIS if d.get(k)})  # só entram se existirem: assinaturas antigas não mudam
+    return hashlib.sha1(json.dumps(campos, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
 def _arquivo(pasta: Path) -> Path:
