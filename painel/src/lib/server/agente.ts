@@ -10,6 +10,7 @@ import { END, MessagesAnnotation, START, StateGraph } from "@langchain/langgraph
 import { PostgresSaver } from "@langchain/langgraph-checkpoint-postgres";
 import { ToolNode } from "@langchain/langgraph/prebuilt";
 import { z } from "zod";
+import * as artes from "./artes";
 import * as conteudo from "./conteudo";
 import { sql } from "./db";
 import * as datas from "./remarcar";
@@ -57,6 +58,20 @@ const ferramentas = [
       name: "ver_post",
       description: "Mostra tudo de um post: entrada do calendário, slides (post/carrossel), cenas (animação), legenda, roteiro (reels), status, o que precisa ser conferido e os pedidos na fila do computador.",
       schema: z.object({ data: dataSchema }),
+    },
+  ),
+  tool(
+    async ({ data, layout, simbolo }) => artes.mudarLayout(data, layout, simbolo),
+    {
+      name: "mudar_layout",
+      description: "Troca a composição visual da arte de um post ou carrossel (todos os slides) e pede a arte de novo. "
+        + "Use quando o autor quiser outra cara para a arte. 'outro' escolhe um diferente do atual; 'automatico' volta à escolha pela data. Layouts: "
+        + Object.entries(artes.DESCRICAO_LAYOUT).map(([k, v]) => `${k} (${v})`).join("; ") + ".",
+      schema: z.object({
+        data: dataSchema,
+        layout: z.enum([...artes.LAYOUTS, "outro", "automatico"]),
+        simbolo: z.enum(artes.SIMBOLOS).optional().describe("Só no layout simbolo; sem pomba nem figuras: nunca representar Deus, Jesus ou o Espírito Santo"),
+      }),
     },
   ),
   tool(
@@ -301,8 +316,18 @@ function construirModelo() {
   return comFerramentas[0].withFallbacks(comFerramentas.slice(1));
 }
 
+/** Resposta interrompida (botão "parar") pode deixar um pedido de ferramenta sem resultado; os modelos recusam isso. */
+function semPedidosOrfaos(msgs: BaseMessage[]): BaseMessage[] {
+  const respondidas = new Set(msgs.filter((m) => m.getType() === "tool").map((m) => (m as unknown as { tool_call_id?: string }).tool_call_id));
+  return msgs.filter((m) => {
+    const chamadas = (m as AIMessage).tool_calls;
+    return m.getType() !== "ai" || !chamadas?.length || chamadas.every((c) => respondidas.has(c.id));
+  });
+}
+
 /** Só o trecho recente da conversa vai para a IA: começa sempre numa mensagem do autor (nunca no meio de uma ferramenta). */
-function recentes(msgs: BaseMessage[]): BaseMessage[] {
+function recentes(todas: BaseMessage[]): BaseMessage[] {
+  const msgs = semPedidosOrfaos(todas);
   if (msgs.length <= HISTORICO_MAX) return msgs;
   const corte = msgs.slice(-HISTORICO_MAX);
   const i = corte.findIndex((m) => m.getType() === "human");
@@ -342,15 +367,20 @@ function textoDe(m: BaseMessage): string {
   return c.map((p) => ("text" in p && typeof p.text === "string" ? p.text : "")).join("");
 }
 
-export async function conversar(conversa: string, mensagemOriginal: string) {
+/** Progresso de uma resposta: a tela mostra "consultando a pauta…" etc. enquanto o assistente trabalha. */
+export type Etapa = { ferramentas: string[] };
+
+export async function conversar(conversa: string, mensagemOriginal: string, opcoes: { signal?: AbortSignal; aoEtapa?: (e: Etapa) => void } = {}) {
   grafo ??= construirGrafo();
   const mensagem = ocultarSegredos(mensagemOriginal);
   const removeu = mensagem !== mensagemOriginal;
-  const antes = (await grafo.getState({ configurable: { thread_id: conversa } })).values.messages?.length ?? 0;
-  const r = await grafo.invoke(
-    { messages: [{ role: "user", content: mensagem }] },
-    { configurable: { thread_id: conversa }, recursionLimit: 30 },
-  );
+  const config = { configurable: { thread_id: conversa }, recursionLimit: 30, signal: opcoes.signal };
+  const antes = (await grafo.getState(config)).values.messages?.length ?? 0;
+  for await (const passo of await grafo.stream({ messages: [{ role: "user", content: mensagem }] }, { ...config, streamMode: "updates" })) {
+    const chamadas = ((passo as { agente?: { messages?: AIMessage[] } }).agente?.messages ?? []).flatMap((m) => m.tool_calls ?? []);
+    if (chamadas.length) opcoes.aoEtapa?.({ ferramentas: chamadas.map((c) => c.name) });
+  }
+  const r = (await grafo.getState(config)).values as typeof MessagesAnnotation.State;
   const novas = r.messages.slice(antes);
   const imagens = new Set<string>(); // links de arte citados pelas ferramentas
   const usadas: string[] = [];
