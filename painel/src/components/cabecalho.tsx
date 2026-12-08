@@ -8,6 +8,7 @@ import {
   DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel,
   DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { Sino } from "@/components/avisos";
 import { BotaoTema, useTemaEscolhido } from "@/components/tema";
 import { cn } from "@/lib/utils";
 import { sair } from "@/app/login/actions";
@@ -47,7 +48,8 @@ export function Cabecalho({ email, foto }: { email: string; foto: string | null 
               </Link>
             ))}
           </nav>
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex items-center gap-1 md:gap-2">
+            <Sino />
             <BotaoTema />
             <DropdownMenu>
               <DropdownMenuTrigger className="rounded-full outline-none focus-visible:ring-2 focus-visible:ring-[#B9D532]" aria-label="Menu da conta">

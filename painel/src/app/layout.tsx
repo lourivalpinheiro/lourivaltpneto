@@ -21,6 +21,8 @@ export const metadata: Metadata = {
   title: "Painel · @lourivaltpneto",
   description: "Aprovação de postagens e assistente de conteúdo",
   robots: { index: false, follow: false },
+  appleWebApp: { capable: true, title: "Painel", statusBarStyle: "black-translucent" },
+  icons: { apple: "/icone-180.png" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -13,6 +13,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renam
 import path from "node:path";
 import { RAIZ, TIPOS, banco, carregarEnv, r2 } from "./_comum.mjs";
 import { publicarDoDia } from "./instagram.mjs";
+import { enviarAvisos } from "./avisos-envio.mjs";
 
 carregarEnv();
 const sql = banco();
@@ -344,6 +345,7 @@ async function ciclo(completo) {
     await sincronizarTudo();
     await publicarDoDia(log); // posts aprovados de hoje saem no Instagram a partir das 19h
   }
+  await enviarAvisos(sql, log); // "ficou pronto" no celular (pedidos concluídos aqui, na nuvem ou publicação)
 }
 
 // remarcação interrompida volta para a fila (o banco já está com as datas novas; o PC precisa terminar)
