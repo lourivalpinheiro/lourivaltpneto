@@ -1,0 +1,22 @@
+{
+  "data": "2026-12-08",
+  "formato": "post",
+  "serie": "Apresentação",
+  "tema": "Ide por todo o mundo e pregai o evangelho",
+  "base": "Mc 16.15",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-3.5-flash",
+  "verificar": [
+    "Marcos 16.15 — 'E disse-lhes: Ide por todo o mundo, pregai o evangelho a toda criatura.'"
+  ],
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "A Grande Comissão",
+      "texto": "E disse-lhes: Ide por todo o mundo, pregai o evangelho a toda criatura.",
+      "referencia": "Marcos 16.15"
+    }
+  ],
+  "aprovado_em": "2026-12-08T02:12:00.725Z"
+}

@@ -1,0 +1,77 @@
+:root {
+  --verde: #0D5131;
+  --floresta: #063A23;
+  --institucional: #006C3E;
+  --salvia: #3C816A;
+  --lima: #B9D532;
+  --marfim: #F4F1E8;
+  --grafite: #1B1F1D;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1350px; overflow: hidden; }
+body { font-family: "Roboto", Arial, sans-serif; }
+
+.slide {
+  position: relative; width: 1080px; height: 1350px;
+  padding: 120px 96px 150px; display: flex; flex-direction: column; justify-content: center;
+}
+.slide.escuro {
+  background: radial-gradient(120% 90% at 15% 10%, #13643f 0%, var(--verde) 45%, var(--floresta) 100%);
+  color: var(--marfim);
+}
+.slide.claro { background: var(--marfim); color: var(--grafite); }
+
+.curva { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.curva path { fill: none; stroke: var(--lima); stroke-width: 3; opacity: .55; }
+.claro .curva path { stroke: var(--salvia); opacity: .35; }
+
+.conteudo { position: relative; z-index: 1; }
+
+.etiqueta {
+  display: inline-block; background: var(--lima); color: var(--floresta);
+  font-weight: 700; font-size: 24px; letter-spacing: .14em; text-transform: uppercase;
+  padding: 12px 26px; border-radius: 999px; margin-bottom: 48px;
+}
+.claro .etiqueta { background: var(--verde); color: var(--marfim); }
+
+h1, h2, blockquote { font-family: "Playfair Display", Georgia, serif; font-weight: 700; }
+em { font-style: italic; color: var(--lima); }
+.claro em { color: var(--institucional); }
+.corpo em { font-style: normal; font-weight: 700; }
+
+.titulo-capa { font-size: 124px; line-height: 1.02; letter-spacing: -.01em; }
+.sub { margin-top: 44px; font-size: 38px; line-height: 1.4; color: rgba(244,241,232,.82); max-width: 820px; }
+.claro .sub { color: #3d4541; }
+
+h2 { font-size: 76px; line-height: 1.08; margin-bottom: 44px; }
+.corpo p { font-size: 38px; line-height: 1.5; margin-bottom: 26px; max-width: 860px; }
+.escuro .corpo p { color: rgba(244,241,232,.9); }
+
+.versiculo {
+  margin-top: 30px; padding-left: 34px; border-left: 6px solid var(--lima);
+  font-family: "Playfair Display", Georgia, serif; font-style: italic; font-size: 38px; line-height: 1.45;
+}
+.claro .versiculo { border-color: var(--institucional); }
+.versiculo span { display: block; margin-top: 16px; font-family: "Roboto", sans-serif; font-style: normal;
+  font-weight: 700; font-size: 26px; letter-spacing: .12em; text-transform: uppercase; color: var(--lima); }
+.claro .versiculo span { color: var(--institucional); }
+
+.aspas { font-family: "Playfair Display", serif; font-size: 260px; line-height: .6; color: var(--lima); height: 120px; }
+.claro .aspas { color: var(--institucional); }
+blockquote { font-size: 64px; line-height: 1.22; font-weight: 600; }
+.citacao.longa blockquote { font-size: 52px; }
+.ref { margin-top: 48px; font-weight: 700; font-size: 28px; letter-spacing: .14em; text-transform: uppercase; color: var(--lima); }
+.claro .ref { color: var(--institucional); }
+
+.chamada {
+  margin-top: 40px; display: inline-block; border: 3px solid var(--lima); color: var(--lima);
+  font-weight: 700; font-size: 30px; padding: 20px 32px; border-radius: 18px; line-height: 1.35;
+}
+.claro .chamada { border-color: var(--institucional); color: var(--institucional); }
+
+.arraste { position: absolute; right: 96px; bottom: 150px; font-size: 30px; font-weight: 500; color: var(--lima); letter-spacing: .06em; }
+
+footer {
+  position: absolute; left: 96px; right: 96px; bottom: 64px;
+  display: flex; justify-content: space-between; font-size: 26px; font-weight: 500; letter-spacing: .04em; opacity: .75;
+}

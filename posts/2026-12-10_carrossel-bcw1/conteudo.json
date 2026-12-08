@@ -1,0 +1,54 @@
+{
+  "data": "2026-12-10",
+  "formato": "carrossel",
+  "slides": [
+    {
+      "tipo": "capa",
+      "etiqueta": "Breve Catecismo · Pergunta 1",
+      "titulo": "Para que você *existe*?",
+      "subtitulo": "A primeira pergunta do Catecismo de Westminster responde à maior pergunta da vida."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Todo mundo vive para *alguma coisa*.",
+      "corpo": "Carreira, aprovação, conforto, relacionamentos.\n\nO coração humano sempre se curva diante de algo. A pergunta não é *se* vamos adorar — é *o quê*.",
+      "curva": "M-40 300 C 300 120, 700 420, 1120 200"
+    },
+    {
+      "tipo": "citacao",
+      "tema": "claro",
+      "classe": "longa",
+      "texto": "Qual é o fim principal do homem?\nO fim principal do homem é glorificar a Deus e gozá-lo para sempre.",
+      "referencia": "Breve Catecismo de Westminster · P. 1"
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "Parte 1",
+      "titulo": "Glorificar a *Deus*",
+      "corpo": "Não é dar a Deus algo que falta a Ele. É reconhecer, refletir e anunciar quem Ele é — no culto, no trabalho, na mesa, no descanso.",
+      "versiculo": "Quer comais, quer bebais ou façais outra coisa qualquer, fazei tudo para a glória de Deus.",
+      "referencia": "1Co 10.31"
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "Parte 2",
+      "titulo": "…e gozá-lo *para sempre*",
+      "corpo": "Deus não é um patrão a ser suportado. É o bem supremo a ser desfrutado.\n\nA glória dEle e a nossa alegria não competem: caminham juntas.",
+      "versiculo": "Na tua presença há plenitude de alegria, na tua destra, delícias perpetuamente.",
+      "referencia": "Sl 16.11",
+      "curva": "M-40 260 C 380 60, 640 380, 1120 160"
+    },
+    {
+      "tipo": "texto",
+      "tema": "claro",
+      "titulo": "Mas nós *falhamos* nisso.",
+      "corpo": "“Todos pecaram e carecem da glória de Deus” (Rm 3.23). Buscamos alegria longe da fonte.\n\nPor isso precisamos de *Cristo*: Ele viveu perfeitamente para a glória do Pai e morreu no lugar de quem não viveu. Nele somos reconciliados com aquilo para que fomos criados."
+    },
+    {
+      "tipo": "final",
+      "titulo": "Quem mais tenho eu *no céu*?",
+      "corpo": "“Não há outro em quem eu me compraza na terra.” — Sl 73.25",
+      "chamada": "Salve este post e envie para\nalguém que precisa ouvir isso."
+    }
+  ]
+}

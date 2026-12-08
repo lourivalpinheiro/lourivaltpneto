@@ -1,0 +1,58 @@
+{
+  "data": "2026-12-17",
+  "formato": "carrossel",
+  "serie": "Breve Catecismo",
+  "tema": "Por que Jesus precisava ser Deus e homem?",
+  "base": "BCW 21; Hb 2.14-17",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-3.5-flash",
+  "verificar": [
+    "Hebreus 2.14 (ARA)",
+    "Breve Catecismo de Westminster, Pergunta 21"
+  ],
+  "slides": [
+    {
+      "tipo": "capa",
+      "etiqueta": "Breve Catecismo · Q. 21",
+      "titulo": "Por que Jesus é *Deus* e homem?",
+      "subtitulo": "Entenda por que o nosso Redentor precisava ter duas naturezas em uma só pessoa."
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "O problema",
+      "titulo": "O abismo entre *nós* e Deus",
+      "corpo": "O pecado nos separou de Deus. Nenhum ser humano imperfeito poderia pagar a dívida infinita do pecado, e nenhum anjo poderia sofrer em nosso lugar como homem."
+    },
+    {
+      "tipo": "citacao",
+      "tema": "claro",
+      "texto": "Visto que os filhos participam de carne e sangue, também ele participou das mesmas coisas, para que, pela morte, derrotasse aquele que tinha o poder da morte.",
+      "referencia": "Hebreus 2.14"
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "Verdadeiro Homem",
+      "titulo": "Por que Ele precisou ser *homem*?",
+      "corpo": "Para representar a humanidade e obedecer em nosso lugar. Somente como homem real Jesus poderia sofrer a morte, derramar sangue e nos salvar da condenação."
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "Verdadeiro Deus",
+      "titulo": "Por que Ele precisou ser *Deus*?",
+      "corpo": "Para dar valor infinito ao seu sacrifício e suportar o peso da ira de Deus. Somente como Deus Ele poderia vencer a morte e nos conceder a vida eterna."
+    },
+    {
+      "tipo": "texto",
+      "tema": "claro",
+      "titulo": "Um só *Mediador* perfeito",
+      "corpo": "Em Jesus, Deus veio até nós. Como verdadeiro homem, Ele nos entende em nossas fraquezas; como verdadeiro Deus, Ele tem todo o poder para nos salvar completamente."
+    },
+    {
+      "tipo": "final",
+      "titulo": "Descanse na obra de *Cristo*",
+      "corpo": "Ele é o único Redentor que liga o céu à terra e nos aproxima do Pai.",
+      "chamada": "Salve este post e compartilhe com um amigo."
+    }
+  ]
+}

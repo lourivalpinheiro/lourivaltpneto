@@ -1,0 +1,14 @@
+{
+  "data": "2026-12-15",
+  "formato": "post",
+  "slides": [
+    {
+      "tipo": "citacao",
+      "classe": "longa",
+      "etiqueta": "Advento",
+      "texto": "E o Verbo se fez carne e habitou entre nós, cheio de graça e de verdade.",
+      "referencia": "João 1.14",
+      "curva": "M-40 1120 C 260 1300, 700 960, 1120 1160"
+    }
+  ]
+}
