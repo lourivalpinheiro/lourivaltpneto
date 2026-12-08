@@ -3,7 +3,10 @@
     python ferramentas/gerar_video.py posts/2026-12-10_para-que-voce-existe
     python ferramentas/gerar_video.py PASTA --so-audio     só a narração (narracao.m4a), para ouvir antes
     python ferramentas/gerar_video.py PASTA --chaves       lista os áudios de cena que a geração vai usar
-    python ferramentas/gerar_video.py PASTA --limpeza      tira estalos e chiado das pausas (ou VOZ_LIMPEZA=1)
+    python ferramentas/gerar_video.py PASTA --sem-limpeza  monta a narração sem a limpeza das pausas (ou VOZ_LIMPEZA=0)
+    python ferramentas/gerar_video.py PASTA --importar-gravacao AUDIO
+        usa a narração gravada pelo autor (todas as cenas, na ordem, num arquivo só): corta por cena,
+        tira respiração e estalo de boca entre as frases, guarda no cache e põe "voz": {"motor": "gravada"}
 
 Etapas: narração de cada cena (voz clonada com o Chatterbox no Hugging Face; se não der, voz do Gemini),
 linha do tempo, trilha de voz, render quadro a quadro (ferramentas/animacao) e capa.
@@ -11,7 +14,7 @@ Saída na pasta do post: video.mp4, capa.png e video.json (informações da últ
 Roda no PC (sincronizador/rotina) e no GitHub Actions (painel/scripts/nuvem.mjs).
 
 Ajustes de voz no conteudo.json (o assistente do painel muda estes campos):
-  "voz": {"motor": "clone" | "gemini", "expressividade": 0.25–0.9, "velocidade": 0.8–1.25, "cadencia": 0.2–0.8}
+  "voz": {"motor": "clone" | "gemini" | "gravada", "expressividade": 0.25–0.9, "velocidade": 0.8–1.25, "cadencia": 0.2–0.8}
     cadencia: peso do cfg do Chatterbox (padrão 0,5); menor = fala mais pausada e cuidadosa, sem esticar o áudio
   cenas[i].pronuncia  texto falado no lugar da narração (a legenda continua mostrando a narração)
   cenas[i].tomada     número da tomada: mudar refaz só o áudio daquela cena
@@ -121,7 +124,7 @@ def ajustes_de_voz(d: dict) -> dict:
     """Lê e limita os ajustes de voz do conteudo.json."""
     v = d.get("voz") if isinstance(d.get("voz"), dict) else {}
     lim = lambda x, a, b, p: min(b, max(a, float(x))) if isinstance(x, (int, float)) else p  # noqa: E731
-    return {"motor": "gemini" if v.get("motor") == "gemini" else "clone",
+    return {"motor": v.get("motor") if v.get("motor") in ("gemini", "gravada") else "clone",
             "expressividade": round(lim(v.get("expressividade"), 0.25, 0.9, EXAG_PADRAO), 2),
             "velocidade": round(lim(v.get("velocidade"), 0.8, 1.25, 1.0), 2),
             "cadencia": round(lim(v.get("cadencia"), 0.2, 0.8, CFG_PADRAO), 2)}
@@ -161,7 +164,12 @@ def chaves(pasta: Path) -> list[str]:
     nomes = []
     for voz in ("clone", "gemini"):
         nomes += [i["saida"].name for i in _itens(d["cenas"], voz, aj, Path("."))]
-    return nomes
+    return nomes + [f"{chave_gravada(c)}.wav" for c in d["cenas"]]
+
+
+def chave_gravada(cena: dict) -> str:
+    """Áudio de cena gravado pelo autor: a chave é o texto da narração (mudou o texto, precisa gravar de novo)."""
+    return hashlib.sha1(f"gravada|{cena['narracao'].strip()}".encode()).hexdigest()[:16]
 
 
 def narrar(cenas: list[dict], aj: dict, pasta: Path, log) -> tuple[list[Path], str]:
@@ -169,6 +177,12 @@ def narrar(cenas: list[dict], aj: dict, pasta: Path, log) -> tuple[list[Path], s
     (nunca mistura a voz clonada com a do Gemini). Devolve os WAVs e "clone" ou "gemini"."""
     cache = pasta / "voz"
     cache.mkdir(parents=True, exist_ok=True)
+    if aj["motor"] == "gravada":  # a voz real do autor: nunca completa com a clonada
+        wavs = [cache / f"{chave_gravada(c)}.wav" for c in cenas]
+        faltam = [str(n + 1) for n, w in enumerate(wavs) if not w.exists()]
+        if faltam:
+            raise RuntimeError(f"Falta a gravação da(s) cena(s) {', '.join(faltam)} (o texto mudou ou o áudio não foi importado).")
+        return wavs, "gravada"
     erros = []
     for motor in ordem_dos_motores(aj["motor"]):
         voz = "gemini" if motor == "gemini" else "clone"  # Space e PC dão a mesma voz: dividem o cache
@@ -194,7 +208,117 @@ def narrar(cenas: list[dict], aj: dict, pasta: Path, log) -> tuple[list[Path], s
     raise RuntimeError("Nenhuma voz funcionou. " + " | ".join(erros))
 
 
-# ---------- limpeza (opção --limpeza ou VOZ_LIMPEZA=1) ----------
+# ---------- narração gravada pelo autor (--importar-gravacao) ----------
+def _niveis(a: array, q: int) -> list[float]:
+    return [math.sqrt(sum(s * s for s in a[i:i + q]) / max(1, len(a[i:i + q]))) for i in range(0, len(a), q)]
+
+
+def _cortes_de_cena(trechos: list[tuple[int, int]], palavras: list[int]) -> list[int]:
+    """Escolhe em quais pausas entre trechos de fala uma cena termina: a fala acumulada até ali tem de bater
+    com a proporção de palavras do texto, e pausa longa conta a favor. Devolve o índice do último trecho de cada cena."""
+    n, m = len(palavras), len(trechos)
+    if m < n:
+        raise RuntimeError(f"A gravação tem {m} trecho(s) de fala separados por pausa, menos que as {n} cenas.")
+    dur = [b - a for a, b in trechos]
+    total, acum, s = sum(dur), [], 0
+    for x in dur:
+        s += x
+        acum.append(s / total)
+    alvo = [sum(palavras[:j + 1]) / sum(palavras) for j in range(n)]
+    pausa = [(trechos[i + 1][0] - trechos[i][1]) / 100 for i in range(m - 1)] + [9.0]
+    custo = lambda j, i: 400 * (acum[i] - alvo[j]) ** 2 - min(pausa[i], 1.5)  # noqa: E731
+    inf = float("inf")
+    melhor = [[inf] * m for _ in range(n)]
+    volta = [[-1] * m for _ in range(n)]
+    for i in range(m):
+        melhor[0][i] = custo(0, i)
+    for j in range(1, n):
+        for i in range(j, m):
+            k = min(range(j - 1, i), key=lambda k: melhor[j - 1][k])
+            melhor[j][i], volta[j][i] = melhor[j - 1][k] + custo(j, i), k
+    fim, i = [], m - 1
+    for j in range(n - 1, -1, -1):
+        fim.append(i)
+        i = volta[j][i]
+    return fim[::-1]
+
+
+def importar_gravacao(pasta: Path, audio: Path, log=print) -> list[Path]:
+    """Corta a narração gravada pelo autor (todas as cenas, na ordem, num arquivo só) em uma por cena.
+    Entre as frases fica silêncio de verdade: respiração e estalo de boca saem, e pausa longa vira 0,5 s.
+    Guarda no cache de voz (chave pelo texto) e marca o conteudo.json com "voz": {"motor": "gravada"}."""
+    pasta = Path(pasta)
+    arq = pasta / "conteudo.json"
+    d = json.loads(arq.read_text(encoding="utf-8"))
+    cenas = d["cenas"]
+    cache = pasta / ".html" / "video" / "voz"
+    cache.mkdir(parents=True, exist_ok=True)
+    bruto = cache.parent / "gravacao.wav"
+    # decodifica em ponto flutuante e baixa 3 dB: o áudio do celular passa do limite e o 16 bits cortaria os picos
+    ffmpeg("-i", str(audio), "-af", "aformat=sample_fmts=flt,volume=-3dB,highpass=f=70", "-ac", "1", "-ar", str(TAXA),
+           "-sample_fmt", "s16", str(bruto))
+    with wave.open(str(bruto)) as f:
+        a = array("h", f.readframes(f.getnframes()))
+    q = TAXA // 100
+    niv = _niveis(a, q)
+    p90 = sorted(niv)[int(0.9 * (len(niv) - 1))]
+    fala = [x > p90 * 10 ** (-21 / 20) for x in niv]  # respiração fica uns 25 dB abaixo da fala
+    trechos, k = [], 0
+    while k < len(fala):
+        if fala[k]:
+            j = k
+            while j < len(fala) and fala[j]:
+                j += 1
+            if j - k > 5:  # até 50 ms é estalo de boca ou de mão, não fala
+                ini, fim = max(0, k - 6), min(len(fala), j + 15)  # folga: 60 ms antes, 150 ms depois
+                if trechos and ini <= trechos[-1][1]:
+                    trechos[-1] = (trechos[-1][0], fim)
+                else:
+                    trechos.append((ini, fim))
+            k = j
+        else:
+            k += 1
+    ultimos = _cortes_de_cena(trechos, [len(c["narracao"].split()) for c in cenas])
+    ent, sai, pausa_max, borda = int(0.015 * TAXA), int(0.04 * TAXA), int(0.5 * TAXA), int(0.06 * TAXA)
+    saidas, primeiro = [], 0
+    for n, (c, ult) in enumerate(zip(cenas, ultimos), 1):
+        meus = trechos[primeiro:ult + 1]
+        primeiro = ult + 1
+        out = array("h", bytes(2 * borda))
+        soma = cont = 0
+        for t, (k0, k1) in enumerate(meus):
+            if t:
+                out.extend(array("h", bytes(2 * min(pausa_max, (k0 - meus[t - 1][1]) * q))))
+            pedaco = a[k0 * q:k1 * q]
+            L = len(pedaco)
+            for i in range(L):
+                v = pedaco[i]
+                if i < ent:
+                    v = int(v * i / ent)
+                elif i >= L - sai:
+                    v = int(v * (L - 1 - i) / sai)
+                out.append(v)
+                soma += v * v
+                cont += 1
+        out.extend(array("h", bytes(2 * borda)))
+        rms = math.sqrt(soma / max(cont, 1))
+        pico = max((abs(v) for v in out), default=1)
+        ganho = min(32768 * 10 ** (-20 / 20) / max(rms, 1), 0.97 * 32767 / max(pico, 1))
+        out = array("h", (max(-32768, min(32767, int(v * ganho))) for v in out))
+        destino = cache / f"{chave_gravada(c)}.wav"
+        with wave.open(str(destino), "wb") as f:
+            f.setnchannels(1); f.setsampwidth(2); f.setframerate(TAXA); f.writeframes(out.tobytes())
+        saidas.append(destino)
+        comeco = " ".join(c["narracao"].split()[:4])
+        log(f"  cena {n}: {meus[0][0] / 100:6.2f}–{meus[-1][1] / 100:6.2f} s da gravação, {len(out) / TAXA:4.1f} s, "
+            f"{len(meus)} trecho(s); o texto começa com \"{comeco}…\"")
+    bruto.unlink(missing_ok=True)
+    d["voz"] = {**(d.get("voz") if isinstance(d.get("voz"), dict) else {}), "motor": "gravada"}
+    arq.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
+    return saidas
+
+
+# ---------- limpeza (padrão; --sem-limpeza ou VOZ_LIMPEZA=0 desliga) ----------
 # Tira os barulhos das pausas sem mexer no cache de voz (vale para áudios de cena já narrados):
 #  - corta os 50 ms que o silenceremove do padronizar() deixa em cada ponta; ali fica uma emenda com um
 #    salto de amostra (estalo) logo antes e logo depois da pausa entre as cenas;
@@ -204,7 +328,8 @@ def narrar(cenas: list[dict], aj: dict, pasta: Path, log) -> tuple[list[Path], s
 #  - mesmo volume de fala em todas as cenas;
 #  - loudnorm em duas passagens (ganho fixo): o automático "sobe" o chiado das pausas.
 def limpeza_ligada() -> bool:
-    return os.environ.get("VOZ_LIMPEZA", "").strip().lower() in ("1", "sim", "true")
+    """Ligada por padrão (autor aprovou em 08/12); VOZ_LIMPEZA=0 volta à montagem antiga."""
+    return os.environ.get("VOZ_LIMPEZA", "1").strip().lower() not in ("0", "nao", "não", "false")
 
 
 def limpar_cena(origem: Path, destino: Path, alvo_db: float = -18.0) -> None:
@@ -373,9 +498,13 @@ if __name__ == "__main__":
     ap.add_argument("pasta")
     ap.add_argument("--so-audio", action="store_true", help="só a narração (narracao.m4a)")
     ap.add_argument("--chaves", action="store_true", help="lista os áudios de cena usados (JSON)")
-    ap.add_argument("--limpeza", action="store_true", help="tira estalos e chiado das pausas (o mesmo que VOZ_LIMPEZA=1)")
+    ap.add_argument("--limpeza", action="store_true", help="tira estalos e chiado das pausas (já é o padrão)")
+    ap.add_argument("--sem-limpeza", action="store_true", help="monta sem a limpeza (o mesmo que VOZ_LIMPEZA=0)")
+    ap.add_argument("--importar-gravacao", metavar="AUDIO", help="narração gravada pelo autor (todas as cenas, na ordem)")
     a = ap.parse_args()
     if a.chaves:
         print(json.dumps(chaves(Path(a.pasta))))
+    elif a.importar_gravacao:
+        importar_gravacao(Path(a.pasta), Path(a.importar_gravacao))
     else:
-        print(gerar(Path(a.pasta), so_audio=a.so_audio, limpeza=True if a.limpeza else None))
+        print(gerar(Path(a.pasta), so_audio=a.so_audio, limpeza=True if a.limpeza else (False if a.sem_limpeza else None)))

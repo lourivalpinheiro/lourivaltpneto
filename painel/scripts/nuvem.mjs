@@ -173,6 +173,7 @@ async function executar(t) {
 
   const pediuGemini = post.conteudo.voz?.motor === "gemini";
   const voz = info.voz === "clone" ? "com a sua voz clonada"
+    : info.voz === "gravada" ? "com a sua voz gravada"
     : pediuGemini ? "com a voz do Gemini (pedida)" : "com a voz de reserva (Gemini), porque a voz clonada não funcionou agora";
   return `${soAudio ? "Narração" : "Vídeo"} de ${Math.round(info.duracao ?? 0)} s gerado no GitHub Actions ${voz}` +
     ` (${info.cenas ?? "?"} cenas, ${reaproveitados} reaproveitada(s)). O computador baixa o arquivo para a pasta do post quando estiver ligado.`;
