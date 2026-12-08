@@ -1,75 +1,80 @@
 {
-  "data": "2026-12-10",
-  "formato": "animacao",
-  "serie": "Breve Catecismo",
-  "tema": "Para que você existe?",
   "base": "BCW 1; 1Co 10.31; Sl 73.25",
-  "ocasiao_ipb": "",
-  "status": "rascunho",
-  "gerado_por": "gemini:gemini-3.5-flash",
-  "verificar": [
-    "1 Coríntios 10.31 (ARA), citado na cena 5: 'Portanto, quer comais, quer bebais ou façais outra coisa qualquer, fazei tudo para a glória de Deus.'"
-  ],
-  "titulo": "Para que você existe?",
-  "etiqueta": "Breve Catecismo · Pergunta 1",
+  "data": "2026-12-10",
+  "tema": "Para que você existe?",
   "cenas": [
     {
-      "narracao": "Você já parou para pensar no motivo real da sua existência? Em um mundo cheio de distrações, é fácil viver no piloto automático.",
       "texto": "Para que você existe?",
+      "tomada": 1,
+      "visual": "pergunta",
       "destaque": "você existe",
-      "visual": "pergunta"
+      "narracao": "Você já parou para pensar no motivo real da sua existência? Em um mundo cheio de distrações, é fácil viver no piloto automático."
     },
     {
-      "narracao": "A primeira pergunta do Breve Catecismo de Westminster vai direto ao ponto: qual é o fim principal do homem?",
       "texto": "Qual o seu propósito?",
+      "tomada": 1,
+      "visual": "pessoa",
       "destaque": "propósito",
-      "visual": "pessoa"
+      "narracao": "A primeira pergunta do Breve Catecismo de Westminster vai direto ao ponto: qual é o fim principal do homem?"
     },
     {
-      "narracao": "A resposta é profunda e libertadora: o propósito principal do ser humano é glorificar a Deus.",
       "texto": "Glorificar a Deus",
+      "tomada": 1,
+      "visual": "luz",
       "destaque": "Glorificar",
-      "visual": "luz"
+      "narracao": "A resposta é profunda e libertadora: o propósito principal do ser humano é glorificar a Deus."
     },
     {
-      "narracao": "E não para por aí. Nós fomos criados também para nos alegrarmos nele para sempre.",
       "texto": "Alegrar-se nele",
+      "tomada": 1,
+      "visual": "coracao",
       "destaque": "Alegrar-se",
-      "visual": "coracao"
+      "narracao": "E não para por aí. Nós fomos criados também para nos alegrarmos nele para sempre."
     },
     {
-      "narracao": "O apóstolo Paulo escreveu em Primeira Coríntios, capítulo dez: quer comais, quer bebais ou façais outra coisa qualquer, fazei tudo para a glória de Deus.",
       "texto": "Fazei tudo para a glória",
-      "destaque": "glória",
+      "tomada": 1,
       "visual": "versiculo",
+      "destaque": "glória",
+      "narracao": "O apóstolo Paulo escreveu em Primeira Coríntios, capítulo dez: quer comais, quer bebais ou façais outra coisa qualquer, fazei tudo para a glória de Deus.",
       "referencia": "1 Coríntios 10.31"
     },
     {
-      "narracao": "Mas o pecado nos afastou desse propósito. Tentamos buscar satisfação em coisas passageiras e nos esquecemos do Criador.",
       "texto": "Afastados do propósito",
+      "tomada": 1,
+      "visual": "correntes",
       "destaque": "propósito",
-      "visual": "correntes"
+      "narracao": "Mas o pecado nos afastou desse propósito. Tentamos buscar satisfação em coisas passageiras e nos esquecemos do Criador."
     },
     {
-      "narracao": "Por isso, Jesus Cristo veio ao mundo, viveu perfeitamente para a glória do Pai e morreu na cruz para nos resgatar.",
       "texto": "Cristo nos resgatou",
+      "tomada": 1,
+      "visual": "cruz",
       "destaque": "resgatou",
-      "visual": "cruz"
+      "narracao": "Por isso, Jesus Cristo veio ao mundo, viveu perfeitamente para a glória do Pai e morreu na cruz para nos resgatar."
     },
     {
-      "narracao": "Na ressurreição de Cristo, nossa vida ganha novo sentido. Pela graça, temos acesso à verdadeira alegria em Deus.",
       "texto": "Nova vida em Cristo",
+      "tomada": 1,
+      "visual": "tumulo_vazio",
       "destaque": "Nova vida",
-      "visual": "tumulo_vazio"
+      "narracao": "Na ressurreição de Cristo, nossa vida ganha novo sentido. Pela graça, temos acesso à verdadeira alegria em Deus."
     },
     {
-      "narracao": "Hoje, cada tarefa simples do seu dia, desde o trabalho até os estudos, pode ser um ato de adoração.",
       "texto": "Tudo é adoração",
+      "tomada": 1,
+      "visual": "caminho",
       "destaque": "adoração",
-      "visual": "caminho"
+      "narracao": "Hoje, cada tarefa simples do seu dia, desde o trabalho até os estudos, pode ser um ato de adoração."
     }
   ],
+  "serie": "Breve Catecismo",
+  "status": "rascunho",
+  "titulo": "Para que você existe?",
+  "formato": "animacao",
+  "etiqueta": "Breve Catecismo · Pergunta 1",
   "para_voce": {
+    "pastor": "Perguntas como \"por que existe sofrimento, se fomos criados para a alegria em Deus?\" ou sobre predestinação são para conversar com o pastor.",
     "resumo": "O vídeo explica a primeira pergunta do Breve Catecismo de Westminster, um resumo da fé adotado pela Igreja Presbiteriana: \"Qual é o fim principal do homem?\". A resposta é glorificar a Deus e gozá-lo para sempre. \"Fim\" quer dizer propósito, e \"gozá-lo\" quer dizer alegrar-se nele.",
     "perguntas": [
       {
@@ -84,7 +89,11 @@
         "pergunta": "Então trabalhar e estudar não importam?",
         "resposta": "Importam, sim. O ponto é que até essas coisas podem ser feitas para Deus, com gratidão e honestidade (1 Coríntios 10.31)."
       }
-    ],
-    "pastor": "Perguntas como \"por que existe sofrimento, se fomos criados para a alegria em Deus?\" ou sobre predestinação são para conversar com o pastor."
-  }
+    ]
+  },
+  "verificar": [
+    "1 Coríntios 10.31 (ARA), citado na cena 5: 'Portanto, quer comais, quer bebais ou façais outra coisa qualquer, fazei tudo para a glória de Deus.'"
+  ],
+  "gerado_por": "gemini:gemini-3.5-flash",
+  "ocasiao_ipb": ""
 }
