@@ -181,6 +181,9 @@ def main() -> None:
     entradas = calendario()
     if a.data:
         alvo = [e for e in entradas if e["data"] == a.data]
+        if not alvo:  # sem isto o pedido terminaria "feito" sem ter feito nada
+            log(f"{a.data} ERRO: a data não está na planilha do calendário (a mudança de calendário ainda não chegou?)")
+            sys.exit(1)
     else:
         alvo = [e for e in entradas if hoje <= date.fromisoformat(e["data"]) <= lim_texto]
     log(f"rotina: {len(alvo)} entradas entre {hoje} e {a.data or lim_texto}")

@@ -21,6 +21,30 @@ export async function listarAvisos(limite = 30): Promise<{ avisos: Aviso[]; naoL
   return { avisos, naoLidos: n };
 }
 
+/** Para o assistente: avisos recentes, pedidos ainda na fila e se há aparelho recebendo os avisos no celular. */
+export async function situacaoAvisos(data?: string) {
+  const [avisos, aparelhos, naFila] = await Promise.all([
+    sql<{ titulo: string; corpo: string; ok: boolean; quando: string; data: string | null }[]>`
+      select titulo, corpo, ok, to_char(criado_em at time zone 'America/Recife', 'DD/MM HH24:MI') as quando, data::text
+      from painel.avisos where tipo <> 'teste' and (${data ?? null}::date is null or data = ${data ?? null}::date)
+      order by id desc limit 8`,
+    sql<{ aparelho: string; ultimo: string | null; falhas: number }[]>`
+      select aparelho, to_char(ultimo_envio at time zone 'America/Recife', 'DD/MM HH24:MI') as ultimo, falhas
+      from painel.inscricoes_push order by criada_em`,
+    sql<{ tipo: string; data: string | null; status: string; desde: string }[]>`
+      select tipo, data::text, status, to_char(criado_em at time zone 'America/Recife', 'DD/MM HH24:MI') as desde
+      from painel.tarefas where status in ('pendente', 'rodando') and (${data ?? null}::date is null or data = ${data ?? null}::date)
+      order by id limit 10`,
+  ]);
+  return {
+    // falhas >= 3 costuma ser inscrição vencida (o navegador apagou): o aparelho precisa ativar de novo
+    aparelhos: aparelhos.map((a) => ({ aparelho: a.aparelho || "aparelho sem nome", ultimoAviso: a.ultimo, comFalha: a.falhas >= 3 })),
+    pushConfigurado: temChavesPush(),
+    avisosRecentes: avisos,
+    pedidosNaFila: naFila,
+  };
+}
+
 export async function marcarLidos(ids: number[] | "todos") {
   if (ids === "todos") await sql`update painel.avisos set lido_em = now() where lido_em is null`;
   else if (ids.length) await sql`update painel.avisos set lido_em = now() where lido_em is null and id = any(${ids}::bigint[])`;

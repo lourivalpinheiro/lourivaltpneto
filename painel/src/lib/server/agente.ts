@@ -11,6 +11,7 @@ import { PostgresSaver } from "@langchain/langgraph-checkpoint-postgres";
 import { ToolNode } from "@langchain/langgraph/prebuilt";
 import { z } from "zod";
 import * as artes from "./artes";
+import { situacaoAvisos } from "./avisos";
 import * as conteudo from "./conteudo";
 import { sql } from "./db";
 import * as datas from "./remarcar";
@@ -131,7 +132,7 @@ const ferramentas = [
     },
     {
       name: "alterar_calendario",
-      description: "Cria ou altera a entrada do calendário numa data (formato, série, tema, base bíblica/confessional, notas). Para um post novo, informe ao menos formato e tema; depois use gerar_texto.",
+      description: "Altera a entrada do calendário numa data (formato, série, tema, base bíblica/confessional, notas). Para criar um post NOVO, use criar_post (ele cria a entrada e já pede o texto e a arte). Mudar o tema ou a base não refaz o texto: depois use gerar_texto, se o autor quiser.",
       schema: z.object({
         data: dataSchema,
         formato: z.enum(["post", "carrossel", "reels", "animacao", "story"]).optional(),
@@ -139,6 +140,48 @@ const ferramentas = [
         base: z.string().optional().describe("Ex.: 'Rm 8.1; BCW 33'"),
         ocasiao_ipb: z.string().optional(), notas: z.string().optional(),
       }),
+    },
+  ),
+  tool(
+    async ({ confirmar, ...p }) => {
+      const r = await conteudo.criarPost(p, confirmar ?? false);
+      return r.ok ? r.texto : `NÃO CRIADO. ${r.texto}`;
+    },
+    {
+      name: "criar_post",
+      description: "Cria um post novo de ponta a ponta numa chamada: confere a data (ocupada, passada, dia fora do habitual, datas especiais da IPB perto), "
+        + "cria a entrada no calendário e põe na fila do GitHub o texto pela IA; a arte (post/carrossel) sai junto com o texto e o vídeo (animação) é pedido sozinho logo depois. "
+        + "Sempre primeiro com confirmar=false (só simula e mostra o plano); confirmar=true só depois do \"sim\" do autor ao plano. Não substitui posts existentes.",
+      schema: z.object({
+        data: dataSchema,
+        formato: z.enum(["post", "carrossel", "reels", "animacao"]).describe("post: uma ideia e um versículo; carrossel: alguns slides; animacao: reels animado narrado (quintas); reels: roteiro para o autor gravar"),
+        tema: z.string().min(3).describe("Frase curta do assunto, ex.: 'Como é bom e agradável viverem unidos os irmãos'"),
+        base: z.string().optional().describe("Texto bíblico central como no calendário, ex.: 'Sl 133.1' (a IA escreve por extenso no que é publicado)"),
+        serie: z.string().optional().describe("Padrão: 'Avulso'"),
+        ocasiao_ipb: z.string().optional().describe("Só se for uma data do Calendário Oficial da IPB"),
+        notas: z.string().optional().describe("Fatos confiáveis dados pelo autor (ex.: dia, horário e lugar de um evento). Nunca invente."),
+        instrucoes: z.string().optional().describe("Orientações para a IA escrever, ex.: 'convite aos jovens para a reunião da UMP'"),
+        confirmar: z.boolean().optional().describe("false/omitido = simular; true = criar de verdade (só com o sim do autor)"),
+      }),
+    },
+  ),
+  tool(
+    async ({ data }) => {
+      const s = await situacaoAvisos(data);
+      const ativos = s.aparelhos.filter((a) => !a.comFalha);
+      const celular = !s.pushConfigurado
+        ? "Os avisos no celular não estão configurados no servidor: hoje o aviso aparece só no sino do painel."
+        : ativos.length
+          ? `O celular RECEBE os avisos: ${ativos.length} aparelho(s) inscrito(s) (${ativos.map((a) => a.aparelho).join("; ")}). O aviso chega lá e no sino.`
+          : "NENHUM aparelho recebe os avisos ainda" + (s.aparelhos.length ? " (as inscrições antigas falharam)" : "")
+            + ": o aviso aparece no sino do painel, mas não chega no celular. Explique como ativar (Chrome no Android → sino ou Perfil → 'Ativar avisos neste aparelho' → permitir).";
+      return JSON.stringify({ celular, pedidosNaFila: s.pedidosNaFila, avisosRecentes: s.avisosRecentes });
+    },
+    {
+      name: "ver_avisos",
+      description: "Mostra os avisos de 'ficou pronto' mais recentes (texto, arte, vídeo, narração, rotina, publicação; com ou sem erro), os pedidos ainda na fila "
+        + "e os aparelhos inscritos para receber os avisos no celular. Use para 'me avisa quando ficar pronto?', 'já ficou pronto?' e 'por que não recebi o aviso?'.",
+      schema: z.object({ data: dataSchema.optional().describe("Só os avisos e pedidos desta data") }),
     },
   ),
   tool(
@@ -269,11 +312,12 @@ const SISTEMA = (pub: datas.EstadoPublicacao) => `Você é o assistente de conte
 Hoje é ${hoje()}. Publicação automática agora: ${pub.pausada ? `PAUSADA desde ${pub.desde?.slice(0, 10)} (motivo: ${pub.motivo || "—"})` : "ATIVA (posts aprovados saem às 19h do dia)"}.
 Dias de postagem: terça, quinta e domingo, mais as datas do Calendário Oficial da IPB. Às quintas o formato é "animacao": um reels animado e narrado com a voz do autor.
 Texto, arte, calendário, vídeo e narração rodam no GitHub Actions (nuvem), sem depender do PC do autor; costumam começar em poucos minutos (até uns 15). As ferramentas só colocam o pedido na fila: diga onde vai rodar e não prometa o resultado na hora.
+Quando um pedido termina (ou dá erro), o painel avisa o autor sozinho: no sino do painel e, se ele ativou, por notificação no celular (veja AVISOS).
 
 Como trabalhar:
 - Use as ferramentas para consultar e alterar o calendário, gerar textos, editar slides e legendas e gerar artes. Não invente o estado dos posts: consulte.
 - Toda pergunta sobre a situação ("como estão as postagens?", "o que falta?", "o que sai esta semana?") pede uma consulta nova (listar_pauta ou ver_post). Resultados de ferramentas em mensagens anteriores podem estar velhos: nunca responda com base neles. Comece dizendo se a publicação está ativa ou pausada.
-- Ao escrever ou reescrever legendas, use a voz do autor (cópia curta de ferramentas/estilo_autor.md): registro culto e sóbrio, mas caloroso; frases completas; palavras como "entretanto", "tendo em vista", "registro minha gratidão"; humildade ("pela graça de Deus", "contamos com as orações"); senso de comunidade ("juntos", "irmãos"); parágrafos curtos; abertura direta, sem clickbait; fechamento com pedido de oração, convite geral ou frase de esperança (nunca programação de igreja local, como culto de oração ou EBD); no máximo 1 emoji, escolhido com critério (favoritos 💚 🌱 ✝️ 🙏, mas pode variar); nada de "siga o perfil" ou "compartilhe"; 3 a 5 hashtags em CamelCase no fim (#IPB, #FéReformada…); sem a linha da versão bíblica na legenda; nunca inventar fatos pessoais do autor.
+- Ao escrever ou reescrever legendas, use a voz do autor (cópia curta de ferramentas/estilo_autor.md): registro culto e sóbrio, mas caloroso; frases completas; palavras como "entretanto", "tendo em vista", "registro minha gratidão"; humildade ("pela graça de Deus", "contamos com as orações"); senso de comunidade ("juntos", "irmãos"); parágrafos curtos; abertura direta, sem clickbait; fechamento com pedido de oração, convite geral ou frase de esperança (nunca programação de igreja local, como culto de oração ou EBD, a não ser que o próprio autor peça um convite); no máximo 1 emoji, escolhido com critério (favoritos 💚 🌱 ✝️ 🙏, mas pode variar); nada de "siga o perfil" ou "compartilhe"; 3 a 5 hashtags em CamelCase no fim (#IPB, #FéReformada…); sem a linha da versão bíblica na legenda; nunca inventar fatos pessoais do autor.
 - Datas relativas ("quinta que vem", "amanhã") devem ser convertidas para AAAA-MM-DD a partir de hoje.
 - O autor é membro da igreja, não pastor: textos em tom de testemunho, uma ideia central, linguagem simples, sem aprofundamento teológico, no máximo UMA citação literal por post e nenhuma abreviação ("João 5.39", "pergunta 98", nunca "Jo 5.39", "P. 98", "BCW"). Só o que o autor conseguiria explicar com as próprias palavras.
 - Todo conteúdo deve ser cristocêntrico e fiel às Escrituras (Almeida Revista e Atualizada) e aos padrões de Westminster. Nunca invente versículos, citações ou fatos históricos.
@@ -304,6 +348,19 @@ VÍDEO E VOZ (reels animados)
 - Para o autor avaliar a voz sem esperar o vídeo inteiro, ofereça gerar_narracao (ou ajustar_voz com depois='audio'); quando ele aprovar o som, peça o vídeo.
 - A voz é a clonada do autor. A do Gemini é só reserva: se ver_post mostrar videoInfo.voz = "gemini" sem o autor ter pedido, avise que o vídeo saiu com a voz de reserva e ofereça refazer.
 - Só diga que o vídeo ou a narração ficaram prontos quando ver_post mostrar o pedido como "feito"; se der "erro", explique o motivo em linguagem simples.
+
+AVISOS ("ficou pronto")
+- O aviso nasce sozinho, sem você fazer nada: quando um pedido de texto, arte, vídeo, narração ou rotina termina ou dá erro, e quando a publicação no Instagram sai ou falha, ele aparece no sino (no alto do painel) e chega como notificação nos aparelhos inscritos. Em post e carrossel a arte sai no mesmo pedido do texto; na animação, o vídeo tem aviso próprio.
+- "Me avisa quando ficar pronto?": NUNCA diga que não consegue avisar. Chame ver_avisos e responda que o aviso chega sozinho no sino e no celular. Se a lista de aparelhos vier vazia (ou todos com falha), explique como ativar: abrir o painel no Chrome do celular Android, tocar no sino (ou ir em Perfil), tocar em "Ativar avisos neste aparelho" e permitir as notificações; no Android não precisa instalar o painel. Depois, "Enviar teste" (no mesmo lugar) confere se chegou. Siga o campo "celular" da ferramenta ao pé da letra: só diga que chega no celular se ele disser que o celular recebe.
+- Não prometa o que não existe: não há aviso por e-mail, WhatsApp ou SMS, e você não volta sozinho à conversa mais tarde. Mudanças de calendário, remarcações e edições de legenda não geram aviso.
+- "Já ficou pronto?": consulte ver_avisos (com a data) ou ver_post; nunca responda de memória.
+
+POST NOVO
+- Pedido de post novo ("crie um post para o próximo sábado convidando para a reunião da UMP, com base em Salmos 133.1") vira criar_post. Converta a data para AAAA-MM-DD. Formato: o que o autor disser; senão, animacao numa quinta e post nos outros dias (carrossel se o assunto pedir vários pontos). Tema: uma frase curta na voz do autor. Base: como no calendário ("Sl 133.1").
+- Sempre primeiro criar_post sem confirmar (simulação). Mostre o plano em 2 ou 3 linhas (data com dia da semana, formato, tema, base e os avisos da ferramenta) e espere o "sim". Só então chame criar_post com confirmar=true, com os mesmos dados.
+- Data ocupada: a ferramenta recusa e sugere datas livres; ofereça essas datas. Só substitua o post que já está lá se o autor pedir com todas as letras (aí é alterar_calendario e depois gerar_texto).
+- Convite para um evento local (ex.: reunião da UMP) só entra quando o próprio autor pede. Coloque em notas somente os detalhes que ele deu (dia, horário, lugar) e em instrucoes o pedido de convite; não invente horário, lugar nem nome de igreja. Se ele não deu dia ou horário, pergunte se quer incluir ou se o convite fica geral ("participe da reunião da mocidade da sua igreja").
+- Depois de criar: diga que o texto roda no GitHub em alguns minutos, que a arte sai junto (ou, na animação, que o vídeo vem em seguida), que o aviso chega no sino e no celular, e que o post precisa da aprovação dele no painel.
 
 CONVERSA
 - Para cumprimentos e conversa simples ("oi", "obrigado", "tudo bem?"), responda direto, em uma ou duas frases, sem usar ferramentas.

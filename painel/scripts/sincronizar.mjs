@@ -408,12 +408,38 @@ async function processarRemarcacoes() {
   return ts.length;
 }
 
+// Animação com texto novo: o vídeo vai para o gerar-video.yml logo em seguida (antes, só na varredura diária).
+// Com VIDEO_ONDE=pc a própria rotina já gerou o vídeo aqui.
+async function pedirVideoDaAnimacao(data) {
+  if ((process.env.VIDEO_ONDE ?? "nuvem").trim().toLowerCase() === "pc") return;
+  const [p] = await sql`select formato, conteudo from painel.posts where data = ${data}`;
+  if (p?.formato !== "animacao" || !p.conteudo?.cenas?.length) return;
+  const [ja] = await sql`select 1 from painel.tarefas where data = ${data} and tipo = 'gerar_video' and status in ('pendente', 'rodando')`;
+  if (ja) return;
+  const [nova] = await sql`insert into painel.tarefas (tipo, data, args) values ('gerar_video', ${data}, ${sql.json({ onde: "nuvem" })}) returning id::int`;
+  log(`pedido #${nova.id}: vídeo da animação ${data} pedido à nuvem`);
+  // no GitHub, o token do próprio workflow pode disparar outro workflow (workflow_dispatch); sem ele, a conferência de 15 min pega
+  const token = process.env.GITHUB_DISPARO_TOKEN?.trim();
+  if (!token) return;
+  const repo = process.env.GITHUB_REPOSITORY || process.env.GITHUB_REPO?.trim() || "lourivalpinheiro/lourivaltpneto";
+  const r = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/gerar-video.yml/dispatches`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
+    body: JSON.stringify({ ref: "main", inputs: { tarefa: String(nova.id) } }),
+    signal: AbortSignal.timeout(10000),
+  }).catch(() => null);
+  if (r?.status !== 204) log(`  o GitHub não aceitou o disparo do vídeo (${r?.status ?? "sem resposta"}); a conferência de 15 minutos pega o pedido`);
+}
+
 async function processarPedidos() {
   let feitos = await processarRemarcacoes();
   for (;;) {
     const [t] = await sql`
       update painel.tarefas set status = 'rodando', iniciado_em = now()
-      where id = (select id from painel.tarefas where status = 'pendente' and tipo <> 'remarcar'
+      where id = (select id from painel.tarefas t where status = 'pendente' and tipo <> 'remarcar'
+        -- texto e arte esperam a mudança de calendário da mesma data (post novo: a entrada precisa estar na planilha)
+        and not (tipo in ('gerar_texto', 'gerar_arte') and exists (select 1 from painel.tarefas c
+          where c.tipo = 'alterar_calendario' and c.data = t.data and c.status in ('pendente', 'rodando')))
         and (${NA_NUVEM}
           -- no GitHub: tudo, menos vídeo e narração (ficam com o gerar-video.yml)
           and tipo not in ('gerar_video', 'gerar_audio')
@@ -427,6 +453,7 @@ async function processarPedidos() {
     let r;
     try { r = await executar(t); } catch (e) { r = { ok: false, saida: String(e?.stack || e) }; }
     await sincronizarTudo().catch((e) => log(`erro ao sincronizar: ${e.message}`));
+    if (r.ok && t.tipo === "gerar_texto") await pedirVideoDaAnimacao(t.data).catch((e) => log(`erro ao pedir o vídeo: ${e.message}`));
     await sql`update painel.tarefas set status = ${r.ok ? "feito" : "erro"}, resultado = ${r.saida.slice(-3000)}, concluido_em = now() where id = ${t.id}`;
     log(`pedido #${t.id} ${r.ok ? "concluído" : "com erro"}`);
     feitos++;

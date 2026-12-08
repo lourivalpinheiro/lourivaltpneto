@@ -27,6 +27,7 @@ on:
 
 permissions:
   contents: write
+  actions: write # pedir o vídeo de uma animação ao gerar-video.yml assim que o texto fica pronto
 
 concurrency:
   group: executor
@@ -74,6 +75,7 @@ jobs:
       LLM_MODELOS: ${{ secrets.LLM_MODELOS }}
       VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
       VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+      GITHUB_DISPARO_TOKEN: ${{ github.token }}
       ROTINA: ${{ github.event.schedule == '0 10 * * 0,2,4' || github.event.inputs.rotina == 'true' }}
     steps:
       - uses: actions/checkout@v4

@@ -2,6 +2,7 @@ import "server-only";
 import { RE_DATA, validarData } from "./caminhos";
 import { sql } from "./db";
 import { dispararExecutor, dispararNuvem, ondeExecutar, ondeGerarVideo } from "./nuvem";
+import { estadoPublicacao } from "./remarcar";
 
 // Fonte da verdade: banco no Supabase. O que precisa de IA, Python ou render vira uma tarefa na fila;
 // o GitHub Actions executa (executor.yml com painel/scripts/sincronizar.mjs; vídeos no gerar-video.yml) e devolve.
@@ -156,9 +157,10 @@ async function postObrigatorio(data: string) {
   return l;
 }
 
-/** Põe um pedido na fila (GitHub ou PC). Se já houver um igual esperando, só atualiza os argumentos. */
+/** Põe um pedido na fila (GitHub ou PC). Se já houver um igual esperando, só atualiza os argumentos
+ * (menos mudanças de calendário: cada uma leva a própria entrada, e post e story podem mudar no mesmo dia). */
 export async function enfileirar(tipo: keyof typeof NOME_TAREFA, data: string | null, args: Record<string, unknown> = {}) {
-  const [existente] = await sql<{ id: number }[]>`
+  const [existente] = tipo === "alterar_calendario" ? [] : await sql<{ id: number }[]>`
     update painel.tarefas set args = ${sql.json(args as never)}
     where id = (select id from painel.tarefas where tipo = ${tipo} and data is not distinct from ${data} and status = 'pendente' limit 1)
     returning id::int`;
@@ -304,9 +306,11 @@ export async function gerarTexto(data: string, instrucoes = "") {
 /** Cria ou altera a entrada do calendário. O banco muda na hora; a planilha é atualizada depois, pela fila. */
 export async function alterarCalendario(data: string, campos: Partial<Entrada>): Promise<Entrada> {
   validarData(data);
-  const [atual] = await sql<Entrada[]>`
+  let [atual] = await sql<(Entrada | undefined)[]>`
     select ${COLS_CAL} from painel.calendario c where c.data = ${data}
     order by (c.formato = ${campos.formato ?? ""}) desc, (c.formato = 'story') limit 1`;
+  // dia que só tem story ganhando um post: é uma entrada nova ao lado do story, não a troca dele
+  if (atual?.formato === "story" && campos.formato && campos.formato !== "story") atual = undefined;
   if (!atual && (!campos.formato || !campos.tema)) throw new Error("Para uma data nova, informe pelo menos formato e tema.");
   const [pub] = await sql`select 1 from painel.posts where data = ${data} and status = 'publicado'`;
   if (pub) throw new Error(`O post de ${data} já foi publicado; a entrada do calendário dessa data não pode mais mudar.`);
@@ -323,6 +327,98 @@ export async function alterarCalendario(data: string, campos: Partial<Entrada>):
   });
   await enfileirar("alterar_calendario", data, { campos: { ...novo, formatoAnterior: atual?.formato ?? novo.formato } });
   return novo;
+}
+
+export type NovoPost = {
+  data: string; formato: "post" | "carrossel" | "reels" | "animacao"; tema: string;
+  base?: string; serie?: string; ocasiao_ipb?: string; notas?: string; instrucoes?: string;
+};
+
+const NOME_FORMATO: Record<string, string> = { post: "post", carrossel: "carrossel", reels: "reels gravado", animacao: "reels animado", story: "story" };
+const hojeRecife = () => new Date().toLocaleDateString("sv-SE", { timeZone: "America/Recife" });
+const maisDias = (d: string, n: number) => { const x = new Date(`${d}T12:00:00Z`); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+const ddmm = (d: string) => `${d.slice(8, 10)}/${d.slice(5, 7)}`;
+
+/**
+ * Post novo de ponta a ponta: confere a data, cria a entrada no calendário e pede o texto (que já traz a arte;
+ * na animação, o vídeo é pedido assim que o texto fica pronto). Com aplicar=false só mostra o plano e os avisos.
+ * Na fila, o calendário vem antes do texto (sincronizar.mjs garante: o texto espera o calendário da mesma data).
+ */
+export async function criarPost(p: NovoPost, aplicar: boolean): Promise<{ ok: boolean; texto: string }> {
+  validarData(p.data);
+  const tema = p.tema.trim();
+  if (!tema) throw new Error("Informe o tema do post.");
+  if ((p.formato as string) === "story") throw new Error("Stories são feitos direto no app do Instagram.");
+  if (!["post", "carrossel", "reels", "animacao"].includes(p.formato)) throw new Error(`Formato desconhecido: ${p.formato}`);
+  const hoje = hojeRecife();
+  if (p.data < hoje) return { ok: false, texto: `${ddmm(p.data)} já passou. Escolha uma data a partir de hoje (${ddmm(hoje)}).` };
+  const dia = DIAS[new Date(`${p.data}T12:00:00`).getDay()];
+
+  // data ocupada? (um story no mesmo dia não impede: post e story convivem)
+  const doDia = await sql<(Entrada & { status: string | null })[]>`
+    select ${COLS_CAL}, p.status from painel.calendario c left join painel.posts p on p.data = c.data and c.formato <> 'story'
+    where c.data = ${p.data}`;
+  const ocupado = doDia.find((e) => e.formato !== "story");
+  if (ocupado) {
+    const perto = await sql<{ data: string }[]>`
+      select d::date::text as data from generate_series(${maisDias(p.data, -3)}::date, ${maisDias(p.data, 7)}::date, interval '1 day') d
+      where d::date >= ${hoje}::date and d::date <> ${p.data}::date
+        and not exists (select 1 from painel.calendario c where c.data = d::date and c.formato <> 'story')
+      order by abs(d::date - ${p.data}::date) limit 4`;
+    return {
+      ok: false,
+      texto: `${dia} ${ddmm(p.data)} já tem ${NOME_FORMATO[ocupado.formato] ?? ocupado.formato}: "${ocupado.tema}" (${ocupado.status ?? "sem texto"})`
+        + `${ocupado.ocasiao_ipb ? `, data especial da IPB (${ocupado.ocasiao_ipb})` : ""}. Nada foi criado. `
+        + `Opções: outra data (livres perto: ${perto.map((x) => `${DIAS[new Date(`${x.data}T12:00:00`).getDay()]} ${ddmm(x.data)}`).join(", ") || "nenhuma nos próximos dias"}), `
+        + "trocar o tema dessa entrada (alterar_calendario e depois gerar_texto, só se o autor quiser substituir) ou remarcar a que está lá (remarcar_posts).",
+    };
+  }
+
+  const avisos: string[] = [];
+  if (p.data === hoje) avisos.push("É para hoje: o texto e a arte levam alguns minutos, e o post ainda precisa da sua aprovação.");
+  if (!["Ter", "Qui", "Dom"].includes(dia)) avisos.push(`${dia} não é dia habitual de postagem (terça, quinta e domingo). Tudo bem se for de propósito.`);
+  if (p.formato === "animacao" && dia !== "Qui") avisos.push("O reels animado costuma ser às quintas.");
+  if (p.formato === "reels") avisos.push("Reels gravado vira roteiro para você gravar: não tem arte nem vídeo gerados.");
+  const story = doDia.find((e) => e.formato === "story");
+  if (story) avisos.push(`Nesse dia também há um story ("${story.tema}"); ele continua.`);
+  const especiais = await sql<{ data: string; tema: string; ocasiao_ipb: string }[]>`
+    select data::text, tema, ocasiao_ipb from painel.calendario
+    where ocasiao_ipb <> '' and data between ${maisDias(p.data, -3)}::date and ${maisDias(p.data, 3)}::date and data <> ${p.data}::date
+    order by data`;
+  for (const e of especiais) avisos.push(`Perto há uma data especial da IPB: ${ddmm(e.data)}, ${e.ocasiao_ipb} ("${e.tema}"). Confira se os dois posts não disputam atenção.`);
+  const pedido = `${tema} ${p.instrucoes ?? ""} ${p.notas ?? ""}`;
+  if (/\b(convit|convid|reuni|encontro|evento|culto|programa)/i.test(pedido) && !/\d{1,2}\s*(h|:)|\bhoras?\b/i.test(p.notas ?? ""))
+    avisos.push("O post convida para um evento e as notas não trazem dia, horário ou lugar: pergunte ao autor se quer incluir (ou se o convite fica geral). A IA não inventa esses detalhes.");
+  if ((await estadoPublicacao()).pausada) avisos.push("A publicação está pausada: o post fica pronto, mas não sai no Instagram até você retomar.");
+
+  const depois = p.formato === "animacao" ? "o vídeo é pedido sozinho assim que o texto fica pronto (mais uns 10 a 20 minutos)"
+    : p.formato === "reels" ? "o roteiro fica no painel para você gravar"
+    : "a arte é gerada junto com o texto";
+  const plano = [
+    `${NOME_FORMATO[p.formato]} em ${dia} ${ddmm(p.data)} (${p.data})`,
+    `tema: "${tema}"`,
+    p.base ? `base: ${p.base}` : "base: a IA escolhe um texto central",
+    p.serie ? `série: ${p.serie}` : "",
+    p.ocasiao_ipb ? `ocasião: ${p.ocasiao_ipb}` : "",
+    p.instrucoes ? `orientações para a IA: ${p.instrucoes.slice(0, 300)}` : "",
+  ].filter(Boolean).join("; ");
+  const passos = `Passos: 1) entrada no calendário; 2) texto pela IA no GitHub (poucos minutos; até uns 15 para começar); 3) ${depois}.`;
+
+  if (!aplicar) {
+    return { ok: true, texto: [`SIMULAÇÃO (nada foi criado). Plano: ${plano}.`, passos,
+      avisos.length ? `Avisos: ${avisos.join(" ")}` : "Sem conflitos de data.",
+      "Mostre o plano ao autor em poucas linhas e, com o \"sim\" dele, chame criar_post de novo com confirmar=true."].join("\n") };
+  }
+
+  await alterarCalendario(p.data, {
+    formato: p.formato, tema, base: p.base?.trim() ?? "", serie: p.serie?.trim() || "Avulso",
+    ocasiao_ipb: p.ocasiao_ipb?.trim() ?? "", notas: p.notas?.trim() ?? "",
+  });
+  await gerarTexto(p.data, p.instrucoes ?? "");
+  return { ok: true, texto: [`CRIADO. ${plano}.`, passos,
+    avisos.length ? `Avisos: ${avisos.join(" ")}` : "",
+    "Quando o texto ficar pronto (e depois a arte ou o vídeo), chega um aviso no sino do painel e no celular inscrito; se der erro, também avisa."]
+    .filter(Boolean).join("\n") };
 }
 
 export async function rodarRotina() {

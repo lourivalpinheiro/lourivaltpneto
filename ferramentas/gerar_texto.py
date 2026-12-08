@@ -58,7 +58,7 @@ Campo opcional "tema": "claro" em no máximo 2 slides do carrossel (os demais fi
 - POST: exatamente 1 slide, do tipo "citacao" (o texto bíblico central) com etiqueta curta. A reflexão vai na legenda.
 - CARROSSEL: 6 a 8 slides; o primeiro é "capa", o último é "final"; um slide deixa Cristo explícito. Linguagem simples em todos os slides; no máximo um slide com citação literal.
 
-LEGENDA (na VOZ DO AUTOR): 1) abertura direta e sóbria, de uma linha; 2) desenvolvimento em 2 a 4 parágrafos curtos, simples, em tom de testemunho; 3) onde isso aponta para Cristo; 4) fechamento sereno (pedido de oração, convite geral ou frase de esperança; nada de programação de igreja local); 5) 3 a 5 hashtags. Não escreva a linha da versão bíblica. No máximo uma citação literal (entre aspas) na legenda."""
+LEGENDA (na VOZ DO AUTOR): 1) abertura direta e sóbria, de uma linha; 2) desenvolvimento em 2 a 4 parágrafos curtos, simples, em tom de testemunho; 3) onde isso aponta para Cristo; 4) fechamento sereno (pedido de oração, convite geral ou frase de esperança; nada de programação de igreja local, a não ser que as INSTRUÇÕES DO AUTOR peçam um convite: aí use só os detalhes dados em NOTAS ou nas instruções, sem inventar dia, horário ou lugar); 5) 3 a 5 hashtags. Não escreva a linha da versão bíblica. No máximo uma citação literal (entre aspas) na legenda."""
 FORMATO_SLIDES += PARA_VOCE
 
 FORMATO_REELS_BASE = """FORMATO DO JSON (reels — o autor grava falando para a câmera)
