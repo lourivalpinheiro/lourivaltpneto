@@ -3,17 +3,20 @@
 import Link from "next/link";
 import { useMemo, useTransition } from "react";
 import { toast } from "sonner";
-import { Clapperboard, ImageIcon, LoaderCircle, RefreshCw, Sparkles } from "lucide-react";
+import { ImageIcon, LoaderCircle, RefreshCw } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { dataCurta, FORMATO, StatusBadge } from "@/components/status";
+import { dataCurta, nomeTipo, StatusBadge, TIPO, TipoBadge } from "@/components/status";
 import type { Resumo } from "@/lib/server/conteudo";
 import { rodarRotina } from "./acoes";
 
 function CartaoPost({ item, hoje }: { item: Resumo; hoje: string }) {
   const passado = item.data < hoje;
+  const Icone = TIPO[item.formato]?.icone ?? ImageIcon;
+  // no carrossel, o número de artes que o texto pede (ou, sem texto ainda, as que já existem)
+  const total = item.formato === "carrossel" ? item.slides || item.artes : 0;
   const conteudo = (
     <Card className={`group h-full gap-0 overflow-hidden p-0 transition-shadow hover:shadow-md ${passado ? "bg-muted/60" : ""}`}>
       <div className="relative aspect-[4/5] bg-gradient-to-br from-[#13643f] via-[#0D5131] to-[#063A23]">
@@ -22,9 +25,15 @@ function CartaoPost({ item, hoje }: { item: Resumo; hoje: string }) {
           <img src={item.capa} alt="" className={`h-full w-full object-cover ${item.formato === "animacao" ? "object-top" : ""} ${passado ? "opacity-50 grayscale" : ""}`} loading="lazy" />
         ) : (
           <div className="flex h-full items-center justify-center text-[#B9D532]/70">
-            {item.formato === "reels" || item.formato === "animacao" ? <Clapperboard className="size-10" /> : item.formato === "story" ? <Sparkles className="size-10" /> : <ImageIcon className="size-10" />}
+            <Icone className="size-10" />
           </div>
         )}
+        {/* tipo à vista em cima da imagem, como o ícone do Instagram */}
+        <div className="absolute right-1.5 bottom-1.5 flex items-center gap-1 rounded-md bg-black/60 px-1.5 py-1 text-[11px] font-semibold text-white sm:right-2 sm:bottom-2"
+          title={nomeTipo(item.formato, total)}>
+          <Icone className="size-3.5" aria-hidden="true" />
+          {total > 1 && <span>{total}</span>}
+        </div>
         <div className="absolute top-1.5 left-1.5 rounded-md bg-black/60 px-1.5 py-0.5 text-[11px] font-semibold text-white sm:top-2 sm:left-2 sm:px-2 sm:py-1 sm:text-xs">
           {dataCurta(item.data, item.dia)}{passado ? " · passou" : ""}
         </div>
@@ -32,7 +41,7 @@ function CartaoPost({ item, hoje }: { item: Resumo; hoje: string }) {
       </div>
       <div className="grid gap-1.5 p-2.5 sm:p-3">
         <div className="flex flex-wrap items-center gap-1.5">
-          <Badge variant="secondary">{FORMATO[item.formato] ?? item.formato}</Badge>
+          <TipoBadge formato={item.formato} total={total} />
           {item.ocasiao_ipb && <Badge className="bg-[#B9D532] text-[#063A23]">IPB</Badge>}
         </div>
         <p className="line-clamp-2 text-sm leading-snug font-medium">{item.tema}</p>
@@ -42,7 +51,7 @@ function CartaoPost({ item, hoje }: { item: Resumo; hoje: string }) {
   );
   if (item.formato === "story") return <div title="Stories são feitos direto no app">{conteudo}</div>;
   return (
-    <Link href={`/post/${item.data}`} prefetch={false} aria-label={`${dataCurta(item.data, item.dia)}: ${item.tema}`}
+    <Link href={`/post/${item.data}`} prefetch={false} aria-label={`${dataCurta(item.data, item.dia)}, ${nomeTipo(item.formato, total)}: ${item.tema}`}
       className="rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/60">
       {conteudo}
     </Link>

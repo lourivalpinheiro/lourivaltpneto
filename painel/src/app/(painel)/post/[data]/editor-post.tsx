@@ -15,7 +15,8 @@ import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle }
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { dataCurta, FORMATO, StatusBadge } from "@/components/status";
+import { dataCurta, StatusBadge, TipoBadge } from "@/components/status";
+import { GaleriaArtes, montarGaleria } from "./galeria-artes";
 import { Input } from "@/components/ui/input";
 import type { Cena, Detalhe } from "@/lib/server/conteudo";
 import { referencias, type Fonte } from "@/lib/referencias";
@@ -109,7 +110,7 @@ export function EditorPost({ post }: { post: Detalhe }) {
           <h1 className="font-heading text-2xl leading-tight font-bold break-words md:text-3xl">{post.tema}</h1>
           <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
             <span className="font-medium text-foreground">{dataCurta(post.data, post.dia)}</span>
-            <Badge variant="secondary">{FORMATO[post.formato] ?? post.formato}</Badge>
+            <TipoBadge formato={post.formato} total={post.formato === "carrossel" ? post.slides.length || post.artes.length : 0} />
             <StatusBadge status={post.status} />
             <span>{post.serie}</span>
             {post.base && <span>· {post.base}</span>}
@@ -223,8 +224,15 @@ export function EditorPost({ post }: { post: Detalhe }) {
           ) : (
             <Card>
               <CardHeader>
-                <CardTitle>Artes</CardTitle>
-                <CardDescription>{post.imagens.length ? `${post.imagens.length} imagem(ns), 1080×1350` : "Ainda sem arte."}</CardDescription>
+                <CardTitle>{post.formato === "carrossel" ? "Artes do carrossel" : "Arte"}</CardTitle>
+                <CardDescription>
+                  {!post.artes.length ? "Ainda sem arte."
+                    : post.slides.length > 1 ? (() => {
+                      const prontas = montarGaleria(post).itens.filter((i) => i.arte).length;
+                      return `${prontas === post.slides.length ? prontas : `${prontas} de ${post.slides.length}`} artes, 1080×1350, na ordem em que saem no Instagram.`;
+                    })()
+                    : "Arte única, 1080×1350."}
+                </CardDescription>
                 <CardAction>
                   <Button variant="outline" size="sm" className="h-11 sm:h-8" disabled={ocupado || !temTexto} onClick={() => rodar("arte", () => gerarArte(post.data))}>
                     {ocupado && acao === "arte" ? <LoaderCircle className="animate-spin" /> : <ImagePlay />} Gerar arte
@@ -232,24 +240,7 @@ export function EditorPost({ post }: { post: Detalhe }) {
                 </CardAction>
               </CardHeader>
               <CardContent>
-                <div className="sem-barra -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
-                  {post.imagens.map((src, i) => (
-                    <figure key={src} className="group relative w-[78%] shrink-0 snap-center overflow-hidden rounded-lg border sm:w-auto">
-                      <a href={src} target="_blank" rel="noreferrer">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={src} alt={`Arte ${i + 1} de ${post.imagens.length}: ${post.tema}`} className="aspect-[4/5] w-full object-cover" />
-                      </a>
-                      <a
-                        href={src}
-                        download={`${post.data}_${String(i + 1).padStart(2, "0")}.png`}
-                        className="absolute right-1.5 bottom-1.5 rounded-md bg-black/60 p-2 text-white sm:opacity-0 sm:transition-opacity sm:group-hover:opacity-100 sm:focus:opacity-100"
-                        aria-label={`Baixar slide ${i + 1}`}
-                      >
-                        <Download className="size-4" />
-                      </a>
-                    </figure>
-                  ))}
-                </div>
+                <GaleriaArtes post={post} aguardando={naFila.some((x) => x.tipo === "gerar_arte" || x.tipo === "gerar_texto")} />
               </CardContent>
             </Card>
           )}
