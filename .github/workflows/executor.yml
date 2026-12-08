@@ -50,7 +50,7 @@ jobs:
         with:
           node-version: 22
       - name: Dependências
-        run: npm install --no-save --no-package-lock --no-audit --no-fund --prefix "$GITHUB_WORKSPACE" postgres@4.2.0
+        run: npm install --no-save --no-package-lock --no-audit --no-fund --prefix "$GITHUB_WORKSPACE" postgres@4.2.0 aws4fetch@1.0.20
       - id: fila
         name: Há pedidos ou edições?
         env:
