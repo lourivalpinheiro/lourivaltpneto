@@ -2,7 +2,7 @@
 
 Roda dentro de voz/.venv (Python 3.11). Chamado por ferramentas/gerar_video.py:
     voz/.venv/Scripts/python.exe voz/falar.py --motor space --ref privado/voz/referencia.wav --entrada pedidos.json
-pedidos.json = [{"texto": "...", "saida": "caminho.wav", "exageracao": 0.45, "semente": 7}, ...]  (os dois últimos são opcionais)
+pedidos.json = [{"texto": "...", "saida": "caminho.wav", "exageracao": 0.45, "semente": 7, "cfg": 0.5}, ...]  (os três últimos são opcionais)
 
 Motores:
   space  Space oficial da Resemble no Hugging Face, mesmo modelo do motor local (placa de vídeo, segundos por
@@ -58,7 +58,7 @@ def motor_space(itens: list[dict], a) -> None:
         for f in frases(item["texto"]):
             for tentativa in range(3):
                 try:
-                    arq = cliente.predict(f, "pt", ref, item.get("exageracao", a.exageracao), 0.8, item.get("semente", a.semente), a.cfg,
+                    arq = cliente.predict(f, "pt", ref, item.get("exageracao", a.exageracao), 0.8, item.get("semente", a.semente), item.get("cfg", a.cfg),
                                           api_name="/generate_tts_audio")
                     break
                 except Exception as e:
@@ -89,7 +89,7 @@ def motor_local(itens: list[dict], a) -> None:
         partes = []
         for f in frases(item["texto"]):
             partes += [modelo.generate(f, language_id="pt", audio_prompt_path=a.ref,
-                                       exaggeration=item.get("exageracao", a.exageracao), cfg_weight=a.cfg), pausa]
+                                       exaggeration=item.get("exageracao", a.exageracao), cfg_weight=item.get("cfg", a.cfg)), pausa]
         ta.save(item["saida"], torch.cat(partes[:-1], dim=1), modelo.sr)
         print(f"cena {n}: {len(item['texto'].split())} palavras em {time.time() - t1:.0f} s (PC)", flush=True)
 

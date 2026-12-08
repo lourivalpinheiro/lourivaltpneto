@@ -11,7 +11,8 @@ Saída na pasta do post: video.mp4, capa.png e video.json (informações da últ
 Roda no PC (sincronizador/rotina) e no GitHub Actions (painel/scripts/nuvem.mjs).
 
 Ajustes de voz no conteudo.json (o assistente do painel muda estes campos):
-  "voz": {"motor": "clone" | "gemini", "expressividade": 0.25–0.9, "velocidade": 0.8–1.25}
+  "voz": {"motor": "clone" | "gemini", "expressividade": 0.25–0.9, "velocidade": 0.8–1.25, "cadencia": 0.2–0.8}
+    cadencia: peso do cfg do Chatterbox (padrão 0,5); menor = fala mais pausada e cuidadosa, sem esticar o áudio
   cenas[i].pronuncia  texto falado no lugar da narração (a legenda continua mostrando a narração)
   cenas[i].tomada     número da tomada: mudar refaz só o áudio daquela cena
 Só biblioteca padrão: roda com o Python do sistema, como o resto da rotina.
@@ -41,7 +42,7 @@ ANIM = RAIZ / "ferramentas" / "animacao"
 VOZ_PY = Path(os.environ.get("VOZ_PYTHON") or (RAIZ / "voz" / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")))
 FALAR = RAIZ / "voz" / "falar.py"
 REFERENCIA = Path(os.environ.get("VOZ_REFERENCIA") or (RAIZ / "privado" / "voz" / "referencia.wav"))
-EXAG_PADRAO, SEMENTE_PADRAO = 0.45, 7
+EXAG_PADRAO, SEMENTE_PADRAO, CFG_PADRAO = 0.45, 7, 0.5
 TEMAS = ["creme", "verde", "ocre", "ceu", "carvao", "rosa", "lilas"]
 TAXA = 24000
 PERFIL = "@lourivaltpneto"
@@ -81,7 +82,8 @@ def ordem_dos_motores(preferida: str = "") -> list[str]:
 
 def narrar_clone(pedidos: list[dict], motor: str, log) -> None:
     arq = pedidos[0]["saida"].parent / "pedidos.json"
-    arq.write_text(json.dumps([{"texto": p["texto"], "saida": str(p["bruto"]), "exageracao": p["exageracao"], "semente": p["semente"]}
+    arq.write_text(json.dumps([{"texto": p["texto"], "saida": str(p["bruto"]), "exageracao": p["exageracao"], "semente": p["semente"],
+                                "cfg": p["cfg"]}
                                for p in pedidos], ensure_ascii=False), encoding="utf-8")
     onde = "no Hugging Face" if motor == "space" else "no processador (pode levar meia hora)"
     log(f"  narrando {len(pedidos)} cena(s) com a voz clonada {onde}…")
@@ -121,7 +123,8 @@ def ajustes_de_voz(d: dict) -> dict:
     lim = lambda x, a, b, p: min(b, max(a, float(x))) if isinstance(x, (int, float)) else p  # noqa: E731
     return {"motor": "gemini" if v.get("motor") == "gemini" else "clone",
             "expressividade": round(lim(v.get("expressividade"), 0.25, 0.9, EXAG_PADRAO), 2),
-            "velocidade": round(lim(v.get("velocidade"), 0.8, 1.25, 1.0), 2)}
+            "velocidade": round(lim(v.get("velocidade"), 0.8, 1.25, 1.0), 2),
+            "cadencia": round(lim(v.get("cadencia"), 0.2, 0.8, CFG_PADRAO), 2)}
 
 
 def _id_referencia() -> str:
@@ -140,11 +143,14 @@ def _itens(cenas: list[dict], voz: str, aj: dict, cache: Path) -> list[dict]:
         partes = [voz, ref, texto]
         if (exag, tomada, aj["velocidade"]) != (EXAG_PADRAO, 0, 1.0):
             partes += [f"e{exag}", f"t{tomada}", f"v{aj['velocidade']}"]
+        if voz == "clone" and aj.get("cadencia", CFG_PADRAO) != CFG_PADRAO:
+            partes.append(f"c{aj['cadencia']}")
         chave = hashlib.sha1("|".join(partes).encode()).hexdigest()[:16]
         # cache de antes (chave pela data da amostra): aproveita em vez de narrar de novo
         legado = hashlib.sha1(f"{voz}|{antigo}|{texto}".encode()).hexdigest()[:16] if len(partes) == 3 else ""
         itens.append({"texto": texto, "saida": cache / f"{chave}.wav", "bruto": cache / f"{chave}_bruto.wav",
-                      "legado": cache / f"{legado}.wav" if legado else None, "exageracao": exag, "semente": semente})
+                      "legado": cache / f"{legado}.wav" if legado else None, "exageracao": exag, "semente": semente,
+                      "cfg": aj.get("cadencia", CFG_PADRAO)})
     return itens
 
 
