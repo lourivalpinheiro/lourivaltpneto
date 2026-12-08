@@ -1,8 +1,6 @@
-import { listarConversas } from "@/lib/server/agente";
-import { exigirSessao } from "@/lib/server/sessao";
-import { ListaConversas } from "./lista-conversas";
+import { redirect } from "next/navigation";
 
-export default async function PaginaConversas() {
-  await exigirSessao();
-  return <ListaConversas conversas={await listarConversas()} />;
+// O histórico agora fica ao lado do chat (barra lateral no computador, gaveta no celular).
+export default function PaginaConversas() {
+  redirect("/agente?conversas=1");
 }

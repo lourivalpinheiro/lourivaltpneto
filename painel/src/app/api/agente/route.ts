@@ -20,10 +20,25 @@ export async function POST(req: Request) {
   if (!/^[a-zA-Z0-9-]{8,64}$/.test(conversa) || !mensagem) {
     return NextResponse.json({ erro: "pedido inválido" }, { status: 400 });
   }
-  try {
-    return NextResponse.json(await conversar(conversa, mensagem));
-  } catch (e) {
-    console.error(e);
-    return NextResponse.json({ erro: e instanceof Error ? e.message : "erro no agente" }, { status: 500 });
-  }
+  // Resposta em linhas JSON (NDJSON): {"etapa":{...}} enquanto as ferramentas rodam e, no fim, {"fim":{...}} ou {"erro":"..."}.
+  // Se a tela parar (botão "parar" ou fechou a aba), o pedido é cancelado aqui também.
+  const enc = new TextEncoder();
+  const corpoResposta = new ReadableStream<Uint8Array>({
+    async start(ctrl) {
+      const enviar = (obj: unknown) => { try { ctrl.enqueue(enc.encode(JSON.stringify(obj) + "\n")); } catch { /* tela já fechou */ } };
+      try {
+        enviar({ fim: await conversar(conversa, mensagem, { signal: req.signal, aoEtapa: (etapa) => enviar({ etapa }) }) });
+      } catch (e) {
+        if (!req.signal.aborted) {
+          console.error(e);
+          enviar({ erro: e instanceof Error ? e.message : "erro no agente" });
+        }
+      } finally {
+        try { ctrl.close(); } catch { /* já fechado */ }
+      }
+    },
+  });
+  return new Response(corpoResposta, {
+    headers: { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no" },
+  });
 }
