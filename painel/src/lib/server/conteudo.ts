@@ -48,7 +48,7 @@ export const VISUAIS = ["pergunta", "pessoa", "multidao", "criacao", "cruz", "tu
 
 export const NOME_TAREFA: Record<string, string> = {
   gerar_texto: "gerar o texto", gerar_arte: "gerar a arte", gerar_video: "gerar o vídeo",
-  alterar_calendario: "atualizar o calendário", rotina: "rodar a rotina",
+  alterar_calendario: "atualizar o calendário", rotina: "rodar a rotina", remarcar: "remarcar datas",
 };
 
 const DIAS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];

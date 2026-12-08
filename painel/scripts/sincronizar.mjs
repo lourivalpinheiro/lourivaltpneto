@@ -9,7 +9,7 @@
 // A partir das 19h (PUBLICAR_HORA), os posts aprovados do dia são publicados no Instagram (scripts/instagram.mjs).
 import { createHash } from "node:crypto";
 import { spawn } from "node:child_process";
-import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, unlinkSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { RAIZ, TIPOS, banco, carregarEnv, r2 } from "./_comum.mjs";
 import { publicarDoDia } from "./instagram.mjs";
@@ -94,6 +94,69 @@ function gravarNoCalendario(campos) {
   writeFileSync(arq, escreverCsv([cab, ...resto]), "utf-8");
 }
 
+// ----------------------------------------------------------------- remarcar
+// O painel já mudou as datas no banco; aqui o mesmo plano vale para a planilha e as pastas (posts/AAAA-MM-DD_tema).
+const DIAS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+const CAB = ["data", "dia", "formato", "serie", "tema", "base", "ocasiao_ipb", "notas"];
+
+function remarcarLocal(passos) {
+  const avisos = [];
+  // planilha: tira todas as linhas movidas e depois recoloca nas datas novas (permite trocas)
+  const arquivos = new Map();
+  const abrir = (arq) => {
+    if (!arquivos.has(arq)) arquivos.set(arq, existsSync(arq) ? lerCsv(readFileSync(arq, "utf-8")) : [CAB]);
+    return arquivos.get(arq);
+  };
+  for (const f of readdirSync(CAL).filter((f) => f.endsWith(".csv"))) abrir(path.join(CAL, f));
+  const tiradas = [];
+  for (const p of passos) {
+    let achou = false;
+    for (const linhas of arquivos.values()) {
+      const [cab] = linhas, iF = cab.indexOf("formato");
+      const i = linhas.findIndex((l, j) => j > 0 && l[0] === p.de && l[iF] === p.formato);
+      if (i > 0) { tiradas.push([p, cab, linhas.splice(i, 1)[0]]); achou = true; break; }
+    }
+    if (!achou) avisos.push(`planilha sem ${p.formato} em ${p.de} (já remarcado?)`);
+  }
+  for (const [p, cab, l] of tiradas) {
+    const nova = [...l];
+    nova[cab.indexOf("data")] = p.para;
+    nova[cab.indexOf("dia")] = DIAS[new Date(`${p.para}T12:00:00`).getDay()];
+    const destino = abrir(arquivoDoAno(p.para));
+    const ordem = destino[0].map((c) => nova[cab.indexOf(c)] ?? "");
+    destino.push(ordem);
+  }
+  for (const [arq, [cab, ...resto]] of arquivos) {
+    resto.sort((a, b) => a[0].localeCompare(b[0]));
+    writeFileSync(arq, escreverCsv([cab, ...resto]), "utf-8");
+  }
+
+  // pastas: duas etapas (nome provisório e depois o definitivo), para permitir trocas entre datas
+  const mover = [];
+  for (const [i, p] of passos.entries()) {
+    if (!p.pasta || !p.novaPasta) continue;
+    const de = path.join(RAIZ, p.pasta), para = path.join(RAIZ, p.novaPasta);
+    if (!existsSync(de)) { if (!existsSync(para)) avisos.push(`pasta ${p.pasta} não encontrada`); continue; }
+    const tmp = path.join(path.dirname(de), `.remarcando-${process.pid}-${i}`);
+    renameSync(de, tmp);
+    mover.push([tmp, para, p]);
+  }
+  for (const [tmp, para, p] of mover) {
+    if (existsSync(para)) { avisos.push(`já existe ${p.novaPasta}; ${p.pasta} ficou em ${path.basename(tmp)}`); continue; }
+    renameSync(tmp, para);
+    const cj = path.join(para, "conteudo.json");
+    if (existsSync(cj)) {
+      const c = JSON.parse(readFileSync(cj, "utf-8"));
+      c.data = p.para;
+      if (p.voltaRascunho) { c.status = "rascunho"; delete c.aprovado_em; }
+      writeFileSync(cj, JSON.stringify(c, null, 2), "utf-8");
+    }
+    const rt = path.join(para, "roteiro.md");
+    if (p.voltaRascunho && existsSync(rt)) writeFileSync(rt, readFileSync(rt, "utf-8").replace(/status:\s*\w+/, "status: rascunho"), "utf-8");
+  }
+  return avisos;
+}
+
 // ---------------------------------------------------------------------- posts
 function pastasLocais() {
   const out = new Map(); // data -> "posts/2026-12-10_tema"
@@ -143,10 +206,11 @@ async function sincronizarMidias(pasta, atuais) {
   for (const nome of locais) {
     const st = statSync(path.join(dir, nome));
     const velho = atuais.find((m) => m.nome === nome);
-    if (velho && velho.tamanho === st.size && velho.mtime === Math.floor(st.mtimeMs)) { lista.push(velho); continue; }
-    const corpo = readFileSync(path.join(dir, nome));
     const chave = `midia/${pasta}/${nome}`;
+    if (velho && velho.chave === chave && velho.tamanho === st.size && velho.mtime === Math.floor(st.mtimeMs)) { lista.push(velho); continue; }
+    const corpo = readFileSync(path.join(dir, nome));
     await arm.enviar(chave, corpo, TIPOS[path.extname(nome)]);
+    if (velho && velho.chave !== chave) await arm.apagar(velho.chave).catch(() => {}); // pasta remarcada: some a cópia antiga
     lista.push({ nome, chave, tamanho: st.size, mtime: Math.floor(st.mtimeMs), versao: sha1(corpo).slice(0, 10) });
     mudou = true;
     log(`  enviado ${chave} (${(st.size / 1024 / 1024).toFixed(1)} MB)`);
@@ -234,12 +298,32 @@ async function executar(t) {
   }
 }
 
+async function processarRemarcacoes() {
+  const ts = (await sql`
+    update painel.tarefas set status = 'rodando', iniciado_em = now()
+    where tipo = 'remarcar' and status = 'pendente'
+    returning id::int, args`).sort((a, b) => a.id - b.id);
+  if (!ts.length) return 0;
+  for (const t of ts) {
+    let r;
+    try {
+      const avisos = remarcarLocal(t.args.passos ?? []);
+      r = { ok: true, saida: `${t.args.passos?.length ?? 0} data(s) remarcada(s) no computador.${avisos.length ? ` Avisos: ${avisos.join("; ")}` : ""}` };
+    } catch (e) { r = { ok: false, saida: String(e?.stack || e) }; }
+    log(`pedido #${t.id}: remarcar — ${r.ok ? "ok" : "erro"} ${r.saida.slice(0, 200)}`);
+    await sql`update painel.tarefas set status = ${r.ok ? "feito" : "erro"}, resultado = ${r.saida.slice(-3000)}, concluido_em = now() where id = ${t.id}`;
+  }
+  await rodarPython(["ferramentas/montar_calendario.py", "--so-markdown"], 2);
+  await sincronizarTudo();
+  return ts.length;
+}
+
 async function processarPedidos() {
-  let feitos = 0;
+  let feitos = await processarRemarcacoes();
   for (;;) {
     const [t] = await sql`
       update painel.tarefas set status = 'rodando', iniciado_em = now()
-      where id = (select id from painel.tarefas where status = 'pendente' order by id limit 1 for update skip locked)
+      where id = (select id from painel.tarefas where status = 'pendente' and tipo <> 'remarcar' order by id limit 1 for update skip locked)
       returning id::int, tipo, data::text, args`;
     if (!t) return feitos;
     log(`pedido #${t.id}: ${t.tipo}${t.data ? ` ${t.data}` : ""}`);
@@ -262,8 +346,10 @@ async function ciclo(completo) {
   }
 }
 
+// remarcação interrompida volta para a fila (o banco já está com as datas novas; o PC precisa terminar)
+await sql`update painel.tarefas set status = 'pendente', iniciado_em = null where tipo = 'remarcar' and status = 'rodando' and iniciado_em < now() - interval '10 minutes'`;
 await sql`update painel.tarefas set status = 'erro', resultado = 'Interrompido (o computador foi desligado ou o sincronizador parou).', concluido_em = now()
-          where status = 'rodando' and iniciado_em < now() - interval '2 hours'`;
+          where status = 'rodando' and tipo <> 'remarcar' and iniciado_em < now() - interval '2 hours'`;
 if (!VIGIAR) {
   await ciclo(true);
   log("sincronização concluída");

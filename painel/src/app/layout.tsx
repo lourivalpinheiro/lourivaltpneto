@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Playfair_Display } from "next/font/google";
+import { ProvedorTema } from "@/components/tema";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
@@ -10,7 +11,10 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0D5131",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#0D5131" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A3A24" },
+  ],
 };
 
 export const metadata: Metadata = {
@@ -21,10 +25,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${sans.variable} ${serif.variable} h-full antialiased`}>
+    <html lang="pt-BR" suppressHydrationWarning className={`${sans.variable} ${serif.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-background text-foreground">
-        {children}
-        <Toaster richColors position="top-center" />
+        <ProvedorTema>
+          {children}
+          <Toaster richColors position="top-center" />
+        </ProvedorTema>
       </body>
     </html>
   );

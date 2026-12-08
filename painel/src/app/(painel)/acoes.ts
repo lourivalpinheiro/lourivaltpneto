@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import * as conteudo from "@/lib/server/conteudo";
+import * as datas from "@/lib/server/remarcar";
 import { exigirSessao } from "@/lib/server/sessao";
 
 export type Resultado = { ok: true; msg?: string } | { ok: false; erro: string };
@@ -44,4 +45,13 @@ export async function rodarRotina() {
 
 export async function salvarCenas(data: string, mudancas: { numero: number; campos: Partial<conteudo.Cena> }[]) {
   return executar(() => conteudo.editarCenas(data, mudancas), "Cenas salvas. O vídeo novo entrou na fila do seu computador.");
+}
+
+export async function pausarPublicacao(motivo: string) {
+  return executar(() => datas.pausarPublicacao(motivo || "pausado pelo autor no painel", "autor"),
+    "Publicação pausada: nada sai no Instagram até você retomar.");
+}
+
+export async function retomarPublicacao() {
+  return executar(() => datas.retomarPublicacao("autor"), "Publicação retomada: posts aprovados saem às 19h do dia de cada um.");
 }

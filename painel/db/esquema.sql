@@ -46,7 +46,7 @@ alter table painel.posts add column if not exists instagram jsonb;
 
 create table if not exists painel.tarefas (
   id           bigserial primary key,
-  tipo         text not null check (tipo in ('gerar_texto', 'gerar_arte', 'gerar_video', 'alterar_calendario', 'rotina')),
+  tipo         text not null check (tipo in ('gerar_texto', 'gerar_arte', 'gerar_video', 'alterar_calendario', 'rotina', 'remarcar')),
   data         date,
   args         jsonb not null default '{}',
   status       text not null default 'pendente' check (status in ('pendente', 'rodando', 'feito', 'erro')),
@@ -56,6 +56,17 @@ create table if not exists painel.tarefas (
   concluido_em timestamptz
 );
 create index if not exists tarefas_pendentes on painel.tarefas (status, id);
+-- bancos criados antes do pedido "remarcar" (mudar datas de posts): atualiza a lista de tipos aceitos
+alter table painel.tarefas drop constraint if exists tarefas_tipo_check;
+alter table painel.tarefas add constraint tarefas_tipo_check
+  check (tipo in ('gerar_texto', 'gerar_arte', 'gerar_video', 'alterar_calendario', 'rotina', 'remarcar'));
+
+-- configurações do painel; ex.: publicacao = {pausada, motivo, desde, por}
+create table if not exists painel.config (
+  chave         text primary key,
+  valor         jsonb not null,
+  atualizado_em timestamptz not null default now()
+);
 
 create table if not exists painel.falhas_login (
   id bigserial primary key,
@@ -67,4 +78,5 @@ alter table painel.calendario   enable row level security;
 alter table painel.posts        enable row level security;
 alter table painel.tarefas      enable row level security;
 alter table painel.falhas_login enable row level security;
+alter table painel.config       enable row level security;
 revoke all on schema painel from anon, authenticated;

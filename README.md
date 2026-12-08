@@ -31,13 +31,14 @@ python ferramentas/gerar_video.py posts/2026-12-10_para-que-voce-existe
 
 ## Modelos de IA (troca automática quando a cota acaba)
 
-A ordem fica em `LLM_MODELOS` no `.env`, no formato `provedor:modelo`, separados por vírgula. Se um modelo responder "sem cota" (429), estiver fora do ar ou demorar demais, o próximo da lista assume. A rotina e o assistente do painel usam a mesma lista.
+A ordem fica em `LLM_MODELOS` no `.env`, no formato `provedor:modelo`, separados por vírgula. Se um modelo responder "sem cota" (429), estiver fora do ar ou demorar demais, o próximo da lista assume. A rotina usa essa lista, que prioriza qualidade. O assistente do painel tem a própria cadeia, que prioriza rapidez (`LLM_MODELOS_CHAT`; padrão no código: `gemini-3-flash-preview`, depois `gemini-3.5-flash`, `gemini-3.1-flash-lite` e os `gpt-oss` da Groq). Cada modelo tem 25 segundos para responder antes de o próximo assumir.
 
 | Variável | Para quê |
 |---|---|
 | `GEMINI_API_KEY` | Google AI Studio |
 | `GROQ_API_KEY` | Groq |
-| `LLM_MODELOS` | Ordem dos modelos |
+| `LLM_MODELOS` | Ordem dos modelos (rotina) |
+| `LLM_MODELOS_CHAT` | Opcional: ordem dos modelos do assistente do painel |
 | `SESSION_SECRET` | Assina o cookie de login do painel. Trocar derruba todas as sessões |
 
 ## Painel (aprovação + assistente)
@@ -46,7 +47,8 @@ Next.js, Tailwind e shadcn/ui, pensado primeiro para o celular. Código em `pain
 
 - **Login** com e-mail, senha e código de 2 fatores (app autenticador). Só existe uma conta.
 - **Pauta**: posts para revisar, aprovados e próximos. Em cada post: artes ou vídeo, legenda, cenas (animação), checklist de conferência e **Aprovar**.
-- **Assistente**: agente LangGraph com ferramentas para consultar a pauta, pedir textos, artes e vídeos, editar slides, cenas, legendas e o calendário. Ele **não aprova** posts.
+- **Assistente**: agente LangGraph com ferramentas para consultar a pauta, pedir textos, artes e vídeos, editar slides, cenas, legendas e o calendário, além de pausar a publicação e remarcar datas (ver abaixo). Ele **não aprova** nem publica posts.
+- **Aparência**: claro, escuro ou igual ao aparelho (botão de sol/lua no topo ou menu da conta).
 - **Perfil**: trocar foto e senha (pede a senha atual e o código do 2FA; as outras sessões caem).
 
 ### Como as peças se ligam
@@ -121,6 +123,12 @@ Comandos:
 - `node painel/scripts/instagram.mjs publicar AAAA-MM-DD --confirmar` publica na hora (o post precisa estar aprovado). Para um post avulso, fora do calendário: `node painel/scripts/instagram.mjs publicar posts/_avulsos/<pasta> --confirmar`.
 - No PowerShell, chame os scripts com `node` como acima: o `npm run … -- --opção` perde as opções no caminho.
 - `node painel/scripts/instagram.mjs ferramentas` mostra os parâmetros atuais das ferramentas do Composio.
+
+### Pausar e remarcar
+
+- **Pausar**: na Pauta (botão "Pausar publicação") ou pedindo ao assistente. Com a pausa ligada, nada sai no Instagram, nem os posts aprovados, até alguém clicar em **Retomar**. O assistente pode pausar por conta própria, mas só retoma quando você pede com clareza.
+- **Remarcar**: o assistente decide sozinho, simula antes e conta o que fez. As ferramentas são `remarcar_posts` (mover datas, inclusive trocas), `adiar_calendario` (empurrar tudo N semanas, mantendo o dia da semana; as datas especiais da IPB ficam paradas) e `desfazer_remarcacao`. Regras fixas no código: nunca para hoje nem para o passado; post publicado não muda de data; post aprovado que for adiantado volta para rascunho.
+- O banco muda na hora. O sincronizador do PC aplica a mesma mudança nas pastas (`posts/AAAA-MM-DD_tema`), na planilha do calendário e nas artes do R2 (pedido `remarcar` na fila).
 
 Depois de publicado, o post fica com status **publicado** no painel. Se der erro, ele fica aprovado, o erro aparece no log (`logs/sincronizar.log`) e não há nova tentativa automática, para evitar post duplicado: rode o `publicar … --confirmar` de novo depois de corrigir.
 

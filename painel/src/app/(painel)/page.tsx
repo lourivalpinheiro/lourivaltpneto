@@ -1,5 +1,7 @@
 import { listar } from "@/lib/server/conteudo";
 import { exigirSessao } from "@/lib/server/sessao";
+import { estadoPublicacao } from "@/lib/server/remarcar";
+import { AvisoPausa } from "./aviso-pausa";
 import { ListaPauta } from "./lista-pauta";
 
 function dataIso(deslocamentoDias: number) {
@@ -11,6 +13,11 @@ function dataIso(deslocamentoDias: number) {
 export default async function PaginaPauta() {
   await exigirSessao();
   const hoje = dataIso(0);
-  const itens = await listar(dataIso(-14), dataIso(60));
-  return <ListaPauta itens={itens} hoje={hoje} />;
+  const [itens, publicacao] = await Promise.all([listar(dataIso(-14), dataIso(60)), estadoPublicacao()]);
+  return (
+    <div className="grid gap-4">
+      <AvisoPausa estado={publicacao} />
+      <ListaPauta itens={itens} hoje={hoje} />
+    </div>
+  );
 }

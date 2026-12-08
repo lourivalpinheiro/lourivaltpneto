@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarCheck, LogOut, MessageSquareText, UserRound } from "lucide-react";
+import { CalendarCheck, LogOut, MessageSquareText, Monitor, Moon, Sun, UserRound } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel,
-  DropdownMenuSeparator, DropdownMenuTrigger,
+  DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { BotaoTema, useTemaEscolhido } from "@/components/tema";
 import { cn } from "@/lib/utils";
 import { sair } from "@/app/login/actions";
 
@@ -23,9 +24,10 @@ function ativo(caminho: string, href: string) {
 
 export function Cabecalho({ email, foto }: { email: string; foto: string | null }) {
   const caminho = usePathname();
+  const { tema, escolher } = useTemaEscolhido();
   return (
     <>
-      <header className="sticky top-0 z-30 bg-[#0D5131] pt-[env(safe-area-inset-top)] text-[#F4F1E8] shadow-sm">
+      <header className="sticky top-0 z-30 bg-[#0D5131] pt-[env(safe-area-inset-top)] dark:bg-[#0A3A24] text-[#F4F1E8] shadow-sm">
         <div className="mx-auto flex h-14 w-full max-w-6xl items-center gap-4 px-4 md:px-6">
           <Link href="/" className="font-heading text-lg font-bold whitespace-nowrap">
             Painel <span className="hidden text-[#B9D532] italic min-[400px]:inline">@lourivaltpneto</span>
@@ -45,7 +47,8 @@ export function Cabecalho({ email, foto }: { email: string; foto: string | null 
               </Link>
             ))}
           </nav>
-          <div className="ml-auto">
+          <div className="ml-auto flex items-center gap-2">
+            <BotaoTema />
             <DropdownMenu>
               <DropdownMenuTrigger className="rounded-full outline-none focus-visible:ring-2 focus-visible:ring-[#B9D532]" aria-label="Menu da conta">
                 <Avatar className="size-9 border-2 border-[#B9D532]">
@@ -56,6 +59,15 @@ export function Cabecalho({ email, foto }: { email: string; foto: string | null 
               <DropdownMenuContent align="end" className="w-60">
                 <DropdownMenuGroup>
                   <DropdownMenuLabel className="truncate">{email}</DropdownMenuLabel>
+                </DropdownMenuGroup>
+                <DropdownMenuSeparator />
+                <DropdownMenuGroup>
+                  <DropdownMenuLabel>Aparência</DropdownMenuLabel>
+                  <DropdownMenuRadioGroup value={tema} onValueChange={(v) => escolher(String(v))}>
+                    <DropdownMenuRadioItem value="light"><Sun /> Claro</DropdownMenuRadioItem>
+                    <DropdownMenuRadioItem value="dark"><Moon /> Escuro</DropdownMenuRadioItem>
+                    <DropdownMenuRadioItem value="system"><Monitor /> Igual ao aparelho</DropdownMenuRadioItem>
+                  </DropdownMenuRadioGroup>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem render={<Link href="/perfil" />}>

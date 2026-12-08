@@ -203,6 +203,7 @@ ${legenda}`);
 }
 
 /** Posts aprovados de hoje que ainda não saíram, a partir da hora marcada (horário de Brasília). */
+const avisouPausa = new Set();
 export async function publicarDoDia(log = console.log) {
   const agora = new Date();
   const hoje = agora.toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });
@@ -211,6 +212,13 @@ export async function publicarDoDia(log = console.log) {
   const sql = banco();
   let datas;
   try {
+    // pausa pelo painel (autor ou assistente): nada sai automaticamente até retomar
+    const [cfg] = await sql`select valor from painel.config where chave = 'publicacao'`;
+    if (cfg?.valor?.pausada) {
+      const [espera] = await sql`select 1 from painel.posts where data = ${hoje} and status = 'aprovado' and instagram is null`;
+      if (espera && !avisouPausa.has(hoje)) { log(`publicação pausada (${cfg.valor.motivo || "sem motivo"}): o post aprovado de ${hoje} não sai.`); avisouPausa.add(hoje); }
+      return;
+    }
     datas = await sql`select data::text from painel.posts where data = ${hoje} and status = 'aprovado'
                       and (instagram is null or (instagram->>'estado' = 'publicando' and (instagram->>'desde')::timestamptz < now() - interval '30 minutes'))`;
   } finally { await sql.end(); }

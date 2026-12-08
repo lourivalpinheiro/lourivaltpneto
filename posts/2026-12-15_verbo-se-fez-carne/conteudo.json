@@ -1,17 +1,18 @@
 {
   "data": "2026-12-15",
-  "formato": "post",
   "slides": [
     {
       "tipo": "citacao",
+      "curva": "M-40 1120 C 260 1300, 700 960, 1120 1160",
+      "texto": "E o Verbo se fez carne e habitou entre nós, cheio de graça e de verdade.",
       "classe": "longa",
       "etiqueta": "Advento",
-      "texto": "E o Verbo se fez carne e habitou entre nós, cheio de graça e de verdade.",
-      "referencia": "João 1.14",
-      "curva": "M-40 1120 C 260 1300, 700 960, 1120 1160"
+      "referencia": "João 1.14"
     }
   ],
+  "formato": "post",
   "para_voce": {
+    "pastor": "Detalhes sobre como as duas naturezas de Cristo se relacionam, ou debates antigos sobre a pessoa de Cristo, são para conversar com o pastor.",
     "resumo": "João 1.14 chama Jesus de \"Verbo\", isto é, a Palavra de Deus, e diz que ele se fez carne: tornou-se um ser humano verdadeiro. A igreja crê que Jesus é ao mesmo tempo Deus e homem, numa só pessoa (o Breve Catecismo resume isso na pergunta 21). O post explica de forma simples por que isso foi necessário para a nossa salvação.",
     "perguntas": [
       {
@@ -26,10 +27,10 @@
         "pergunta": "O que é Advento?",
         "resposta": "São as semanas antes do Natal em que muitas igrejas se preparam para celebrar a vinda de Cristo."
       }
-    ],
-    "pastor": "Detalhes sobre como as duas naturezas de Cristo se relacionam, ou debates antigos sobre a pessoa de Cristo, são para conversar com o pastor."
+    ]
   },
   "verificar": [
     "João 1.14 (ARA): 'E o Verbo se fez carne e habitou entre nós, cheio de graça e de verdade.'"
-  ]
+  ],
+  "status": "rascunho"
 }

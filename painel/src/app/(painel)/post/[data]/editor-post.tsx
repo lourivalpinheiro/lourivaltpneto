@@ -33,7 +33,11 @@ export function EditorPost({ post }: { post: Detalhe }) {
   const [acao, setAcao] = useState("");
   const [legenda, setLegenda] = useState(post.legenda);
   const [instrucoes, setInstrucoes] = useState("");
-  const [conferidos, setConferidos] = useState<boolean[]>(post.verificar.map(() => false));
+  const chaveVerificar = post.verificar.join("\u241f");
+  const [conferidosDe, setConferidosDe] = useState({ chave: chaveVerificar, marcados: post.verificar.map(() => false) });
+  // texto novo com outra lista de citações: a conferência recomeça
+  const conferidos = conferidosDe.chave === chaveVerificar ? conferidosDe.marcados : post.verificar.map(() => false);
+  const setConferidos = (f: (a: boolean[]) => boolean[]) => setConferidosDe({ chave: chaveVerificar, marcados: f(conferidos) });
 
   const [cenas, setCenas] = useState<Cena[]>(post.cenas);
   const cenasMudaram = JSON.stringify(cenas) !== JSON.stringify(post.cenas);
@@ -48,8 +52,7 @@ export function EditorPost({ post }: { post: Detalhe }) {
     return () => clearInterval(id);
   }, [naFila.length, router]);
 
-  const tudoConferido = conferidos.every(Boolean);
-  const legendaMudou = legenda.trim() !== post.legenda.trim();
+    const legendaMudou = legenda.trim() !== post.legenda.trim();
   const temTexto = post.status !== "sem texto";
 
   function rodar(nome: string, fn: () => Promise<Resultado>) {
@@ -63,7 +66,16 @@ export function EditorPost({ post }: { post: Detalhe }) {
   }
 
   const pendencia = !temTexto ? "Gere o texto primeiro" : animacao && !post.video ? "Falta o vídeo" : naFila.length ? "Aguarde o pedido na fila"
-    : legendaMudou || cenasMudaram ? "Salve as mudanças antes" : !tudoConferido ? "Marque os itens conferidos" : "";
+    : legendaMudou || cenasMudaram ? "Salve as mudanças antes" : "";
+  const faltam = conferidos.filter((x) => !x).length;
+  // falta só conferir: o botão leva até a lista (antes ele só ficava cinza, e no celular a lista fica longe)
+  function irParaConferir() {
+    const el = document.getElementById("conferir");
+    el?.scrollIntoView({ behavior: "smooth", block: "start" });
+    el?.classList.add("ring-2", "ring-primary");
+    setTimeout(() => el?.classList.remove("ring-2", "ring-primary"), 2500);
+    toast.info(`Marque ${faltam === 1 ? "o item" : `os ${faltam} itens`} de "Conferir antes de aprovar" depois de abrir cada fonte.`);
+  }
   const botaoStatus = post.status === "aprovado" ? (
     <Button size="lg" variant="outline" className="w-full md:w-auto" disabled={ocupado} onClick={() => rodar("rascunho", () => voltarParaRascunho(post.data))}>
       {ocupado && acao === "rascunho" ? <LoaderCircle className="animate-spin" /> : <Undo2 />} Voltar para rascunho
@@ -74,10 +86,12 @@ export function EditorPost({ post }: { post: Detalhe }) {
       className="w-full md:w-auto"
       disabled={ocupado || !!pendencia || post.formato === "story"}
       title={pendencia}
-      onClick={() => rodar("aprovar", () => aprovar(post.data))}
+      variant={!pendencia && faltam ? "outline" : "default"}
+      onClick={() => (faltam ? irParaConferir() : rodar("aprovar", () => aprovar(post.data)))}
     >
       {ocupado && acao === "aprovar" ? <LoaderCircle className="animate-spin" /> : <Check />}
-      {pendencia ? `Aprovar · ${pendencia.toLowerCase()}` : "Aprovar"}
+      {pendencia ? `Aprovar · ${pendencia.toLowerCase()}`
+        : faltam ? `Conferir ${faltam === 1 ? "1 item" : `${faltam} itens`} para aprovar` : "Aprovar"}
     </Button>
   );
 
@@ -108,7 +122,7 @@ export function EditorPost({ post }: { post: Detalhe }) {
       </div>
 
       {naFila.map((t) => (
-        <div key={t.id} className="flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">
+        <div key={t.id} className="flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 dark:border-amber-900 dark:bg-amber-950/40 p-3 text-sm text-amber-950 dark:text-amber-100">
           {t.status === "rodando" ? <LoaderCircle className="mt-0.5 size-4 shrink-0 animate-spin" /> : <Clock className="mt-0.5 size-4 shrink-0" />}
           <p>
             <b>{NOME_TAREFA[t.tipo] ?? t.tipo}</b>: {t.status === "rodando" ? "seu computador está trabalhando nisso agora" : "na fila; seu computador faz assim que estiver ligado"}
@@ -273,7 +287,7 @@ export function EditorPost({ post }: { post: Detalhe }) {
             </Card>
           )}
 
-          <Card>
+          <Card id="conferir" className="scroll-mt-20 transition-shadow">
             <CardHeader>
               <CardTitle>Conferir antes de aprovar</CardTitle>
               <CardDescription>Abra cada fonte e compare palavra por palavra. Bíblia: Almeida Revista e Atualizada (ARA). Catecismos e Confissão: compare também com a edição usada na sua igreja, porque as traduções variam um pouco.</CardDescription>
