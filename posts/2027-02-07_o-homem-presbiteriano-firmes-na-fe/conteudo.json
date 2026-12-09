@@ -1,0 +1,35 @@
+{
+  "data": "2027-02-07",
+  "formato": "post",
+  "serie": "Calendário IPB",
+  "tema": "O homem presbiteriano: firmes na fé",
+  "base": "1Co 16.13-14; Ef 5.25",
+  "ocasiao_ipb": "1º domingo de fevereiro — Dia do Homem Presbiteriano",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-latest",
+  "verificar": [
+    "1 Coríntios 16.13-14 na Almeida Revista e Atualizada: 'Sede vigilantes, permanecei firmes na fé, portai-vos varonilmente, fortalecei-vos. Todos os vossos atos sejam feitos com amor.'"
+  ],
+  "para_voce": {
+    "resumo": "O post celebra o Dia do Homem Presbiteriano destacando o trabalho da UPH e o modelo bíblico de masculinidade. A masculinidade bíblica se define pela fidelidade a Deus e pelo amor sacrificial, tendo como modelo supremo a pessoa de Jesus Cristo.",
+    "perguntas": [
+      {
+        "pergunta": "O que a Bíblia quer dizer com 'portai-vos varonilmente'?",
+        "resposta": "Significa agir com maturidade espiritual e coragem moral diante das provações, sem covardia, sempre alinhado ao amor bíblico."
+      },
+      {
+        "pergunta": "O que é a UPH na Igreja Presbiteriana?",
+        "resposta": "É a União Presbiteriana de Homens, a sociedade interna que reúne os homens da igreja para oração, comunhão, estudo bíblico e serviço."
+      }
+    ],
+    "pastor": "Se perguntarem sobre papéis no casamento ou liderança no lar de forma conflituosa, diga que a Bíblia ensina submissão mútua e liderança sacrificial como a de Cristo, sugerindo uma conversa com o pastor para orientações pastorais sobre a família."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Dia do Homem Presbiteriano",
+      "texto": "Sede vigilantes, permanecei firmes na fé, portai-vos varonilmente, fortalecei-vos. Todos os vossos atos sejam feitos com amor.",
+      "referencia": "1 Coríntios 16.13-14"
+    }
+  ]
+}

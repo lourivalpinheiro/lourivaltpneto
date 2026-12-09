@@ -1,0 +1,35 @@
+{
+  "data": "2027-06-22",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Não te esqueças de nem um só de seus benefícios",
+  "base": "Sl 103.2-3",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-3.1-flash-lite",
+  "verificar": [
+    "Bendize, ó minha alma, ao Senhor, e não te esqueças de nem um só de seus benefícios. Ele é quem perdoa todas as tuas iniquidades e sara todas as tuas enfermidades. (Salmo 103.2-3)"
+  ],
+  "para_voce": {
+    "resumo": "O post reflete sobre a importância de não esquecer os benefícios de Deus, focando na gratidão. O ponto central é que o maior benefício é o perdão dos pecados alcançado pela cruz de Cristo.",
+    "perguntas": [
+      {
+        "pergunta": "Como posso ser grato quando estou passando por um momento difícil?",
+        "resposta": "A gratidão não depende de estarmos felizes, mas de reconhecer que Deus é bom mesmo em meio à dor, especialmente por ter nos perdoado através de Jesus."
+      },
+      {
+        "pergunta": "O que significa 'benefícios' nesse contexto?",
+        "resposta": "Significa tudo o que Deus faz por nós, desde o cuidado diário até o perdão dos nossos pecados, que é o presente mais importante."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre como interpretar sofrimentos específicos à luz dos 'benefícios' de Deus, é melhor dizer: 'Essa é uma questão profunda e prefiro conversar com o meu pastor para entender melhor como a Bíblia nos consola nessas horas'."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Bendize, ó minha alma, ao Senhor, e não te esqueças de nem um só de seus benefícios. Ele é quem perdoa todas as tuas iniquidades e sara todas as tuas enfermidades.",
+      "referencia": "Salmo 103.2-3"
+    }
+  ]
+}

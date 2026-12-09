@@ -1,0 +1,35 @@
+{
+  "data": "2027-12-28",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Eu sou a videira",
+  "base": "Jo 15.5",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-3.5-flash",
+  "verificar": [
+    "João 15.5 (ARA): \"Eu sou a videira, vós, os ramos. Quem permanece em mim, e eu nele, esse dá muito fruto; porque sem mim nada podeis fazer.\""
+  ],
+  "para_voce": {
+    "resumo": "Este post destaca a nossa dependência total de Jesus Cristo para ter vida espiritual e produzir frutos agradáveis a Deus. Usando a metáfora da videira e dos ramos, o texto lembra que a vida cristã deriva da união com o Salvador por meio da graça, e não do nosso próprio mérito ou força.",
+    "perguntas": [
+      {
+        "pergunta": "O que significa 'permanecer em Cristo' no dia a dia?",
+        "resposta": "Significa cultivar uma vida de comunhão contínua com Ele através da oração, da leitura da Bíblia, da obediência aos Seus mandamentos e do convívio com a igreja."
+      },
+      {
+        "pergunta": "Se sem Jesus nada podemos fazer, como pessoas que não creem fazem coisas boas?",
+        "resposta": "Elas fazem coisas boas no âmbito civil pela graça comum de Deus, mas ações de verdadeiro valor espiritual e que glorificam a Deus só acontecem quando estamos unidos a Cristo."
+      }
+    ],
+    "pastor": "Você pode incentivar a prática das disciplinas espirituais e a vida em comunidade; se o seguidor quiser aprofundar em temas como a união mística com Cristo ou a perseverança dos santos, é melhor sugerir uma conversa com o pastor."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da Semana",
+      "texto": "Eu sou a videira, vós, os ramos. Quem permanece em mim, e eu nele, esse dá muito fruto; porque sem mim nada podeis fazer.",
+      "referencia": "João 15.5"
+    }
+  ]
+}

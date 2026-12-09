@@ -1,0 +1,35 @@
+{
+  "data": "2027-09-07",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Confessar e crer",
+  "base": "Rm 10.9",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Romanos 10.9"
+  ],
+  "para_voce": {
+    "resumo": "O post apresenta o versículo de Romanos 10.9, destacando a centralidade de crer na ressurreição de Cristo e confessá-lo como Senhor. O objetivo é lembrar que a salvação é inteiramente obra de Deus, centrada na pessoa e na obra de Jesus.",
+    "perguntas": [
+      {
+        "pergunta": "O que significa exatamente confessar Jesus como Senhor?",
+        "resposta": "Significa reconhecer publicamente e de coração que Ele tem toda a autoridade sobre a nossa vida, submetendo-nos à sua Palavra."
+      },
+      {
+        "pergunta": "Crer que Deus o ressuscitou é o mesmo que apenas aceitar um fato histórico?",
+        "resposta": "Não apenas isso. A Bíblia nos mostra que essa crença transforma o coração e nos une a Cristo para a salvação."
+      }
+    ],
+    "pastor": "Caso surjam dúvidas mais profundas sobre a relação entre a soberania de Deus na salvação e a nossa resposta de fé, é melhor conversar com o meu pastor."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Se com a tua boca confessares a Jesus como Senhor e em teu coração creres que Deus o ressuscitou dentre os mortos, serás salvo.",
+      "referencia": "Romanos 10.9"
+    }
+  ]
+}

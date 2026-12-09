@@ -1,0 +1,35 @@
+{
+  "data": "2027-06-13",
+  "formato": "post",
+  "serie": "Quem é Deus? (BCW 4)",
+  "tema": "Deus é bom",
+  "base": "Sl 145.9",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "O Senhor é bom para com todos, e as suas compaixões estão sobre todas as suas obras. (Salmo 145.9)"
+  ],
+  "para_voce": {
+    "resumo": "O post destaca a bondade de Deus com base no Salmo 145.9, mostrando que Ele é compassivo com suas obras e que essa bondade se manifesta plenamente na obra de Cristo na cruz.",
+    "perguntas": [
+      {
+        "pergunta": "Se Deus é bom, por que existe tanto sofrimento no mundo?",
+        "resposta": "O sofrimento entrou no mundo por causa do pecado humano. Contudo, a bondade de Deus se revela em Cristo, que sofreu no nosso lugar para nos dar esperança eterna."
+      },
+      {
+        "pergunta": "Como posso experimentar a bondade de Deus no dia a dia?",
+        "resposta": "Olhando para as misericórdias diárias que Ele nos concede e lembrando do sacrifício de Jesus, que é a maior prova do amor dEle por nós."
+      }
+    ],
+    "pastor": "Se houver dúvidas profundas sobre o problema do mal e o sofrimento, vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Quem é Deus? · Breve Catecismo",
+      "texto": "O Senhor é bom para com todos, e as suas compaixões estão sobre todas as suas obras.",
+      "referencia": "Salmo 145.9"
+    }
+  ]
+}

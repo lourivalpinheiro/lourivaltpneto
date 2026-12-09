@@ -1,0 +1,88 @@
+{
+  "data": "2027-12-23",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "Natal: o único Redentor, Deus e homem",
+  "base": "BCW 21; Jo 1.14; Gl 4.4-5",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "O Verbo se fez carne e habitou entre nós",
+    "Vindo a plenitude dos tempos, Deus enviou seu Filho, nascido de mulher, nascido sob a lei, para resgatar os que estavam debaixo da lei, a fim de recebermos a adoção de filhos"
+  ],
+  "para_voce": {
+    "resumo": "O post explica a pergunta vinte e um do Breve Catecismo de Westminster, mostrando que Cristo é o único Redentor porque é verdadeiro Deus e verdadeiro homem. Isso garante tanto a eficácia do seu sacrifício quanto a sua capacidade de nos representar.",
+    "perguntas": [
+      {
+        "pergunta": "Por que Jesus precisava ser homem e Deus ao mesmo tempo?",
+        "resposta": "Porque como homem ele pôde obedecer à lei e morrer no nosso lugar, e como Deus ele pôde suportar a ira infinita de Deus contra o pecado e vencer a morte."
+      },
+      {
+        "pergunta": "Isso significa que outras religiões também têm salvadores?",
+        "resposta": "Não. A Bíblia e as nossas confissões ensinam com clareza que Jesus Cristo é o único Redentor, pois somente ele une perfeitamente a natureza divina e a humana para a nossa salvação."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre os detalhes metafísicos da união das duas naturezas em Cristo, diga que a Bíblia ensina que ele é uma só pessoa com duas naturezas e recomende conversar com o pastor para um estudo mais profundo."
+  },
+  "titulo": "Quem é o Redentor?",
+  "etiqueta": "Breve Catecismo de Westminster",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar quem pode nos salvar de verdade?",
+      "texto": "Quem pode salvar?",
+      "destaque": "salvar",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "O Breve Catecismo de Westminster nos lembra que o único Redentor dos escolhidos de Deus é o Senhor Jesus Cristo.",
+      "texto": "O único Redentor",
+      "destaque": "Redentor",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Sendo o Filho eterno de Deus, ele se tornou homem.",
+      "texto": "Deus e homem",
+      "destaque": "homem",
+      "visual": "estrela"
+    },
+    {
+      "narracao": "Como lemos em João capítulo um, versículo catorze, o Verbo se fez carne e habitou entre nós.",
+      "texto": "O Verbo se fez carne",
+      "destaque": "carne",
+      "visual": "versiculo",
+      "referencia": "João 1.14"
+    },
+    {
+      "narracao": "Isso aconteceu na plenitude dos tempos, conforme Gálatas capítulo quatro, versículos quatro e cinco.",
+      "texto": "Plenitude dos tempos",
+      "destaque": "tempo",
+      "visual": "versiculo",
+      "referencia": "Gálatas 4.4-5"
+    },
+    {
+      "narracao": "Ele nasceu de mulher e sob a lei para resgatar os que estavam debaixo da lei.",
+      "texto": "Para nos resgatar",
+      "destaque": "resgatar",
+      "visual": "correntes"
+    },
+    {
+      "narracao": "Ele precisava ser verdadeiro Deus para suportar a ira de Deus contra o pecado.",
+      "texto": "Verdadeiro Deus",
+      "destaque": "Deus",
+      "visual": "luz"
+    },
+    {
+      "narracao": "E precisava ser verdadeiro homem para obedecer perfeitamente e morrer em nosso lugar.",
+      "texto": "Verdadeiro homem",
+      "destaque": "homem",
+      "visual": "pessoa"
+    },
+    {
+      "narracao": "Neste Natal, olhe para Jesus, o único que une o céu e a terra para a nossa salvação.",
+      "texto": "Cristo é a nossa paz",
+      "destaque": "paz",
+      "visual": "igreja"
+    }
+  ]
+}

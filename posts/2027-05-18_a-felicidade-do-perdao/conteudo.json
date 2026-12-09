@@ -1,0 +1,35 @@
+{
+  "data": "2027-05-18",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "A felicidade do perdão",
+  "base": "Sl 32.1",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Salmos 32.1"
+  ],
+  "para_voce": {
+    "resumo": "O post apresenta o Salmo 32.1 para destacar a felicidade e o alívio que o perdão de Deus traz. Mostra que esconder o pecado traz desgaste, mas que em Cristo temos o perdão completo e a verdadeira paz.",
+    "perguntas": [
+      {
+        "pergunta": "Como posso ter essa certeza do perdão?",
+        "resposta": "Confessando os nossos pecados a Deus e descansando na obra perfeita de Jesus Cristo na cruz por nós."
+      },
+      {
+        "pergunta": "Por que o pecado nos traz tanto peso?",
+        "resposta": "Porque fomos criados para comunhão com Deus, e o afastamento dEle gera culpa e angústia na alma."
+      }
+    ],
+    "pastor": "O autor pode falar sobre a alegria do perdão e a obra de Cristo; se surgir dúvida sobre a doutrina da justificação ou o arrependimento, é melhor conversar com o pastor."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Bem-aventurado aquele cuja transgressão é perdoada, e cujo pecado é coberto.",
+      "referencia": "Salmos 32.1"
+    }
+  ]
+}

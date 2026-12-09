@@ -1,0 +1,35 @@
+{
+  "data": "2027-03-09",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Ajuda-me na minha falta de fé",
+  "base": "Mc 9.24",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Ajuda-me na minha falta de fé! - Marcos 9.24"
+  ],
+  "para_voce": {
+    "resumo": "O post mostra que a fé cristã não se apoia na nossa força, mas na misericórdia de Cristo, que atende até mesmo a fé frágil e cheia de dúvidas de um coração sincero.",
+    "perguntas": [
+      {
+        "pergunta": "O que fazer quando sinto que minha fé está muito fraca?",
+        "resposta": "Você pode fazer exatamente como o pai do texto bíblico: ser honesto diante de Deus e pedir que Ele ajude a sua fraqueza."
+      },
+      {
+        "pergunta": "Deus rejeita quem tem dúvidas?",
+        "resposta": "Não. Jesus acolheu aquele pai com compaixão e paciência, mostrando que Ele lida com a nossa fragilidade com graça."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre como medir o tamanho da fé ou se pode perder a salvação por causa de dúvidas, o autor pode responder com simplicidade e, se houver persistência na angústia espiritual, sugerir conversar com o pastor."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Ajuda-me na minha falta de fé!",
+      "referencia": "Marcos 9.24"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "data": "2027-07-27",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Paz com Deus pela fé",
+  "base": "Rm 5.1",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Justificados, pois, mediante a fé, temos paz com Deus por meio de nosso Senhor Jesus Cristo (Romanos 5.1)"
+  ],
+  "para_voce": {
+    "resumo": "O post apresenta o versículo de Romanos 5.1 para mostrar que a paz com Deus não vem de méritos humanos, mas é uma obra completa de Cristo recebida pela fé. O autor destaca o alívio que essa verdade traz para a vida diária do crente.",
+    "perguntas": [
+      {
+        "pergunta": "Como posso ter essa paz se sinto que continuo errando?",
+        "resposta": "A paz com Deus não se baseia na nossa perfeição diária, mas na obra perfeita de Cristo na cruz. Quando falhamos, lembramos que nossa justificação é firme Nele."
+      },
+      {
+        "pergunta": "Ter paz com Deus significa que não terei mais problemas na vida?",
+        "resposta": "Não. A paz de que a Bíblia fala aqui é a remoção da inimizade entre nós e Deus. Problemas ainda existirão, mas agora temos a certeza do cuidado Dele."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre a diferença entre a paz que excede todo o entendimento e a justificação que traz paz posicional com Deus, explicarei brevemente e, se necessário, direi vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Justificados, pois, mediante a fé, temos paz com Deus por meio de nosso Senhor Jesus Cristo.",
+      "referencia": "Romanos 5.1"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "data": "2027-10-19",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Pela graça sois salvos, mediante a fé",
+  "base": "Ef 2.8-9",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Efésios 2.8-9"
+  ],
+  "para_voce": {
+    "resumo": "O post destaca que a salvação é inteiramente pela graça de Deus, mediante a fé, e não por obras humanas, apontando para a suficiência da obra de Cristo.",
+    "perguntas": [
+      {
+        "pergunta": "Se a salvação não vem das obras, quer dizer que podemos viver de qualquer maneira?",
+        "resposta": "De jeito nenhum. A Bíblia nos ensina que fomos criados em Cristo Jesus para boas obras, as quais Deus preparou para que andássemos nelas. As boas obras são fruto da salvação, e não a causa."
+      },
+      {
+        "pergunta": "Como posso ter certeza de que tenho essa fé?",
+        "resposta": "A verdadeira fé sempre olha para fora de si mesma e descansa inteiramente em Jesus Cristo e na Sua obra na cruz, produzindo um coração quebrantado e grato."
+      }
+    ],
+    "pastor": "Se o assunto entrar em debates complexos sobre a ordem da salvação ou predestinação detalhada, é melhor dizer: vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Porque pela graça sois salvos, mediante a fé; e isto não vem de vós, é dom de Deus; não vem das obras, para que ninguém se glorie.",
+      "referencia": "Efésios 2.8-9"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "data": "2027-06-10",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "Benefícios na vida, na morte e na ressurreição",
+  "base": "BCW 36-38; Rm 5.1-5; Fp 1.23; 1Ts 4.17",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Justificados, pois, mediante a fé, temos paz com Deus."
+  ],
+  "para_voce": {
+    "resumo": "Este post explica os benefícios que os crentes recebem de Cristo nesta vida, na morte e na ressurreição, conforme o Breve Catecismo de Westminster. A ideia central é mostrar que a obra de Cristo abrange toda a nossa existência, trazendo paz agora e esperança eterna.",
+    "perguntas": [
+      {
+        "pergunta": "Se a alma vai para a glória na morte, para que serve a ressurreição do corpo?",
+        "resposta": "A Bíblia ensina que o ser humano é completo com corpo e alma. A ressurreição no último dia garante que seremos inteiramente restaurados para viver na nova criação."
+      },
+      {
+        "pergunta": "Como posso ter certeza de que tenho paz com Deus?",
+        "resposta": "A nossa certeza vem da obra perfeita de Cristo na cruz e da promessa da Palavra de Deus, recebida pela fé, e não dos nossos méritos."
+      }
+    ],
+    "pastor": "Caso alguém pergunte sobre o estado intermediário da alma com muitos detalhes escatológicos complexos, oriente a conversar com o pastor."
+  },
+  "titulo": "Benefícios da salvação",
+  "etiqueta": "Breve Catecismo · Vida e Morte",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar no que a salvação em Cristo muda na nossa vida agora e depois?",
+      "texto": "O que a salvação muda?",
+      "destaque": "salvação muda",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "O Breve Catecismo de Westminster nos lembra que os crentes recebem bênçãos grandiosas.",
+      "texto": "Bênçãos grandiosas",
+      "destaque": "Bênçãos",
+      "visual": "biblia"
+    },
+    {
+      "narracao": "Já nesta vida, nós recebemos a justificativa, a adoção e a santificação.",
+      "texto": "Nesta vida",
+      "destaque": "Nesta vida",
+      "visual": "caminho"
+    },
+    {
+      "narracao": "Como lemos em Romanos, capítulo cinco, versículo primeiro: Justificados, pois, mediante a fé, temos paz com Deus.",
+      "texto": "Temos paz com Deus",
+      "destaque": "paz com Deus",
+      "visual": "versiculo",
+      "referencia": "Romanos 5.1"
+    },
+    {
+      "narracao": "Isso significa que a culpa foi tirada pela obra de Jesus Cristo na cruz.",
+      "texto": "Culpa tirada na cruz",
+      "destaque": "cruz",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Entretanto, os benefícios não param no fim da nossa vida terrena.",
+      "texto": "Além desta vida",
+      "destaque": "Além",
+      "visual": "luz"
+    },
+    {
+      "narracao": "Na hora da morte, a alma é aperfeiçoada em santidade e entra imediatamente na glória.",
+      "texto": "Alma na glória",
+      "destaque": "glória",
+      "visual": "pessoa"
+    },
+    {
+      "narracao": "E, no último dia, os corpos serão ressuscitados e resplandecerão.",
+      "texto": "Corpos ressuscitados",
+      "destaque": "ressuscitados",
+      "visual": "tumulo_vazio"
+    },
+    {
+      "narracao": "Por isso, podemos viver alegres na esperança, sabendo que o Senhor cuida de nós de ponta a ponta.",
+      "texto": "Cuidado completo",
+      "destaque": "Cuidado",
+      "visual": "coracao"
+    }
+  ]
+}

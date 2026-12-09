@@ -1,0 +1,35 @@
+{
+  "data": "2027-07-04",
+  "formato": "post",
+  "serie": "Calendário IPB",
+  "tema": "Lembrai-vos dos vossos guias",
+  "base": "Hb 13.7; 1Tm 5.17",
+  "ocasiao_ipb": "Julho — Mês dos Pastores Jubilados e Viúvas de Pastores",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Hebreus 13.7"
+  ],
+  "para_voce": {
+    "resumo": "O post destaca o Mês dos Pastores Jubilados e Viúvas de Pastores da Igreja Presbiteriana do Brasil, incentivando a gratidão e o cuidado por aqueles que já se aposentaram do pastorado ativo, tendo Cristo como o Supremo Pastor.",
+    "perguntas": [
+      {
+        "pergunta": "Por que a igreja tem um mês específico para lembrar dos pastores jubilados?",
+        "resposta": "Porque é uma forma de honrar e demonstrar gratidão a homens que dedicaram a vida inteira ao serviço do evangelho e ao cuidado do rebanho."
+      },
+      {
+        "pergunta": "Como podemos ajudar os pastores jubilados?",
+        "resposta": "Podemos orar por eles e por suas famílias, além de apoiar os projetos da igreja voltados para o cuidado com os servos que já se aposentaram."
+      }
+    ],
+    "pastor": "O autor pode falar sobre gratidão aos líderes e oração; detalhes específicos de assistência denominacional ou financeira exigem conversa com o pastor."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Mês dos Pastores Jubilados",
+      "texto": "Lembrai-vos dos vossos guias, os quais vos falaram a palavra de Deus; e, atentando para a sua maneira de viver, imitai a fé que tiveram.",
+      "referencia": "Hebreus 13.7"
+    }
+  ]
+}

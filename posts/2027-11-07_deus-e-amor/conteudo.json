@@ -1,0 +1,35 @@
+{
+  "data": "2027-11-07",
+  "formato": "post",
+  "serie": "Quem é Deus? (BCW 4)",
+  "tema": "Deus é amor",
+  "base": "1Jo 4.9-10",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Nisto consiste o amor: não em que nós tenhamos amado a Deus, mas em que ele nos amou e enviou seu Filho como propiciação pelos nossos pecados. - 1 João 4.10"
+  ],
+  "para_voce": {
+    "resumo": "O post destaca que o amor de Deus não é uma reação ao nosso bom comportamento, mas uma iniciativa graciosa dEle, revelada no sacrifício de Jesus Cristo.",
+    "perguntas": [
+      {
+        "pergunta": "Se Deus é amor, por que existe tanto sofrimento no mundo?",
+        "resposta": "O sofrimento entrou no mundo por causa do pecado humano. Contudo, a maior prova do amor de Deus não é a ausência de dor, mas a cruz de Cristo, onde Ele mesmo sofreu para nos salvar."
+      },
+      {
+        "pergunta": "Como posso saber se sou amado por Deus?",
+        "resposta": "A Bíblia aponta para a cruz. Jesus deu a vida pelos pecadores, e essa é a prova definitiva do amor de Deus por nós."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre detalhes profundos da propiciação ou da ira de Deus, é melhor dizer 'vou conversar com o meu pastor sobre isso'."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Quem é Deus?",
+      "texto": "Nisto consiste o amor: não em que nós tenhamos amado a Deus, mas em que ele nos amou e enviou seu Filho como propiciação pelos nossos pecados.",
+      "referencia": "1 João 4.10"
+    }
+  ]
+}

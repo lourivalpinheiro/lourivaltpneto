@@ -1,0 +1,35 @@
+{
+  "data": "2027-09-21",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Não vos conformeis com este século",
+  "base": "Rm 12.2",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Romanos 12.2"
+  ],
+  "para_voce": {
+    "resumo": "O post traz o texto de Romanos 12.2 para lembrar que o cristão não deve imitar os padrões deste século, mas ser transformado pela renovação da mente em Cristo. A ideia central é que a verdadeira transformação vem de Deus e nos afasta dos valores passageiros do mundo.",
+    "perguntas": [
+      {
+        "pergunta": "O que significa não se conformar com este século?",
+        "resposta": "Significa não deixar que os valores, as modas e a mentalidade deste mundo sem Deus moldem a nossa maneira de viver e de pensar."
+      },
+      {
+        "pergunta": "Como acontece essa renovação da mente?",
+        "resposta": "É uma obra que Deus realiza em nós através do Seu Espírito Santo, usando a Palavra para transformar o nosso interior dia após dia."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre o limite exato entre participar da cultura e se conformar com o século, vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "E não vos conformeis com este século, mas transformai-vos pela renovação da vossa mente, para que abraceis a boa, agradável e perfeita vontade de Deus.",
+      "referencia": "Romanos 12.2"
+    }
+  ]
+}

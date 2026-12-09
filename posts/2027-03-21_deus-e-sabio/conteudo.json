@@ -1,0 +1,35 @@
+{
+  "data": "2027-03-21",
+  "formato": "post",
+  "serie": "Quem é Deus? (BCW 4)",
+  "tema": "Deus é sábio",
+  "base": "Rm 11.33",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Romanos 11.33"
+  ],
+  "para_voce": {
+    "resumo": "O post destaca a sabedoria insondável de Deus com base em Romanos 11.33 e na doutrina do Breve Catecismo, mostrando que podemos descansar no governo de Cristo mesmo sem entender todas as circunstâncias.",
+    "perguntas": [
+      {
+        "pergunta": "Se Deus é tão sábio, por que coisas difíceis acontecem?",
+        "resposta": "A Bíblia nos ensina que a sabedoria de Deus é profunda e nem sempre conseguimos entender os seus propósitos, mas podemos confiar que Ele é bom e age para o nosso bem e para a glória dEle."
+      },
+      {
+        "pergunta": "Onde entra Jesus nisso?",
+        "resposta": "Jesus é a sabedoria de Deus encarnada, e na cruz Ele garantiu a nossa salvação de um modo que a nossa mente humana jamais poderia imaginar."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre o livre-arbítrio versus a soberania e sabedoria de Deus em detalhes complexos, diga: vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Breve Catecismo · Pergunta 4",
+      "texto": "Ó profundidade das riquezas, tanto da sabedoria como da ciência de Deus! Quão insondáveis são os seus juízos, e quão inescrutáveis, os seus caminhos!",
+      "referencia": "Romanos 11.33"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "data": "2027-05-11",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "O Senhor é a minha luz e a minha salvação",
+  "base": "Sl 27.1",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "O Senhor é a minha luz e a minha salvação; de quem terei medo? O Senhor é a fortaleza da minha vida; a quem temerei? (Salmo 27.1)"
+  ],
+  "para_voce": {
+    "resumo": "O post traz o versículo do Salmo 27.1 para lembrar os irmãos de que a nossa segurança e coragem vêm exclusivamente do Senhor. Em Cristo, que é a nossa luz e salvação, não precisamos ser dominados pelo medo.",
+    "perguntas": [
+      {
+        "pergunta": "Como posso não ter medo diante dos problemas reais da vida?",
+        "resposta": "O medo é natural, mas a Bíblia nos chama a olhar para o Senhor. A nossa coragem não vem da ausência de problemas, mas da certeza de que Deus é a nossa fortaleza e já nos salvou em Cristo."
+      },
+      {
+        "pergunta": "De que maneira Cristo se relaciona com este versículo?",
+        "resposta": "Jesus é a luz do mundo que nos tira das trevas e o Salvador que nos reconciliou com Deus, garantindo que nenhuma circunstância pode nos separar do amor dEle."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre como discernir a vontade de Deus em meio a grandes temores ou decisões difíceis, é melhor dizer: vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "O Senhor é a minha luz e a minha salvação; de quem terei medo? O Senhor é a fortaleza da minha vida; a quem temerei?",
+      "referencia": "Salmo 27.1"
+    }
+  ]
+}

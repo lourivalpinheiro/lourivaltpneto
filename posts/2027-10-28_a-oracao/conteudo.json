@@ -1,0 +1,86 @@
+{
+  "data": "2027-10-28",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "A oração",
+  "base": "BCW 98-99; Fp 4.6; 1Jo 5.14",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "E não estiveis anciosos de coisa alguma; em tudo, porém, sejam conhecidas diante de Deus as vossas petições, pela oração e pela súplica, com ações de graças."
+  ],
+  "para_voce": {
+    "resumo": "O post explica que a oração cristã não é baseada em méritos próprios ou em pedidos egoístas, mas é feita em nome de Cristo e segundo a vontade de Deus. O objetivo é mostrar a dependência de Cristo até mesmo na hora de orar.",
+    "perguntas": [
+      {
+        "pergunta": "Como saber se estou pedindo algo segundo a vontade de Deus?",
+        "resposta": "Podemos conhecer a vontade de Deus estudando as Escrituras, pois ela nos revela o caráter e os propósitos dele para as nossas vidas."
+      },
+      {
+        "pergunta": "Por que oramos em nome de Jesus?",
+        "resposta": "Porque só temos acesso ao Pai através da mediação e dos méritos de Cristo, que pagou pelos nossos pecados na cruz."
+      }
+    ],
+    "pastor": "Se houver dúvidas mais profundas sobre a eficácia da oração e a soberania de Deus, é melhor conversar com o meu pastor sobre isso."
+  },
+  "titulo": "Como devemos orar",
+  "etiqueta": "Breve Catecismo de Westminster",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar sobre como deve ser a nossa conversa com Deus na oração?",
+      "texto": "Como devemos orar?",
+      "destaque": "Como devemos",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "O Breve Catecismo nos lembra que nem toda oração é aceita por Deus de qualquer maneira.",
+      "texto": "Buscando a Deus",
+      "destaque": "Buscando",
+      "visual": "biblia"
+    },
+    {
+      "narracao": "Não podemos simplesmente falar com Ele baseados nos nossos próprios méritos ou sentimentos passageiros.",
+      "texto": "Nossos méritos não",
+      "destaque": "não",
+      "visual": "balanca"
+    },
+    {
+      "narracao": "A única base segura para nos aproximarmos do Criador é a obra perfeita de Jesus Cristo.",
+      "texto": "Por meio de Cristo",
+      "destaque": "Cristo",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "É por causa do sacrifício dele na cruz que temos livre acesso ao Pai celestial.",
+      "texto": "Livre acesso",
+      "destaque": "acesso",
+      "visual": "luz"
+    },
+    {
+      "narracao": "Além disso, precisamos pedir apenas o que está de acordo com a vontade revelada de Deus.",
+      "texto": "Segundo a vontade de Deus",
+      "destaque": "vontade de Deus",
+      "visual": "tabuas"
+    },
+    {
+      "narracao": "A Bíblia nos ensina em Primeira João, capítulo cinco, versículo catorze, sobre essa confiança que temos nele.",
+      "texto": "Confiança em Deus",
+      "destaque": "Confiança",
+      "visual": "versiculo",
+      "referencia": "1 João 5.14"
+    },
+    {
+      "narracao": "Isso significa que podemos apresentar nossos pedidos com temor, mas também com muita alegria e dependência.",
+      "texto": "Com gratidão",
+      "destaque": "gratidão",
+      "visual": "coracao"
+    },
+    {
+      "narracao": "Que você possa buscar ao Senhor em oração hoje, confiando inteiramente na intercessão do nosso Salvador.",
+      "texto": "Ore hoje",
+      "destaque": "Ore",
+      "visual": "caminho"
+    }
+  ]
+}

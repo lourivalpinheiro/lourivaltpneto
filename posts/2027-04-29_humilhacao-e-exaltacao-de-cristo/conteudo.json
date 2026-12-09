@@ -1,0 +1,92 @@
+{
+  "data": "2027-04-29",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "Humilhação e exaltação de Cristo",
+  "base": "BCW 27-28; Fp 2.6-11",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Filipenses 2.9"
+  ],
+  "para_voce": {
+    "resumo": "Este post explica de forma muito simples as doutrinas da humilhação e da exaltação de Cristo, baseando-se nas perguntas vinte e sete e vinte e oito do Breve Catecismo. Mostramos que a descida de Cristo à humilhação culminou na cruz e que sua exaltação começa na ressurreição e vai até o seu retorno, tudo fundamentado em Filipenses.",
+    "perguntas": [
+      {
+        "pergunta": "O que significa dizer que Cristo desceu aos infernos na humilhação?",
+        "resposta": "Para o Catecismo, isso significa que Ele sofreu dores terríveis em sua alma e experimentou o peso da separação por causa do nosso pecado, além de passar pela morte e sepultura."
+      },
+      {
+        "pergunta": "Como Cristo nos afeta hoje na sua exaltação?",
+        "resposta": "Ele reina sobre todas as coisas e intercede por nós no céu, garantindo que nenhum dos seus filhos se perca."
+      }
+    ],
+    "pastor": "Se alguém perguntar detalhes complexos sobre a descida ao hades ou sobre o juízo final, explique o essencial do Catecismo e diga: vou conversar com o meu pastor sobre isso para te responder melhor."
+  },
+  "titulo": "A descida e a subida de Cristo",
+  "etiqueta": "Breve Catecismo · Jesus Cristo",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar em como Jesus foi de um extremo ao outro por amor a nós?",
+      "texto": "O caminho de Cristo",
+      "destaque": "caminho",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "A Bíblia nos mostra que a vida de nosso Senhor teve duas grandes fases: a humilhação e a exaltação.",
+      "texto": "Humilhação e exaltação",
+      "destaque": "exaltação",
+      "visual": "caminho"
+    },
+    {
+      "narracao": "A humilhação começou quando Ele deixou a sua glória e nasceu em condição humilde, sujeito às dores deste mundo.",
+      "texto": "Nascido em humilhação",
+      "destaque": "humilhação",
+      "visual": "estrela"
+    },
+    {
+      "narracao": "Isso foi até a morte de cruz, suportando a ira de Deus que nós merecíamos por causa dos nossos pecados.",
+      "texto": "A cruz e a dor",
+      "destaque": "cruz",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Ele também passou pelo sofrimento e pelo sepulcro, experimentando a realidade da morte humana.",
+      "texto": "Sua alma e sepultura",
+      "destaque": "sepultura",
+      "visual": "tumulo_vazio"
+    },
+    {
+      "narracao": "Mas a história não terminou no túmulo frio, porque Deus o ressuscitou vitorioso ao terceiro dia.",
+      "texto": "Ressurreição gloriosa",
+      "destaque": "ressuscitou",
+      "visual": "luz"
+    },
+    {
+      "narracao": "O Breve Catecismo nos lembra que a exaltação de Cristo inclui a sua subida aos céus para interceder por nós.",
+      "texto": "Assentado à direita",
+      "destaque": "céus",
+      "visual": "trono"
+    },
+    {
+      "narracao": "Como diz em Filipenses, capítulo dois: Deus o soberanamente exaltou e lhe deu o nome que está acima de todo nome.",
+      "texto": "Acima de todo nome",
+      "destaque": "todo nome",
+      "visual": "versiculo",
+      "referencia": "Filipenses 2.9"
+    },
+    {
+      "narracao": "Jesus desceu até a poeira para nos resgatar e agora reina soberano sobre todas as coisas.",
+      "texto": "Ele reina hoje",
+      "destaque": "reina",
+      "visual": "coroa"
+    },
+    {
+      "narracao": "Que a nossa vida reflita a gratidão por esse Salvador que foi humilhado e agora reina para sempre.",
+      "texto": "Viva para a sua glória",
+      "destaque": "sua glória",
+      "visual": "pessoa"
+    }
+  ]
+}

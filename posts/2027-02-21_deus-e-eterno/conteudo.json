@@ -1,0 +1,39 @@
+{
+  "data": "2027-02-21",
+  "formato": "post",
+  "serie": "Quem é Deus? (BCW 4)",
+  "tema": "Deus é eterno",
+  "base": "Sl 90.2",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Salmo 90.2"
+  ],
+  "para_voce": {
+    "resumo": "O post apresenta a eternidade de Deus com base no Salmo 90.2, mostrando que Ele é soberano sobre o tempo e nossa única segurança. Cristo é apresentado como Aquele que se fez homem para nos dar a vida eterna.",
+    "perguntas": [
+      {
+        "pergunta": "Se Deus é eterno, por que Ele se importa com a nossa vida passageira?",
+        "resposta": "Porque, pela graça em Cristo, Ele nos adotou como filhos. A eternidade dEle é a garantia de que o seu amor por nós nunca tem fim."
+      },
+      {
+        "pergunta": "Como a eternidade de Deus nos ajuda no dia a dia?",
+        "resposta": "Ela nos dá descanso, pois sabemos que os problemas passageiros desta vida estão sob o controle de um Deus que nunca muda."
+      },
+      {
+        "pergunta": "O que significa dizer que Deus é de eternidade a eternidade?",
+        "resposta": "Significa que Ele não teve começo e jamais terá fim; Ele sempre existiu e sempre existirá."
+      }
+    ],
+    "pastor": "O autor pode explicar tranquilamente que Deus não tem começo nem fim com base no texto bíblico; se houver dúvidas filosóficas profundas sobre o conceito de tempo na eternidade, é melhor sugerir uma conversa com o pastor."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Quem é Deus?",
+      "texto": "Antes que os montes nascessem e se formassem a terra e o mundo, de eternidade a eternidade, tu és Deus.",
+      "referencia": "Salmo 90.2"
+    }
+  ]
+}

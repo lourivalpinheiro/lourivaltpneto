@@ -1,0 +1,87 @@
+{
+  "data": "2027-12-02",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "Seja feita a tua vontade; o pão de cada dia",
+  "base": "BCW 103-104; Mt 6.10-11; Pv 30.8",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Provérbios 30.8"
+  ],
+  "para_voce": {
+    "resumo": "Este post explica as petições sobre a vontade de Deus e o pão de cada dia com base no Breve Catecismo. Mostra que a submissão à vontade divina e a busca pelo sustento diário caminham juntas na vida de quem confia em Cristo.",
+    "perguntas": [
+      {
+        "pergunta": "Pedir o pão de cada dia significa que não devemos trabalhar?",
+        "resposta": "De forma alguma. O trabalho é o meio ordinário que Deus usa para nos sustentar, mas o pedido nos lembra que o sucesso e o alimento vêm dele, e não apenas do nosso esforço."
+      },
+      {
+        "pergunta": "Como alinhar minha vontade à vontade de Deus na prática?",
+        "resposta": "Isso acontece pela leitura da Bíblia e pela oração, pedindo que o Espírito Santo transforme nossos desejos para que tenhamos prazer naquilo que agrada ao Senhor."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre o determinismo ou como conciliar a soberania de Deus com a responsabilidade humana, direi para conversar com o meu pastor."
+  },
+  "titulo": "O pão de cada dia",
+  "etiqueta": "Breve Catecismo · Oração do Senhor",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar no que significa pedir que seja feita a vontade de Deus?",
+      "texto": "Seja feita a tua vontade",
+      "destaque": "tua vontade",
+      "visual": "pergunta",
+      "referencia": ""
+    },
+    {
+      "narracao": "O Breve Catecismo de Westminster nos lembra que pedimos ajuda para nos dispor e obedecer a Deus em tudo.",
+      "texto": "Obedecer a Deus em tudo",
+      "destaque": "obedecer",
+      "visual": "tabuas",
+      "referencia": ""
+    },
+    {
+      "narracao": "Isso vai muito além de aceitar as circunstâncias. É desejar que a vontade dele reine na nossa vida.",
+      "texto": "Que a vontade dele reine",
+      "destaque": "reine",
+      "visual": "trono",
+      "referencia": ""
+    },
+    {
+      "narracao": "E logo depois pedimos o pão de cada dia, reconhecendo que dependemos dele para absolutamente tudo.",
+      "texto": "O pão de cada dia",
+      "destaque": "pão",
+      "visual": "criacao",
+      "referencia": ""
+    },
+    {
+      "narracao": "Como dizia o livro de Provérbios, capítulo trinta, versículo oito: dá-me apenas o pão necessário para o meu sustento.",
+      "texto": "O sustento necessário",
+      "destaque": "sustento",
+      "visual": "versiculo",
+      "referencia": "Provérbios 30.8"
+    },
+    {
+      "narracao": "Pedimos as coisas necessárias desta vida, confiando que o nosso Pai celestial cuida de nós com generosidade.",
+      "texto": "Deus cuida de nós",
+      "destaque": "cuida",
+      "visual": "ovelha",
+      "referencia": ""
+    },
+    {
+      "narracao": "Tudo isso só é possível porque Jesus Cristo entregou a sua própria vida para nos reconciliar com o Pai.",
+      "texto": "Cristo nos reconciliou",
+      "destaque": "Cristo",
+      "visual": "cruz",
+      "referencia": ""
+    },
+    {
+      "narracao": "Por causa dele, podemos confiar no cuidado de Deus hoje e sempre, descansando na sua santa vontade.",
+      "texto": "Descansar na vontade de Deus",
+      "destaque": "descansar",
+      "visual": "caminho",
+      "referencia": ""
+    }
+  ]
+}

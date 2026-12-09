@@ -1,0 +1,76 @@
+{
+  "data": "2027-12-17",
+  "formato": "carrossel",
+  "serie": "Calendário IPB",
+  "tema": "Orem pelo seu pastor",
+  "base": "Jr 3.15; Ef 4.11-12; Hb 13.17",
+  "ocasiao_ipb": "17/12 — Dia do Pastor Presbiteriano",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Efésios 4.11 (ARA)",
+    "Jeremias 3.15 (ARA)",
+    "Hebreus 13.17 (ARA)",
+    "João 10.11 (ARA)"
+  ],
+  "para_voce": {
+    "resumo": "O post destaca a importância de orar pelos pastores, lembrando que eles são presentes de Cristo para a igreja e que exercem um cuidado espiritual solene. A centralidade está em mostrar que todo pastor terreno serve sob a autoridade do Supremo Pastor, Jesus Cristo.",
+    "perguntas": [
+      {
+        "pergunta": "Por que devemos orar tanto pelos pastores se eles já foram chamados por Deus?",
+        "resposta": "Porque eles enfrentam grandes desafios espirituais e cansaço físico, e a intercessão da igreja é o meio que Deus usa para sustentá-los no ministério."
+      },
+      {
+        "pergunta": "O que fazer quando não concordamos com alguma decisão do pastor?",
+        "resposta": "Devemos buscar o diálogo com mansidão e respeito, lembrando que eles servem com o desejo de agradar a Deus e cuidar da comunidade."
+      }
+    ],
+    "pastor": "Se houver dúvidas sobre a submissão e a estrutura de governo da igreja local, vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "capa",
+      "etiqueta": "Dia do Pastor Presbiteriano",
+      "titulo": "Orem pelo seu *pastor*",
+      "subtitulo": "Uma reflexão sobre o cuidado espiritual e a graça de Deus para com a Sua igreja."
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "Cuidado",
+      "titulo": "Um presente de *Cristo*",
+      "corpo": "A Bíblia nos ensina que o Senhor mesmo concede líderes para o sustento e o crescimento espiritual do rebanho, servindo com dedicação.",
+      "versiculo": "E ele mesmo concedeu uns para apóstolos, outros para profetas, outros para evangelistas e outros para pastores e mestres.",
+      "referencia": "Efésios 4.11"
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "Despensa",
+      "titulo": "Alimento segundo o coração de *Deus*",
+      "corpo": "O trabalho pastoral exige dedicação constante ao estudo das Escrituras, buscando sempre a edificação e a verdade para a igreja.",
+      "versiculo": "Dar-vos-ei pastores segundo o meu coração, que vos apascentem com conhecimento e com inteligência.",
+      "referencia": "Jeremias 3.15"
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "Responsabilidade",
+      "titulo": "Prestação de *contas*",
+      "corpo": "Aqueles que lideram velam pelas nossas almas com grande seriedade, pois haverão de prestar contas ao Senhor por este cuidado.",
+      "versiculo": "Obedecei aos vossos guias e sede submissos para com eles; pois velam por vossa alma, como quem deve prestar contas.",
+      "referencia": "Hebreus 13.17"
+    },
+    {
+      "tipo": "citacao",
+      "tema": "claro",
+      "etiqueta": "Cristocêntrico",
+      "titulo": "O Bom Pastor",
+      "texto": "Todo pastor humano aponta para Jesus Cristo, o Supremo Pastor que deu a sua vida pelas ovelhas e que sustenta a sua igreja com amor eterno.",
+      "referencia": "João 10.11"
+    },
+    {
+      "tipo": "final",
+      "titulo": "Interceda por *eles*",
+      "corpo": "Que possamos lembrar sempre em nossas orações daqueles que trabalham incansavelmente pelo bem do nosso rebanho.",
+      "chamada": "Compartilhe uma palavra de gratidão."
+    }
+  ]
+}

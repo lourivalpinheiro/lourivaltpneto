@@ -1,0 +1,35 @@
+{
+  "data": "2027-11-23",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Eu sou a luz do mundo",
+  "base": "Jo 8.12",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Eu sou a luz do mundo; quem me segue não andará nas trevas, mas terá a luz da vida (João 8.12)"
+  ],
+  "para_voce": {
+    "resumo": "Este post apresenta a proclamação de Cristo como a luz do mundo em João 8.12. A ideia central é que, perdidos nas trevas do pecado, precisamos de Cristo para nos guiar e dar vida.",
+    "perguntas": [
+      {
+        "pergunta": "O que significa dizer que Jesus é a luz do mundo?",
+        "resposta": "Significa que Ele é quem revela a verdade de Deus e nos tira das trevas do pecado, mostrando o caminho para a vida eterna."
+      },
+      {
+        "pergunta": "Como podemos andar na luz hoje?",
+        "resposta": "Seguindo a Cristo, ouvindo a Sua palavra na Bíblia e confiando na Sua obra na cruz."
+      }
+    ],
+    "pastor": "O autor pode explicar o sentido figurado da luz nas Escrituras; se houver dúvidas sobre o contexto histórico do discurso no templo em João 8, é melhor conversar com o pastor."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Eu sou a luz do mundo; quem me segue não andará nas trevas, mas terá a luz da vida.",
+      "referencia": "João 8.12"
+    }
+  ]
+}

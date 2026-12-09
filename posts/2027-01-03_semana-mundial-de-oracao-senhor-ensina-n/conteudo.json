@@ -1,0 +1,35 @@
+{
+  "data": "2027-01-03",
+  "formato": "post",
+  "serie": "Calendário IPB",
+  "tema": "Semana Mundial de Oração: Senhor, ensina-nos a orar",
+  "base": "Lc 11.1; BCW 98",
+  "ocasiao_ipb": "03 a 09/01 — Semana Mundial de Oração",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-3.5-flash",
+  "verificar": [
+    "Lucas 11.1 (ARA): “...Senhor, ensina-nos a orar, como também João ensinou aos seus discípulos.”"
+  ],
+  "para_voce": {
+    "resumo": "O post dá início à Semana Mundial de Oração (03 a 09 de janeiro), destacando o pedido dos discípulos em Lucas 11.1 e a definição de oração do Breve Catecismo. O objetivo é lembrar que orar é um ato de dependência e comunhão viabilizado por Cristo, incentivando os membros a participarem das reuniões de oração.",
+    "perguntas": [
+      {
+        "pergunta": "Se Deus já sabe de tudo, por que precisamos orar?",
+        "resposta": "Deus sabe do que precisamos, mas a oração é o meio ordenado por Ele para relacionarmos com Ele, expressarmos dependência e alinharmos nossa vontade à dEle."
+      },
+      {
+        "pergunta": "Como orar do jeito 'certo'?",
+        "resposta": "Orar corretamente é orar com um coração humilde, alinhado com a Palavra de Deus e em nome de Jesus, sabendo que é o Espírito Santo quem nos auxilia em nossas fraquezas."
+      }
+    ],
+    "pastor": "O membro pode explicar o propósito da oração e a definição do catecismo, mas discussões sobre a relação entre os decretos eternos de Deus e a eficácia da oração devem ser direcionadas ao pastor."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Semana Mundial de Oração",
+      "texto": "“Senhor, ensina-nos a orar...”",
+      "referencia": "Lucas 11.1"
+    }
+  ]
+}

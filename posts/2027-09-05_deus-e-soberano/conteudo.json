@@ -1,0 +1,35 @@
+{
+  "data": "2027-09-05",
+  "formato": "post",
+  "serie": "Quem é Deus? (BCW 4)",
+  "tema": "Deus é soberano",
+  "base": "Sl 115.3",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Salmo 115.3"
+  ],
+  "para_voce": {
+    "resumo": "O post apresenta o versículo sobre a soberania de Deus, mostrando que Ele faz tudo o que lhe agrada. A reflexão aponta que essa verdade consola o crente porque mostra que Deus está no controle de todas as coisas, especialmente na obra de redenção em Cristo.",
+    "perguntas": [
+      {
+        "pergunta": "Se Deus faz tudo o que quer, por que existe sofrimento no mundo?",
+        "resposta": "A Bíblia nos ensina que Deus é soberano e bom, e usa todas as coisas para os Seus propósitos e para o bem dos que o amam, mesmo quando não compreendemos tudo o que acontece."
+      },
+      {
+        "pergunta": "A soberania de Deus anula as nossas escolhas e a nossa responsabilidade?",
+        "resposta": "Não. As Escrituras mostram que Deus governa todas as coisas, mas nós ainda somos responsáveis pelas nossas escolhas e atitudes diante dEle."
+      }
+    ],
+    "pastor": "A partir de perguntas muito complexas sobre o livre-arbítrio e o decreto divino, é melhor dizer vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Quem é Deus? · Breve Catecismo",
+      "texto": "O nosso Deus está nos céus e faz tudo o que lhe agrada.",
+      "referencia": "Salmo 115.3"
+    }
+  ]
+}

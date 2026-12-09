@@ -1,0 +1,103 @@
+{
+  "data": "2027-08-12",
+  "formato": "animacao",
+  "serie": "Calendário IPB",
+  "tema": "12 de agosto: o presbiterianismo chega ao Brasil",
+  "base": "Mt 28.19-20; Rm 10.14-15",
+  "ocasiao_ipb": "12/08 — Dia do Presbiterianismo Nacional e Dia das Missões",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Como invocarão aquele em quem não creram?",
+    "E como crerão naquele de quem nada ouviram? E como pregarão, se não forem enviados?",
+    "Ide, portanto, fazei discípulos de todas as nações."
+  ],
+  "para_voce": {
+    "resumo": "Este post celebra a data histórica da chegada de Simonton ao Brasil e o Dia das Missões na Igreja Presbiteriana do Brasil. O objetivo é lembrar que a nossa herança reformada está ligada ao compromisso missionário de pregar o evangelho.",
+    "perguntas": [
+      {
+        "pergunta": "Por que o dia doze de agosto é importante para os presbiterianos?",
+        "resposta": "Porque marca a chegada do primeiro missionário presbiteriano oficial ao Brasil, Ashbel Green Simonton, no ano de mil oitocentos e cinquenta e nove."
+      },
+      {
+        "pergunta": "O que significa o Dia das Missões para a nossa igreja?",
+        "resposta": "É um momento especial para lembrarmos do nosso dever de orar, contribuir e apoiar a pregação do evangelho no Brasil e no mundo."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre detalhes profundos da história denominacional ou estratégias missionárias atuais da igreja, encorage a pessoa a conversar com o pastor ou liderança local."
+  },
+  "titulo": "Chegada do Presbiterianismo ao Brasil",
+  "etiqueta": "Calendário IPB · Dia do Presbiterianismo",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar em como a mensagem do evangelho chegou até o nosso país?",
+      "texto": "Como o evangelho chegou?",
+      "destaque": "evangelho",
+      "visual": "pergunta",
+      "referencia": ""
+    },
+    {
+      "narracao": "No dia doze de agosto de mil oitocentos e cinquenta e nove, o missionário Ashbel Green Simonton desembarcou no Rio de Janeiro.",
+      "texto": "Simonton no Brasil",
+      "destaque": "Simonton",
+      "visual": "multidao",
+      "referencia": ""
+    },
+    {
+      "narracao": "Ele veio dos Estados Unidos movido por um único propósito: proclamar as boas novas de salvação em Jesus Cristo.",
+      "texto": "Proclamar a salvação",
+      "destaque": "salvação",
+      "visual": "cruz",
+      "referencia": ""
+    },
+    {
+      "narracao": "Anos mais tarde, em mil oitocentos e sessenta e dois, ele organizou a primeira Igreja Presbiteriana do Rio de Janeiro.",
+      "texto": "Primeira Igreja",
+      "destaque": "Igreja",
+      "visual": "igreja",
+      "referencia": ""
+    },
+    {
+      "narracao": "Esse trabalho pioneiro deu origem a uma rica história de fidelidade às Escrituras e à fé reformada em nossa pátria.",
+      "texto": "Fidelidade à Palavra",
+      "destaque": "fidelidade",
+      "visual": "biblia",
+      "referencia": ""
+    },
+    {
+      "narracao": "O apóstolo Paulo nos lembra dessa urgência ao escrever em Romanos, capítulo dez: Como invocarão aquele em quem não creram?",
+      "texto": "Como invocarão?",
+      "destaque": "invocarão",
+      "visual": "versiculo",
+      "referencia": "Romanos 10.14"
+    },
+    {
+      "narracao": "E como crerão naquele de quem nada ouviram? E como pregarão, se não forem enviados?",
+      "texto": "E como ouvirão?",
+      "destaque": "ouvirão",
+      "visual": "caminho",
+      "referencia": "Romanos 10.14"
+    },
+    {
+      "narracao": "A chegada do presbiterianismo ao Brasil é também o Dia das Missões, um chamado para levarmos esta luz a outros lugares.",
+      "texto": "Dia das Missões",
+      "destaque": "Missões",
+      "visual": "mundo",
+      "referencia": ""
+    },
+    {
+      "narracao": "Pois o próprio Cristo ordenou em Mateus, capítulo vinte e oito: Ide, portanto, fazei discípulos de todas as nações.",
+      "texto": "Fazei discípulos",
+      "destaque": "discípulos",
+      "visual": "versiculo",
+      "referencia": "Mateus 28.19"
+    },
+    {
+      "narracao": "Que possamos hoje orar e apoiar a obra missionária, para que mais pessoas conheçam a graça de nosso Salvador.",
+      "texto": "Apoiar a obra",
+      "destaque": "orar",
+      "visual": "coracao",
+      "referencia": ""
+    }
+  ]
+}

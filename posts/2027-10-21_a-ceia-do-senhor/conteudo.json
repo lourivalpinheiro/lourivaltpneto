@@ -1,0 +1,86 @@
+{
+  "data": "2027-10-21",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "A Ceia do Senhor",
+  "base": "BCW 96-97; 1Co 11.23-29",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "isto é o meu corpo que é dado por vós"
+  ],
+  "para_voce": {
+    "resumo": "Este post explica de forma simples o ensino do Breve Catecismo sobre a Ceia do Senhor, destacando que ela é um memorial e também um meio de graça onde Cristo nos nutre espiritualmente. A ênfase é na comunhão real com Cristo pela fé, sem entrar em debates complexos sobre a presença física.",
+    "perguntas": [
+      {
+        "pergunta": "A gente realmente come o corpo de Cristo na Ceia?",
+        "resposta": "Não de forma física. O Breve Catecismo explica que participamos do corpo e do sangue de Cristo de maneira espiritual, pela fé, sendo alimentados por Ele."
+      },
+      {
+        "pergunta": "Qualquer pessoa pode participar da Ceia?",
+        "resposta": "A Bíblia nos orienta a nos examinar antes de participar, o que significa que devemos professar a nossa fé em Cristo e estar em paz com os irmãos."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre as diferenças exatas entre a visão reformada, luterana e católica da Ceia, encerre a conversa dizendo: 'vou conversar com o meu pastor sobre isso'."
+  },
+  "titulo": "O Significado da Ceia do Senhor",
+  "etiqueta": "Breve Catecismo · Ceia do Senhor",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar no que acontece quando participamos da Ceia do Senhor na igreja?",
+      "texto": "O que é a Ceia",
+      "destaque": "Ceia",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "O Breve Catecismo de Westminster nos ensina que essa ordenança não é um lanche comum.",
+      "texto": "Muito mais que pão",
+      "destaque": "pão",
+      "visual": "pao_calice"
+    },
+    {
+      "narracao": "Comemos o pão e bebemos o cálice em memória do sacrifício perfeito de Cristo.",
+      "texto": "Em memória de Cristo",
+      "destaque": "memória",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Mas a Bíblia nos mostra que há algo profundo acontecendo ali para a nossa alma.",
+      "texto": "Alimento para a alma",
+      "destaque": "alma",
+      "visual": "biblia"
+    },
+    {
+      "narracao": "Recebemos comunhão com o corpo e o sangue de Cristo pela fé.",
+      "texto": "Comunhão com Cristo",
+      "destaque": "Comunhão",
+      "visual": "luz"
+    },
+    {
+      "narracao": "Como está escrito em Primeira Coríntios, capítulo onze, versículo vinte e quatro: isto é o meu corpo que é dado por vós.",
+      "texto": "Isto é o meu corpo",
+      "destaque": "corpo",
+      "visual": "versiculo",
+      "referencia": "1 Coríntios 11.24"
+    },
+    {
+      "narracao": "Isso significa que somos nutridos espiritualmente por Cristo, assim como o alimento nutre o corpo.",
+      "texto": "Nutridos espiritualmente",
+      "destaque": "nutridos",
+      "visual": "coracao"
+    },
+    {
+      "narracao": "Por isso, nos examinamos antes de participar, buscando a paz com Deus e com os irmãos.",
+      "texto": "Examine-se a si mesmo",
+      "destaque": "Examine-se",
+      "visual": "balanca"
+    },
+    {
+      "narracao": "Que possamos valorizar este momento precioso que o nosso Senhor nos deixou.",
+      "texto": "Valorize este momento",
+      "destaque": "valorizar",
+      "visual": "igreja"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "data": "2027-02-23",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Negar-se a si mesmo e seguir Jesus",
+  "base": "Mc 8.34",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Marcos 8.34"
+  ],
+  "para_voce": {
+    "resumo": "O post apresenta o chamado de Jesus ao discipulado verdadeiro, que envolve renúncia e centralidade em Cristo. A ideia central é que seguir a Jesus custa tudo, mas Ele já pagou o preço supremo por nós na cruz.",
+    "perguntas": [
+      {
+        "pergunta": "O que significa exatamente negar a si mesmo nos dias de hoje?",
+        "resposta": "Significa deixar de viver para a nossa própria glória e vontades egoístas, submetendo a nossa vida à Palavra e ao senhorio de Jesus Cristo em todas as áreas."
+      },
+      {
+        "pergunta": "É possível carregar a cruz sem sofrimento?",
+        "resposta": "Seguir a Cristo envolve oposição do mundo e renúncia ao pecado, mas a graça de Deus nos sustenta e nos dá alegria verdadeira que supera qualquer dificuldade."
+      }
+    ],
+    "pastor": "Se surgir alguma dúvida profunda sobre o sentido soteriológico do sofrimento ou a distinção entre obras e frutos da salvação, vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Se alguém quer vir após mim, a si mesmo se negue, tome a sua cruz e siga-me.",
+      "referencia": "Marcos 8.34"
+    }
+  ]
+}

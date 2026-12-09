@@ -1,0 +1,66 @@
+{
+  "data": "2027-05-16",
+  "formato": "carrossel",
+  "serie": "Calendário IPB",
+  "tema": "Jovem, lembra-te do teu Criador",
+  "base": "Ec 12.1; 1Tm 4.12",
+  "ocasiao_ipb": "3º domingo de maio — Dia do Jovem Presbiteriano",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Eclesiastes 12.1",
+    "1 Timóteo 4.12"
+  ],
+  "para_voce": {
+    "resumo": "O post celebra o Dia do Jovem Presbiteriano usando o texto de Eclesiastes 12.1 para lembrar os jovens de dedicarem suas vidas a Deus. Aponta para Cristo como o modelo perfeito e Salvador, e convida para a programação da mocidade.",
+    "perguntas": [
+      {
+        "pergunta": "Como posso lembrar do Criador na correria do dia a dia?",
+        "resposta": "Começando o dia na Palavra e em oração, pedindo sabedoria para honrar a Deus no trabalho, nos estudos e com os amigos."
+      },
+      {
+        "pergunta": "Qual é a programação da mocidade hoje?",
+        "resposta": "É o momento especial que teremos em nossa igreja para celebrar o Dia do Jovem Presbiteriano juntos."
+      }
+    ],
+    "pastor": "Se houver dúvidas sobre a organização e o papel da mocidade na liturgia ou na administração da igreja local, vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "capa",
+      "etiqueta": "Dia do Jovem Presbiteriano",
+      "titulo": "Lembra-te do teu *Criador*",
+      "subtitulo": "Uma reflexão especial para a mocidade neste terceiro domingo de maio."
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "Juventude",
+      "titulo": "O valor da nossa *juventude*",
+      "corpo": "Os dias passam rapidamente e, muitas vezes, gastamos nossas energias com aquilo que não tem valor eterno.\n\nContudo, a Palavra de Deus nos chama a refletir sobre como estamos usando esta fase da vida."
+    },
+    {
+      "tipo": "citacao",
+      "tema": "claro",
+      "texto": "Lembra-te do teu Criador nos dias da tua mocidade, antes que venham os maus dias, e cheguem os anos dos quais dirás: Não tenho neles prazer.",
+      "referencia": "Eclesiastes 12.1"
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "Exemplo",
+      "titulo": "Servir a Deus sem *medo*",
+      "corpo": "Ser jovem na igreja não significa esperar o futuro para ser útil. Podemos ser instrumentos de testemunho agora mesmo.\n\nO apóstolo Paulo nos lembra que nossa vida deve ser modelo para os fiéis."
+    },
+    {
+      "tipo": "texto",
+      "tema": "claro",
+      "titulo": "O modelo em *Cristo*",
+      "corpo": "Ninguém pode ser perfeito em suas próprias forças. Olhamos para Jesus, que entregou a sua juventude e toda a sua vida para nos resgatar.\n\nNele temos perdão para as nossas falhas e forças para obedecer."
+    },
+    {
+      "tipo": "final",
+      "titulo": "Unidos na *esperança*",
+      "corpo": "Convidamos todos os jovens para estarem conosco na programação especial da nossa mocidade hoje.",
+      "chamada": "Compartilhe com um jovem."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "data": "2027-08-10",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "O salário do pecado e o dom gratuito de Deus",
+  "base": "Rm 6.23",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Romanos 6.23"
+  ],
+  "para_voce": {
+    "resumo": "O post apresenta o contraste entre a condenação que merecemos por causa do pecado e o presente imerecido da salvação em Cristo. O foco é mostrar que a vida eterna é inteiramente um dom da graça de Deus, conquistado por Jesus na cruz, e não o resultado de nossos próprios esforços.",
+    "perguntas": [
+      {
+        "pergunta": "Se a salvação é de graça, quer dizer que minhas atitudes não importam?",
+        "resposta": "As nossas atitudes não compram a salvação, mas são a resposta natural de gratidão a tudo o que Cristo já fez por nós na cruz."
+      },
+      {
+        "pergunta": "Como posso ter certeza de que tenho essa vida eterna?",
+        "resposta": "A nossa certeza está firmada na promessa de Deus revelada nas Escrituras e na obra perfeita de Jesus Cristo, e não em nossos sentimentos passageiros."
+      }
+    ],
+    "pastor": "Se surgir alguma dúvida profunda sobre o livre-arbítrio ou a doutrina da justificação pela fé, vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Porque o salário do pecado é a morte, mas o dom gratuito de Deus é a vida eterna em Cristo Jesus, nosso Senhor.",
+      "referencia": "Romanos 6.23"
+    }
+  ]
+}

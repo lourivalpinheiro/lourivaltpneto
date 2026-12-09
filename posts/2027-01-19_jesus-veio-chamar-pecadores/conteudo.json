@@ -1,0 +1,35 @@
+{
+  "data": "2027-01-19",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Jesus veio chamar pecadores",
+  "base": "Mc 2.17",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-latest",
+  "verificar": [
+    "Marcos 2.17: «Os sãos não precisam de médico, e sim os doentes; não vim chamar justos, e sim pecadores.» (Almeida Revista e Atualizada)"
+  ],
+  "para_voce": {
+    "resumo": "O post enfatiza a doutrina da graça: Jesus veio salvar quem não tem mérito algum, e não quem confia na própria retidão. Quem se acha justo dispensa o Salvador; quem reconhece a culpa encontra misericórdia.",
+    "perguntas": [
+      {
+        "pergunta": "Se Jesus veio para pecadores, significa que não tem problema continuar pecando?",
+        "resposta": "Não. Jesus nos chama no estado em que estamos, mas nos chama ao arrependimento. O mesmo Cristo que perdoa é aquele que nos transforma para uma vida nova."
+      },
+      {
+        "pergunta": "E se a minha culpa for grande demais para Deus perdoar?",
+        "resposta": "Nenhum pecado humano supera a eficácia da cruz de Cristo. A salvação depende da suficiência do sacrifício de Jesus, não do tamanho do nosso erro."
+      }
+    ],
+    "pastor": "O autor pode confortar e afirmar a plena suficiência da graça em Cristo; caso a pessoa relate crises graves de consciência ou situações de pecado que exijam disciplina e aconselhamento pessoal, encaminhe-a ao pastor da igreja local."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Os sãos não precisam de médico, e sim os doentes; não vim chamar justos, e sim pecadores.",
+      "referencia": "Marcos 2.17"
+    }
+  ]
+}

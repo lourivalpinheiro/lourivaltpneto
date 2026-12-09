@@ -1,0 +1,92 @@
+{
+  "data": "2027-12-09",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "Perdoa-nos as nossas dívidas; livra-nos do mal",
+  "base": "BCW 105-106; Mt 6.12-13; 1Co 10.13",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "1 Coríntios 10.13"
+  ],
+  "para_voce": {
+    "resumo": "Este post explica as petições finais do Pai Nosso com base no Breve Catecismo. Mostra que o perdão vem por meio da obra de Cristo e que dependemos de Deus para sermos guardados do mal, confiando na promessa de que Ele é fiel para nos dar o escape.",
+    "perguntas": [
+      {
+        "pergunta": "Se Deus já nos perdoou em Cristo, por que precisamos continuar pedindo perdão na oração?",
+        "resposta": "Pedir perdão na oração diária é um exercício de humilhação, confissão e comunhão com Deus, reconhecendo que continuamos pecando e dependendo da graça dele."
+      },
+      {
+        "pergunta": "Como saber se eu realmente perdoei quem me ofendeu?",
+        "resposta": "Perdoar como Cristo nos perdoou significa abandonar o desejo de vingança e tratar o outro com misericórdia, buscando a paz sempre que possível."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre o livre arbítrio em relação à tentação, explique apenas que Deus nos guarda, e sugira conversar com o pastor sobre como a providência divina atua na nossa perseverança."
+  },
+  "titulo": "Perdão e Livramento",
+  "etiqueta": "Breve Catecismo · Oração Dominical",
+  "cenas": [
+    {
+      "narracao": "Quando Jesus nos ensinou a orar, ele nos mandou pedir o perdão das nossas dívidas.",
+      "texto": "Perdoa as nossas dívidas",
+      "destaque": "dívidas",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "O Breve Catecismo de Westminster explica que nós pedimos que Deus, por amor de Cristo, nos perdoe.",
+      "texto": "Deus nos perdoa",
+      "destaque": "perdoa",
+      "visual": "biblia"
+    },
+    {
+      "narracao": "Isso quer dizer que não temos como pagar pelos nossos próprios pecados diante dele.",
+      "texto": "Não temos como pagar",
+      "destaque": "pagar",
+      "visual": "balanca"
+    },
+    {
+      "narracao": "Nós precisamos de alguém que nos resgate e quite essa dívida impagável.",
+      "texto": "Alguém que nos resgate",
+      "destaque": "resgate",
+      "visual": "correntes"
+    },
+    {
+      "narracao": "Jesus Cristo foi à cruz para pagar a dívida dos nossos pecados com o seu próprio sangue.",
+      "texto": "Jesus pagou na cruz",
+      "destaque": "cruz",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Como recebemos esse perdão tão grande, nós também somos chamados a perdoar nossos irmãos de coração.",
+      "texto": "Perdoar os irmãos",
+      "destaque": "perdoar",
+      "visual": "coracao"
+    },
+    {
+      "narracao": "Na mesma oração, pedimos ainda: e não nos deixes cair em tentação, mas livra-nos do mal.",
+      "texto": "Livra-nos do mal",
+      "destaque": "livra-nos",
+      "visual": "caminho"
+    },
+    {
+      "narracao": "Pedimos que Deus nos guarde da nossa fraqueza e do poder do maligno.",
+      "texto": "Deus nos guarda",
+      "destaque": "guarda",
+      "visual": "lampada"
+    },
+    {
+      "narracao": "A Bíblia nos lembra em Primeira Coríntios, capítulo dez, versículo treze, sobre a fidelidade de Deus.",
+      "texto": "Deus é fiel",
+      "destaque": "fiel",
+      "visual": "versiculo",
+      "referencia": "1 Coríntios 10.13"
+    },
+    {
+      "narracao": "Ele nos dá forças para vencer o pecado e continuar caminhando na presença dele.",
+      "texto": "Forças para vencer",
+      "destaque": "vencer",
+      "visual": "luz"
+    }
+  ]
+}

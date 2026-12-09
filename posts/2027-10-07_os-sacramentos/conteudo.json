@@ -1,0 +1,85 @@
+{
+  "data": "2027-10-07",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "Os sacramentos",
+  "base": "BCW 91-93; 1Co 12.13; Rm 4.11",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [],
+  "para_voce": {
+    "resumo": "O post explica de forma simples que os sacramentos (batismo e Ceia) não salvam por si mesmos, mas são meios instituídos por Cristo para fortalecer a nossa fé nas promessas do evangelho, servindo como sinais e selos.",
+    "perguntas": [
+      {
+        "pergunta": "Os sacramentos lavam os nossos pecados?",
+        "resposta": "Não. Só o sangue de Jesus na cruz lava os nossos pecados. Os sacramentos apenas apontam para essa obra e fortalecem a nossa fé nela."
+      },
+      {
+        "pergunta": "Qualquer pessoa pode participar da Ceia?",
+        "resposta": "A Bíblia nos orienta a examinar a nós mesmos. Devem participar aqueles que professam fé em Cristo e vivem em comunhão com a igreja."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre a eficácia exata dos sacramentos para crianças ou sobre a forma correta de administração, direi para conversar com o meu pastor."
+  },
+  "titulo": "O que são os sacramentos",
+  "etiqueta": "Breve Catecismo · Sacramentos",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar por que Cristo nos deu o batismo e a Ceia?",
+      "texto": "O que são os sacramentos",
+      "destaque": "sacramentos",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "O Breve Catecismo de Westminster nos ensina que eles não são apenas ritos vazios ou meras lembranças.",
+      "texto": "Sinais santos e instituídos",
+      "destaque": "sinais santos",
+      "visual": "tabuas"
+    },
+    {
+      "narracao": "Eles foram ordenados pelo próprio Cristo para um propósito muito especial na vida da igreja.",
+      "texto": "Ordenados por Cristo",
+      "destaque": "por Cristo",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "O objetivo principal é selar e aplicar os benefícios da redenção aos corações dos crentes.",
+      "texto": "Para selar a graça",
+      "destaque": "selar a graça",
+      "visual": "luz"
+    },
+    {
+      "narracao": "Pois, como lemos em Romanos, capítulo quatro, versículo onze, eles servem como selos da justiça.",
+      "texto": "Sinais e selos",
+      "destaque": "selos",
+      "visual": "versiculo",
+      "referencia": "Romanos 4.11"
+    },
+    {
+      "narracao": "Eles nos apontam diretamente para a obra perfeita que Jesus realizou na cruz por amor a nós.",
+      "texto": "Apontam para Jesus",
+      "destaque": "para Jesus",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Além disso, em Primeira Coríntios, capítulo doze, versículo treze, vemos a nossa união em um só corpo.",
+      "texto": "Um só corpo",
+      "destaque": "um só corpo",
+      "visual": "versiculo",
+      "referencia": "1 Coríntios 12.13"
+    },
+    {
+      "narracao": "Os sacramentos visíveis tornam visível o evangelho invisível para confortar os nossos corações cansados.",
+      "texto": "O evangelho visível",
+      "destaque": "visível",
+      "visual": "biblia"
+    },
+    {
+      "narracao": "Que possamos valorizar esses meios de graça com fé firme, alegria e profunda reverência.",
+      "texto": "Valorize os meios de graça",
+      "destaque": "meios de graça",
+      "visual": "igreja"
+    }
+  ]
+}

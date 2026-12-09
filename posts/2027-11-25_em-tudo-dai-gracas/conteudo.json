@@ -1,0 +1,98 @@
+{
+  "data": "2027-11-25",
+  "formato": "animacao",
+  "serie": "Calendário IPB",
+  "tema": "Em tudo, dai graças",
+  "base": "1Ts 5.18; Sl 103.2",
+  "ocasiao_ipb": "4ª quinta-feira de novembro — Dia Nacional de Ação de Graças · 25/11 — Dia Nacional da UPH",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "1 Tessalonicenses 5.18 na ARA: Em tudo, dai graças, porque esta é a vontade de Deus em Cristo Jesus para convosco.",
+    "Data do Dia Nacional de Ação de Graças: 4ª quinta-feira de novembro.",
+    "Data do Dia Nacional da UPH: 25 de novembro."
+  ],
+  "para_voce": {
+    "resumo": "O vídeo aborda a gratidão bíblica como um mandamento que independe das circunstâncias, fundamentado na soberania de Deus e na obra de Cristo. Aproveita o calendário oficial da IPB para celebrar o Dia de Ação de Graças e o Dia da UPH.",
+    "perguntas": [
+      {
+        "pergunta": "Como agradecer quando estou passando por um sofrimento muito grande?",
+        "resposta": "Agradecemos não pelo sofrimento em si, mas porque Deus prometeu estar conosco e usar todas as coisas para o nosso bem eterno em Cristo."
+      },
+      {
+        "pergunta": "O que é a UPH que você mencionou?",
+        "resposta": "É a União Presbiteriana de Homens, uma sociedade interna da nossa igreja onde os homens se reúnem para oração, estudo e serviço."
+      },
+      {
+        "pergunta": "A Bíblia manda agradecer por todas as coisas ruins que acontecem?",
+        "resposta": "O texto diz em tudo, dai graças, indicando que devemos manter um espírito grato em qualquer situação, confiando na soberania e bondade de Deus."
+      }
+    ],
+    "pastor": "O autor pode falar sobre a importância da gratidão e do serviço cristão, mas questões profundas sobre o problema do mal ou sofrimento devem ser encaminhadas ao pastor."
+  },
+  "titulo": "Em tudo, dai graças ao Senhor",
+  "etiqueta": "Bíblia · 1 Tessalonicenses 5.18",
+  "cenas": [
+    {
+      "narracao": "Você já se perguntou como é possível manter um coração agradecido mesmo quando enfrentamos dias difíceis e incertezas?",
+      "texto": "Gratidão em meio às lutas?",
+      "destaque": "Gratidão",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "A Palavra de Deus nos oferece uma direção segura em Primeira Tessalonicenses, capítulo cinco, versículo dezoito.",
+      "texto": "A direção da Palavra",
+      "destaque": "Palavra",
+      "visual": "biblia"
+    },
+    {
+      "narracao": "Em tudo, dai graças, porque esta é a vontade de Deus em Cristo Jesus para convosco.",
+      "texto": "Em tudo, dai graças",
+      "destaque": "graças",
+      "visual": "versiculo",
+      "referencia": "1 Tessalonicenses 5.18"
+    },
+    {
+      "narracao": "Hoje, na quarta quinta-feira de novembro, celebramos o Dia Nacional de Ação de Graças em todo o nosso país.",
+      "texto": "Dia de Ação de Graças",
+      "destaque": "Ação de Graças",
+      "visual": "mundo"
+    },
+    {
+      "narracao": "Essa gratidão não depende das circunstâncias, mais da certeza de que Deus é soberano e cuida de nós com amor.",
+      "texto": "Deus cuida de nós",
+      "destaque": "cuida",
+      "visual": "luz"
+    },
+    {
+      "narracao": "Nossa maior alegria está na obra de Jesus Cristo, que nos resgatou do pecado e nos deu esperança eterna.",
+      "texto": "Nossa esperança em Cristo",
+      "destaque": "Cristo",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Também rendemos graças pela vida dos nossos irmãos da União Presbiteriana de Homens, que celebram seu dia hoje.",
+      "texto": "Dia Nacional da UPH",
+      "destaque": "UPH",
+      "visual": "multidao"
+    },
+    {
+      "narracao": "Que o Senhor fortaleça os homens da nossa igreja para que sirvam com fidelidade e coração agradecido.",
+      "texto": "Servindo com fidelidade",
+      "destaque": "fidelidade",
+      "visual": "igreja"
+    },
+    {
+      "narracao": "Tire um momento hoje para recordar os benefícios do Senhor e elevar uma oração de sincero agradecimento.",
+      "texto": "Recorde os benefícios divinos",
+      "destaque": "benefícios",
+      "visual": "coracao"
+    },
+    {
+      "narracao": "Que a nossa caminhada seja marcada pelo reconhecimento de que tudo o que temos vem das mãos de Deus.",
+      "texto": "Tudo vem de Deus",
+      "destaque": "Deus",
+      "visual": "caminho"
+    }
+  ]
+}

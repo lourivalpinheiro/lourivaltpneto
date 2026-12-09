@@ -1,0 +1,35 @@
+{
+  "data": "2027-07-20",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Todos pecaram, justificados gratuitamente",
+  "base": "Rm 3.23-24",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Romanos 3.23-24"
+  ],
+  "para_voce": {
+    "resumo": "O post mostra que todos pecaram, mas a justificação vem de graça por meio da redenção em Cristo Jesus, conforme Romanos 3.23-24. O autor destaca que a salvação é um presente imerecido que aponta inteiramente para a obra de Cristo na cruz.",
+    "perguntas": [
+      {
+        "pergunta": "Se a justificação é de graça, quer dizer que podemos viver de qualquer jeito?",
+        "resposta": "De jeito nenhum. A graça nos resgata justamente para uma nova vida de obediência e gratidão a Deus, não para o pecado."
+      },
+      {
+        "pergunta": "Como posso saber se fui justificado?",
+        "resposta": "Olhando para Cristo e confiando na obra dele na cruz, abandonando a confiança nos próprios méritos e descansando na promessa de Deus."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre a diferença entre justificação e santificação de forma técnica, o autor pode explicar de modo simples, mas, se o debate for complexo, deve dizer: vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Sendo justificados gratuitamente, por sua graça, mediante a redenção que há em Cristo Jesus.",
+      "referencia": "Romanos 3.24"
+    }
+  ]
+}

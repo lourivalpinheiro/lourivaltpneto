@@ -1,0 +1,35 @@
+{
+  "data": "2027-04-20",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "O homem bem-aventurado e a lei do Senhor",
+  "base": "Sl 1.1-2",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Salmos 1.1-2"
+  ],
+  "para_voce": {
+    "resumo": "O post apresenta o primeiro versículo do Salmo para destacar que o verdadeiro bem-aventurado é aquele que tem prazer na lei do Senhor. Aponta para Cristo como aquele que cumpriu perfeitamente a lei em nosso lugar.",
+    "perguntas": [
+      {
+        "pergunta": "Como posso ter prazer na leitura da Bíblia?",
+        "resposta": "O prazer na Palavra é fruto da obra do Espírito Santo em nós. Podemos pedir a Deus que nos dê um coração disposto e começar com pequenas leituras diárias, lembrando que Cristo é o centro de todas as Escrituras."
+      },
+      {
+        "pergunta": "O que significa não andar no conselho dos ímpios?",
+        "resposta": "Significa não moldar a nossa visão de vida e as nossas decisões pelos valores contrários a Deus que o mundo promove, mas buscar a direção na Palavra do Senhor."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre a distinção detalhada entre lei e graça ou questões de aliança, é melhor dizer vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Bem-aventurado o homem que não anda no conselho dos ímpios, não se detém no caminho dos pecadores, nem se assenta na roda dos escarnecedores. Antes, o seu prazer está na lei do Senhor, e na sua lei medita.",
+      "referencia": "Salmos 1.1-2"
+    }
+  ]
+}

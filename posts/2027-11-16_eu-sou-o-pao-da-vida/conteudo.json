@@ -1,0 +1,39 @@
+{
+  "data": "2027-11-16",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Eu sou o pão da vida",
+  "base": "Jo 6.35",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "João 6.35"
+  ],
+  "para_voce": {
+    "resumo": "Este post destaca a suficiência de Cristo em João 6.35, mostrando que Ele é o único pão da vida que sacia a verdadeira fome espiritual do ser humano. A ideia central aponta para a obra de Cristo como o sustento definitivo para os pecadores.",
+    "perguntas": [
+      {
+        "pergunta": "Como Cristo sacia a nossa fome?",
+        "resposta": "Ele supre nossa maior necessidade espiritual ao perdoar nossos pecados e nos reconciliar com Deus por meio de seu sacrifício."
+      },
+      {
+        "pergunta": "O que significa dizer que Jesus é o pão da vida?",
+        "resposta": "Significa que assim como precisamos de alimento físico para viver, precisamos de Jesus para ter vida espiritual e comunhão com Deus."
+      },
+      {
+        "pergunta": "Qualquer pessoa pode ir a Jesus?",
+        "resposta": "Sim, a Bíblia nos convida a ir a Cristo, pois todo aquele que vai a Ele encontra o perdão e o descanso que a alma precisa."
+      }
+    ],
+    "pastor": "O autor pode explicar que Cristo satisfaz a alma, mas se houver perguntas sobre o significado exato do discurso do pão da vida em João 6, é melhor sugerir uma conversa com o pastor."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Eu sou o pão da vida; o que vem a mim não terá fome, e o que crê em mim jamais terá sede.",
+      "referencia": "João 6.35"
+    }
+  ]
+}

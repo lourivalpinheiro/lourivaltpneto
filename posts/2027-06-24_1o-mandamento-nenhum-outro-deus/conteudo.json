@@ -1,0 +1,86 @@
+{
+  "data": "2027-06-24",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "1º mandamento: nenhum outro deus",
+  "base": "BCW 43-48; Ex 20.3; Mt 4.10",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-3.1-flash-lite",
+  "verificar": [
+    "Ao Senhor, teu Deus, adorarás e só a ele servirás."
+  ],
+  "para_voce": {
+    "resumo": "O post explica o primeiro mandamento como a exclusividade da adoração a Deus. A verdade central é que só Cristo cumpriu perfeitamente essa lei, e é por Ele que temos acesso ao Pai.",
+    "perguntas": [
+      {
+        "pergunta": "Como saber se estou colocando algo no lugar de Deus?",
+        "resposta": "Podemos nos perguntar: o que ocupa mais tempo nos meus pensamentos e o que tem mais poder para tirar a minha paz ou me fazer feliz? O que for maior que Deus no nosso coração é um ídolo."
+      },
+      {
+        "pergunta": "É pecado ter outras coisas na vida?",
+        "resposta": "Não, o pecado é quando essas coisas passam a ser o centro da nossa vida, ocupando o lugar que pertence apenas a Deus."
+      }
+    ],
+    "pastor": "Se o seguidor perguntar sobre casos específicos de pecados de idolatria na vida prática, oriente que ele converse com o seu pastor para um aconselhamento mais próximo e pastoral."
+  },
+  "titulo": "O primeiro mandamento e nossa vida",
+  "etiqueta": "Breve Catecismo · Primeiro Mandamento",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar em quem realmente ocupa o primeiro lugar no seu coração?",
+      "texto": "Quem ocupa o primeiro lugar?",
+      "destaque": "primeiro lugar",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "O Breve Catecismo de Westminster nos ajuda a entender o que Deus exige de nós no primeiro mandamento.",
+      "texto": "O que Deus exige?",
+      "destaque": "Deus exige",
+      "visual": "biblia"
+    },
+    {
+      "narracao": "A ordem é clara: Não terás outros deuses diante de mim.",
+      "texto": "Não terás outros deuses",
+      "destaque": "outros deuses",
+      "visual": "tabuas"
+    },
+    {
+      "narracao": "Isso significa que o Senhor é o único que deve receber nossa adoração, nossa confiança e nosso amor.",
+      "texto": "Apenas o Senhor",
+      "destaque": "Senhor",
+      "visual": "coracao"
+    },
+    {
+      "narracao": "Muitas vezes, colocamos coisas, pessoas ou até nossos próprios desejos acima do Criador.",
+      "texto": "O que vem primeiro?",
+      "destaque": "primeiro",
+      "visual": "balanca"
+    },
+    {
+      "narracao": "Entretanto, Jesus Cristo nos mostrou o caminho perfeito de obediência ao Pai.",
+      "texto": "Jesus obedeceu",
+      "destaque": "Jesus",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Ele foi tentado em tudo, mas permaneceu fiel, dizendo: Ao Senhor, teu Deus, adorarás e só a ele servirás.",
+      "texto": "Ao Senhor adorarás",
+      "destaque": "adorarás",
+      "visual": "versiculo",
+      "referencia": "Mateus 4.10"
+    },
+    {
+      "narracao": "Pela graça de Deus, somos perdoados por nossas falhas e capacitados a colocar o Senhor em primeiro lugar.",
+      "texto": "Graça que restaura",
+      "destaque": "Graça",
+      "visual": "luz"
+    },
+    {
+      "narracao": "Que possamos viver hoje rendidos a Ele, mantendo nosso coração firme apenas no nosso Salvador.",
+      "texto": "Firme no Salvador",
+      "destaque": "Salvador",
+      "visual": "caminho"
+    }
+  ]
+}

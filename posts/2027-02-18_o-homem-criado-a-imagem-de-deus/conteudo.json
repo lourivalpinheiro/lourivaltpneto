@@ -1,0 +1,94 @@
+{
+  "data": "2027-02-18",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "O homem criado à imagem de Deus",
+  "base": "BCW 10; Gn 1.27; Ef 4.24",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Criou Deus o homem à sua imagem, à imagem de Deus o criou; homem e mulher os criou.",
+    "e a revestir-vos do novo homem, criado segundo Deus, em justiça e retidão procedentes da verdade."
+  ],
+  "para_voce": {
+    "resumo": "O post explica de forma simples que o ser humano foi criado à imagem de Deus em justiça e santidade, conforme ensina o Breve Catecismo. Mostra que o pecado distorceu isso, mas Jesus Cristo veio para nos renovar nessa imagem.",
+    "perguntas": [
+      {
+        "pergunta": "O que significa exatamente ser criado à imagem de Deus?",
+        "resposta": "Significa que fomos feitos com capacidade para conhecer a Deus, amá-lo e refletir o caráter dele, como justiça e santidade, em nossa maneira de viver."
+      },
+      {
+        "pergunta": "Perdemos totalmente a imagem de Deus depois da queda no pecado?",
+        "resposta": "A Confissão de Westminster nos ensina que o ser humano continua tendo valor por ter sido criado por Deus, mas a nossa capacidade moral de refletir a santidade perfeita foi gravemente corrompida e só é restaurada em Cristo."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre detalhes profundos da teologia da criação e da corrupção total do homem, oriente a pessoa a conversar com o pastor da igreja."
+  },
+  "titulo": "Criados à imagem de Deus",
+  "etiqueta": "Breve Catecismo · Ser Humano",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar no que torna a nossa vida tão especial?",
+      "texto": "O que nos define?",
+      "destaque": "define",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "O Livro de Gênesis, capítulo um, verso vinte e sete, nos lembra uma verdade fundamental.",
+      "texto": "Criados por Deus",
+      "destaque": "Criados",
+      "visual": "biblia"
+    },
+    {
+      "narracao": "Deus criou o homem à sua própria imagem, conforme a sua semelhança.",
+      "texto": "À imagem de Deus",
+      "destaque": "imagem",
+      "visual": "criacao",
+      "referencia": "Gênesis 1.27"
+    },
+    {
+      "narracao": "Isso significa que fomos feitos com capacidade para refletir o caráter do nosso Criador.",
+      "texto": "Refletir o Criador",
+      "destaque": "Refletir",
+      "visual": "pessoa"
+    },
+    {
+      "narracao": "O Breve Catecismo de Westminster resume isso ao falar sobre a criação do ser humano.",
+      "texto": "Conhecimento e santidade",
+      "destaque": "santidade",
+      "visual": "tabuas"
+    },
+    {
+      "narracao": "Entretanto, a entrada do pecado manchou essa imagem que levamos.",
+      "texto": "A mancha do pecado",
+      "destaque": "pecado",
+      "visual": "correntes"
+    },
+    {
+      "narracao": "A boa notícia é que Jesus Cristo veio para restaurar aquilo que foi perdido.",
+      "texto": "Cristo restaura",
+      "destaque": "restaura",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Efésios, capítulo quatro, verso vinte e quatro, fala sobre a nova humanidade.",
+      "texto": "A nova humanidade",
+      "destaque": "nova",
+      "visual": "luz"
+    },
+    {
+      "narracao": "Essa nova vida é criada em verdadeira justiça e santidade, segundo Deus.",
+      "texto": "Justiça e santidade",
+      "destaque": "justiça",
+      "visual": "versiculo",
+      "referencia": "Efésios 4.24"
+    },
+    {
+      "narracao": "Que possamos viver hoje refletindo a graça de Cristo em cada atitude.",
+      "texto": "Viver para a sua glória",
+      "destaque": "glória",
+      "visual": "caminho"
+    }
+  ]
+}

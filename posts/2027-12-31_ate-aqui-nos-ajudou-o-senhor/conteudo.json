@@ -1,0 +1,39 @@
+{
+  "data": "2027-12-31",
+  "formato": "post",
+  "serie": "Calendário IPB",
+  "tema": "Até aqui nos ajudou o Senhor",
+  "base": "1Sm 7.12; Sl 90.1-2",
+  "ocasiao_ipb": "31/12 — Ano Novo",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "1 Samuel 7.12"
+  ],
+  "para_voce": {
+    "resumo": "O post traz uma reflexão de gratidão para o último dia do ano, lembrando que o Senhor sustenta o seu povo em todos os momentos, apontando para a fidelidade de Cristo.",
+    "perguntas": [
+      {
+        "pergunta": "Como posso descansar diante da incerteza do ano que vai começar?",
+        "resposta": "Lembrando que o mesmo Deus que cuidou de nós até aqui é soberano e fiel para nos guiar no futuro."
+      },
+      {
+        "pergunta": "Por que devemos lembrar do socorro de Deus no passado?",
+        "resposta": "Para fortalecer a nossa confiança de que Ele continua no controle de todas as coisas no presente e no porvir."
+      },
+      {
+        "pergunta": "De que maneira Cristo se relaciona com o cuidado de Deus no meu dia a dia?",
+        "resposta": "Em Cristo temos a maior prova do amor e da provisão de Deus, pois Ele nos reconciliou com o Pai e garante o nosso futuro eterno."
+      }
+    ],
+    "pastor": "Fique no testemunho simples de gratidão; se houver dúvidas complexas sobre a soberania de Deus e o livre-arbítrio, converse com o seu pastor."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Até aqui nos ajudou",
+      "texto": "Então Samuel tomou uma pedra e a pôs entre Mispá e Sem, e lhe deu o nome de Eben-Ezer, dizendo: Até aqui nos ajudou o Senhor.",
+      "referencia": "1 Samuel 7.12"
+    }
+  ]
+}

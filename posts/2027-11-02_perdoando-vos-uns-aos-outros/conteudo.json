@@ -1,0 +1,35 @@
+{
+  "data": "2027-11-02",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Perdoando-vos uns aos outros",
+  "base": "Ef 4.32",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Efésios 4.32"
+  ],
+  "para_voce": {
+    "resumo": "O post mostra que o perdão cristão não vem da nossa própria força, mas flui diretamente do perdão que recebemos de Deus em Cristo. A ideia central é que perdoar os outros é a consequência natural de ter sido profundamente perdoado por Jesus na cruz.",
+    "perguntas": [
+      {
+        "pergunta": "Como perdoar alguém que me machucou muito e nem pediu desculpas?",
+        "resposta": "O perdão que a Bíblia pede não depende do outro pedir desculpas. Ele nasce de lembrar o quanto Deus nos perdoou quando éramos rebeldes contra Ele, dando a paz que precisamos para entregar a justiça nas mãos do Senhor."
+      },
+      {
+        "pergunta": "Perdoar significa esquecer o que a pessoa fez?",
+        "resposta": "Não necessariamente apagar a memória, mas decidir não cobrar mais a dívida e não usar mais aquela falha contra a pessoa, vivendo em paz."
+      }
+    ],
+    "pastor": "Se o seguidor relatar um caso grave de abuso, violência doméstica ou ferida profunda e contínua, é melhor dizer: 'vou conversar com o meu pastor sobre isso' para que haja acompanhamento pastoral e proteção adequados."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Antes, sede uns para com os outros benignos, compassivos, perdoando-vos uns aos outros, como também Deus, em Cristo, vos perdoou.",
+      "referencia": "Efésios 4.32"
+    }
+  ]
+}

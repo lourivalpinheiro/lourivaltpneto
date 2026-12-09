@@ -1,0 +1,92 @@
+{
+  "data": "2027-11-18",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "Santificado seja o teu nome; venha o teu reino",
+  "base": "BCW 101-102; Mt 6.9-10; Sl 67.1-3",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Salmo 67.1-3"
+  ],
+  "para_voce": {
+    "resumo": "O post explica de forma simples as duas primeiras petições da Oração do Pai Nosso, baseando-se no Breve Catecismo de Westminster. O foco é mostrar que orar assim é desejar a glória de Deus antes dos nossos próprios interesses, algo possível apenas por causa da obra de Cristo.",
+    "perguntas": [
+      {
+        "pergunta": "O que significa santificar o nome de Deus se Ele já é santo?",
+        "resposta": "Significa que nós desejamos honrá-lo, reverenciá-lo e fazer com que a nossa vida reflita a santidade Dele para que outros também o conheçam e o glorifiquem."
+      },
+      {
+        "pergunta": "Pedir que o reino venha tem a ver com o fim do mundo?",
+        "resposta": "Tem a ver com o senhorio de Cristo em nosso coração hoje e também com a expectativa alegre da Sua volta gloriosa para consumar todas as coisas."
+      }
+    ],
+    "pastor": "Até onde o autor pode ir e a partir de que ponto é melhor dizer 'vou conversar com o meu pastor sobre isso': O autor pode explicar o sentido geral das petições do Catecismo e a centralidade de Cristo; se houver dúvidas complexas sobre escatologia ou milênio, é melhor sugerir uma conversa com o pastor."
+  },
+  "titulo": "O que pedimos na oração?",
+  "etiqueta": "Breve Catecismo · Oração do Pai Nosso",
+  "cenas": [
+    {
+      "narracao": "Quando Jesus nos ensinou a orar, Ele colocou a glória de Deus em primeiro lugar nas nossas petições.",
+      "texto": "O que pedimos na oração?",
+      "destaque": "primeiro lugar",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "O Breve Catecismo de Westminster nos lembra que, logo no início, pedimos que o nome de Deus seja santificado.",
+      "texto": "Santificado seja o teu nome",
+      "destaque": "santificado",
+      "visual": "luz"
+    },
+    {
+      "narracao": "Isso significa que desejamos que Deus nos ajude a conhecê-lo e a honrar tudo o que Ele é em nossa vida.",
+      "texto": "Honrar a Deus",
+      "destaque": "honrar",
+      "visual": "coracao"
+    },
+    {
+      "narracao": "Pedimos também que o Seu reino venha, o que significa que o poder do pecado seja destruído entre nós.",
+      "texto": "Venha o teu reino",
+      "destaque": "teu reino",
+      "visual": "trono"
+    },
+    {
+      "narracao": "Nós reconhecemos que sozinhos não conseguimos viver para a glória Dele, pois o nosso coração é falho e inclinado ao erro.",
+      "texto": "Coração falho",
+      "destaque": "sozinhos não",
+      "visual": "balanca"
+    },
+    {
+      "narracao": "Mas a boa notícia é que Jesus Cristo veio para nos reconciliar com o Pai e transformar a nossa história.",
+      "texto": "Jesus nos reconciliou",
+      "destaque": "Jesus Cristo",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Por causa da Sua morte e ressurreição, podemos clamar para que a graça do Senhor reine em todo o mundo.",
+      "texto": "Graça que reina",
+      "destaque": "ressurreição",
+      "visual": "tumulo_vazio"
+    },
+    {
+      "narracao": "Como diz o Salmo sessenta e sete, versículos um e dois: Deus tenha misericórdia de nós e nos abençoe.",
+      "texto": "Deus tenha misericórdia",
+      "destaque": "misericórdia",
+      "visual": "versiculo",
+      "referencia": "Salmo 67.1-2"
+    },
+    {
+      "narracao": "Que a nossa oração diária seja para que o nome do Senhor seja conhecido e glorificado em toda a Terra.",
+      "texto": "Glorificado em toda a Terra",
+      "destaque": "toda a Terra",
+      "visual": "mundo"
+    },
+    {
+      "narracao": "Que você possa buscar a presença do Criador hoje, descansando na obra perfeita do nosso Salvador.",
+      "texto": "Descanse no Salvador",
+      "destaque": "Salvador",
+      "visual": "caminho"
+    }
+  ]
+}

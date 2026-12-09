@@ -1,0 +1,89 @@
+{
+  "data": "2027-03-04",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "O pacto de vida (pacto de obras)",
+  "base": "BCW 12; Gn 2.16-17; Os 6.7",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [],
+  "para_voce": {
+    "resumo": "O post explica a doutrina do pacto de obras de forma simples, mostrando que Deus exigiu obediência perfeita no princípio. Como o homem falhou, o foco é direcionado para a obediência perfeita de Cristo em nosso favor.",
+    "perguntas": [
+      {
+        "pergunta": "Se o homem falhou no jardim, Deus foi pego de surpresa?",
+        "resposta": "Deus é soberano e nada o surpreende; o pacto e a queda faziam parte do seu eterno plano de redenção revelado em Cristo."
+      },
+      {
+        "pergunta": "Nós ainda estamos sob o pacto de obras?",
+        "resposta": "Não para a salvação, pois Cristo cumpriu as exigências da lei por nós. Agora vivemos pela graça mediante a fé."
+      }
+    ],
+    "pastor": "Vá até a explicação geral do pacto de obras e da suficiência de Cristo; se houver dúvidas muito técnicas sobre a aliança das obras versus aliança da graça, é melhor conversar com o meu pastor sobre isso."
+  },
+  "titulo": "Deus fez um pacto",
+  "etiqueta": "Breve Catecismo · Pergunta doze",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar em como Deus se relaciona com a humanidade desde o princípio?",
+      "texto": "Como Deus se relaciona?",
+      "destaque": "Deus",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "O Breve Catecismo nos ensina que, quando Deus criou o homem, ele estabeleceu um pacto.",
+      "texto": "Um pacto na criação",
+      "destaque": "pacto",
+      "visual": "criacao"
+    },
+    {
+      "narracao": "Isso significa que o Criador estabeleceu termos para a vida do ser humano na Terra.",
+      "texto": "Termos para a vida",
+      "destaque": "Termos",
+      "visual": "tabuas"
+    },
+    {
+      "narracao": "Na Bíblia, no livro de Gênesis, capítulo dois, lemos a ordem dada ao primeiro homem.",
+      "texto": "A ordem no jardim",
+      "destaque": "Gênesis",
+      "visual": "biblia"
+    },
+    {
+      "narracao": "Foi exigida perfeita obediência, com a promessa de vida se ele guardasse a aliança.",
+      "texto": "Perfeita obediência",
+      "destaque": "obediência",
+      "visual": "balanca"
+    },
+    {
+      "narracao": "Entretanto, nós sabemos que o homem falhou e quebrou esse pacto de obras.",
+      "texto": "O homem falhou",
+      "destaque": "falhou",
+      "visual": "correntes"
+    },
+    {
+      "narracao": "Por causa dessa desobediência, todos nós entramos no mundo separados de Deus.",
+      "texto": "Separados de Deus",
+      "destaque": "separados",
+      "visual": "pessoa"
+    },
+    {
+      "narracao": "Mas é justamente aqui que a graça de Jesus Cristo brilha para nós.",
+      "texto": "A graça de Cristo",
+      "destaque": "Cristo",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Jesus cumpriu perfeitamente o que nós jamais conseguiríamos cumprir.",
+      "texto": "Obediência perfeita por nós",
+      "destaque": "perfeitamente",
+      "visual": "luz"
+    },
+    {
+      "narracao": "Que possamos descansar na obra de Cristo, nossa única esperança de vida.",
+      "texto": "Nossa única esperança",
+      "destaque": "esperança",
+      "visual": "caminho"
+    }
+  ]
+}

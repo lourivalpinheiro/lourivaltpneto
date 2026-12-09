@@ -1,0 +1,36 @@
+{
+  "data": "2027-08-08",
+  "formato": "post",
+  "serie": "Calendário IPB",
+  "tema": "Pais que criam filhos na disciplina e admoestação do Senhor",
+  "base": "Ef 6.4; Sl 103.13",
+  "ocasiao_ipb": "2º domingo de agosto — Dia dos Pais",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Efésios 6.4",
+    "Salmo 103.13"
+  ],
+  "para_voce": {
+    "resumo": "O post traz uma reflexão para o Dia dos Pais baseada em Efésios 6.4 e Salmo 103.13. Mostra que a criação de filhos segundo o Senhor exige graça e paciência, apontando para a compaixão de Deus por nós em Cristo.",
+    "perguntas": [
+      {
+        "pergunta": "Como não ser muito rígido com os filhos?",
+        "resposta": "Lembrando que o Senhor nos trata com paciência e compaixão, e buscando criar os filhos na direção e no amor de Cristo."
+      },
+      {
+        "pergunta": "O que significa criar na admoestação do Senhor?",
+        "resposta": "É ensinar a Palavra de Deus e apontar sempre para o evangelho de Jesus Cristo em todas as áreas da vida."
+      }
+    ],
+    "pastor": "Caso surjam dúvidas complexas sobre métodos de educação de filhos ou disciplina eclesiástica, é melhor dizer: vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Dia dos Pais",
+      "texto": "E vós, pais, não exacerbeis a vossos filhos, senão criai-os na doutrina e admoestação do Senhor.",
+      "referencia": "Efésios 6.4"
+    }
+  ]
+}

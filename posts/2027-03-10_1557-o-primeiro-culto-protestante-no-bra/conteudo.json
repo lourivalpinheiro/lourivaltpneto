@@ -1,0 +1,71 @@
+{
+  "data": "2027-03-10",
+  "formato": "carrossel",
+  "serie": "Calendário IPB",
+  "tema": "1557: o primeiro culto protestante no Brasil",
+  "base": "Sl 27.4",
+  "ocasiao_ipb": "10/03 — Primeiro Culto Protestante no Brasil",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Salmo 27.4 na tradução Almeida Revista e Atualizada"
+  ],
+  "para_voce": {
+    "resumo": "O post relembra o marco histórico do primeiro culto protestante no Brasil em 1557, destacando a fidelidade dos huguenotes e apontando para a suficiência de Cristo e a graça que sustenta a igreja.",
+    "perguntas": [
+      {
+        "pergunta": "Quem foram esses huguenotes?",
+        "resposta": "Eram protestantes franceses, muitos deles ligados a João Calvino em Genebra, que vieram ao Brasil fugindo de perseguições na Europa."
+      },
+      {
+        "pergunta": "O que foi a Confissão de Fé da Guanabara?",
+        "resposta": "Foi um documento escrito por alguns desses protestantes em 1558 para declarar claramente a sua fé bíblica diante das autoridades que os condenavam."
+      }
+    ],
+    "pastor": "Fique nos fatos históricos básicos e na centralidade de Cristo; se houver dúvidas complexas sobre o contexto geopolítico da França Antártica, é melhor conversar com o meu pastor."
+  },
+  "slides": [
+    {
+      "tipo": "capa",
+      "etiqueta": "Calendário IPB",
+      "titulo": "O primeiro culto *protestante* no Brasil",
+      "subtitulo": "Em dez de março de mil quinhentos e cinquenta e sete, a história da nossa terra ouviu a Palavra de Deus."
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "História",
+      "titulo": "A chegada na Baía de *Guanabara*",
+      "corpo": "Huguenotes franceses vindos de Genebra aportaram no Rio de Janeiro. Longe de casa, o desejo central deles não era apenas fundar uma colônia, mas adorar ao Senhor."
+    },
+    {
+      "tipo": "citacao",
+      "tema": "claro",
+      "texto": "Uma coisa peço ao Senhor, e a buscarei: que eu possa morar na Casa do Senhor todos os dias da minha vida, para contemplar a beleza do Senhor e meditar no seu templo.",
+      "referencia": "Salmo 27.4"
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "O Culto",
+      "titulo": "A Palavra anunciada com *fidelidade*",
+      "corpo": "O pastor Pierre Richier pregou com base no Salmo 27.4. Aquele ato simples marcou o início da pregação reformada em solo brasileiro.\n\nEles entenderam que o culto a Deus é o centro da vida da igreja."
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "Testemunho",
+      "titulo": "Fidelidade até a *morte*",
+      "corpo": "Pouco tempo depois, em mil quinhentos e cinquenta e oito, aqueles irmãos redigiram a Confissão de Fé da Guanabara.\n\nPor causa da fidelidade ao evangelho, alguns deles enfrentaram o martírio e selaram com o sangue a fé que professavam."
+    },
+    {
+      "tipo": "texto",
+      "tema": "claro",
+      "titulo": "Apontando para *Cristo*",
+      "corpo": "A história da igreja no Brasil nos lembra que a nossa esperança não está em reinos humanos, mas no Cordeiro.\n\nCristo sustentou aqueles irmãos no sofrimento e continua sustentando a sua igreja hoje, comprando um povo para o louvor da sua glória."
+    },
+    {
+      "tipo": "final",
+      "titulo": "Uma só *fé*",
+      "corpo": "Louvemos a Deus pela herança da Reforma e pela fidelidade daqueles que vieram antes de nós.",
+      "chamada": "Compartilhe com alguém que ama a história da igreja."
+    }
+  ]
+}

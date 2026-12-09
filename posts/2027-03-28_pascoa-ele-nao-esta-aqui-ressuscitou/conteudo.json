@@ -1,0 +1,35 @@
+{
+  "data": "2027-03-28",
+  "formato": "post",
+  "serie": "Calendário IPB",
+  "tema": "Páscoa: ele não está aqui, ressuscitou",
+  "base": "Mt 28.6; 1Co 15.20",
+  "ocasiao_ipb": "28/03 — Páscoa",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-latest",
+  "verificar": [
+    "Mateus 28.6 (ARA): \"Ele não está aqui; ressuscitou, como tinha dito. Vinde ver onde ele jazia.\""
+  ],
+  "para_voce": {
+    "resumo": "O post comemora a Páscoa cristã afirmando a ressurreição histórica e corporal de Cristo como cumprimento das Escrituras. A ressurreição confirma a aceitação do sacrifício de Jesus pelo Pai e garante a vitória final de todos os que estão unidos a Ele pela fé.",
+    "perguntas": [
+      {
+        "pergunta": "A ressurreição de Jesus foi um fato real ou apenas uma mensagem de fé?",
+        "resposta": "Foi um fato histórico e físico real. O túmulo ficou vazio e Jesus apareceu ressurreto a dezenas de discípulos antes de subir aos céus."
+      },
+      {
+        "pergunta": "Por que a ressurreição é tão indispensável se Ele já havia morrido pelos nossos pecados?",
+        "resposta": "Porque a ressurreição comprova que o pagamento pelo pecado foi aceito por Deus e que a morte foi derrotada; sem ela, a nossa fé não teria valor."
+      }
+    ],
+    "pastor": "Fale com simplicidade sobre a certeza de que Jesus está vivo e governa soberano; caso surjam discussões filosóficas ou ceticismo sobre milagres, recomende: 'Vou conversar com o meu pastor para te indicar um bom estudo sobre a historicidade da ressurreição'."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Domingo de Páscoa",
+      "texto": "Ele não está aqui; ressuscitou, como tinha dito. Vinde ver onde ele jazia.",
+      "referencia": "Mateus 28.6"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "data": "2027-10-05",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Escolhidos nele antes da fundação do mundo",
+  "base": "Ef 1.4",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Efésios 1.4"
+  ],
+  "para_voce": {
+    "resumo": "O post destaca a doutrina da eleição em Cristo antes da criação do mundo conforme Efésios 1.4, mostrando que a salvação é inteiramente obra da graça e centrada em Jesus.",
+    "perguntas": [
+      {
+        "pergunta": "Se Deus já escolheu quem vai ser salvo, ainda preciso pregar o evangelho?",
+        "resposta": "Sim, porque Deus não apenas escolheu os salvos, mas também determinou os meios para alcançá-los, e a pregação do evangelho é o principal deles."
+      },
+      {
+        "pergunta": "Como posso saber se sou um dos escolhidos?",
+        "resposta": "Olhando para Cristo com fé e arrependimento; quem confia Nele e deseja viver para a Sua glória pode ter certeza da sua chamada."
+      }
+    ],
+    "pastor": "A partir do momento em que a conversa entrar em debates complexos sobre livre-arbítrio e determinismo absoluto, é melhor dizer 'vou conversar com o meu pastor sobre isso'."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Assim como nos escolheu nele antes da fundação do mundo, para sermos santos e irrepreensíveis perante ele.",
+      "referencia": "Efésios 1.4"
+    }
+  ]
+}

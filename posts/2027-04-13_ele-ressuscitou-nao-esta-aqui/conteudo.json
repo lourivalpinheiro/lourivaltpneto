@@ -1,0 +1,35 @@
+{
+  "data": "2027-04-13",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Ele ressuscitou, não está aqui",
+  "base": "Mc 16.6",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Marcos 16.6"
+  ],
+  "para_voce": {
+    "resumo": "O post traz o texto central da ressurreição de Cristo em Marcos 16.6. O autor lembra que o sepulcro vazio é o fundamento da nossa esperança e proclama que Jesus venceu a morte.",
+    "perguntas": [
+      {
+        "pergunta": "Como podemos ter certeza de que Jesus ressuscitou de verdade?",
+        "resposta": "A Bíblia nos relata testemunhas oculares e o testemunho dos apóstolos, que viram o Senhor ressuscitado e entregaram suas vidas por essa verdade."
+      },
+      {
+        "pergunta": "O que a ressurreição muda na minha vida prática hoje?",
+        "resposta": "Ela nos dá a certeza de que o nosso pecado foi perdoado na cruz e que a morte não tem a palavra final para quem está em Cristo."
+      }
+    ],
+    "pastor": "Se alguém questionar provas históricas detalhadas da ressurreição além do testemunho bíblico, vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Não vos atemorizeis; buscais a Jesus, o Nazareno, que foi crucificado; ele ressuscitou, não está aqui; vede o lugar onde o puseram.",
+      "referencia": "Marcos 16.6"
+    }
+  ]
+}

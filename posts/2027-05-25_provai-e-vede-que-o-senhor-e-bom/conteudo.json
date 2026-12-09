@@ -1,0 +1,35 @@
+{
+  "data": "2027-05-25",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Provai e vede que o Senhor é bom",
+  "base": "Sl 34.8",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Provai e vede que o Senhor é bom; bem-aventurado o homem que nele se refugia. - Salmo 34.8"
+  ],
+  "para_voce": {
+    "resumo": "Este post traz o versículo do Salmo 34.8 para lembrar a igreja sobre a bondade real e prática de Deus. O foco é mostrar que Deus nos acolhe como refúgio e que toda a Sua bondade se revela perfeitamente na obra de Cristo na cruz.",
+    "perguntas": [
+      {
+        "pergunta": "O que significa provar e ver que o Senhor é bom?",
+        "resposta": "Significa experimentar a bondade de Deus na prática, confiando Nele e buscando refúgio na Sua Palavra no dia a dia."
+      },
+      {
+        "pergunta": "Como isso se liga a Jesus Cristo?",
+        "resposta": "Cristo é o próprio Deus encarnado que veio nos mostrar a Sua bondade suprema e nos dar refúgio seguro através do Seu sacrifício por nós."
+      }
+    ],
+    "pastor": "O autor pode explicar o convite simples do versículo para confiar em Deus; se houver dúvidas sobre o sofrimento citado no contexto do Salmo, é melhor conversar com o pastor."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Provai e vede que o Senhor é bom; bem-aventurado o homem que nele se refugia.",
+      "referencia": "Salmo 34.8"
+    }
+  ]
+}

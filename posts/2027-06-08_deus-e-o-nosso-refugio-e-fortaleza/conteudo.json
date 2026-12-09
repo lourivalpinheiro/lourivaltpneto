@@ -1,0 +1,35 @@
+{
+  "data": "2027-06-08",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Deus é o nosso refúgio e fortaleza",
+  "base": "Sl 46.1",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-3.1-flash-lite",
+  "verificar": [
+    "Deus é o nosso refúgio e fortaleza, socorro bem presente na angústia. (Salmo 46.1)"
+  ],
+  "para_voce": {
+    "resumo": "O post destaca a suficiência de Deus como proteção e auxílio. A ideia central é que a segurança que buscamos no mundo é temporária, enquanto a proteção em Deus é eterna e fundamentada na obra de Cristo.",
+    "perguntas": [
+      {
+        "pergunta": "Como posso sentir esse refúgio na prática?",
+        "resposta": "Podemos buscar esse refúgio através da oração, da leitura das Escrituras e da comunhão com os irmãos, lembrando sempre que Cristo já nos garantiu a paz com Deus."
+      },
+      {
+        "pergunta": "O que fazer quando não sinto que Deus é meu refúgio?",
+        "resposta": "Nossos sentimentos podem oscilar, mas a verdade bíblica permanece. Devemos olhar para a cruz de Cristo, que é a maior prova de que Deus nos ama e nos acolhe."
+      }
+    ],
+    "pastor": "Se o seguidor relatar uma angústia profunda ou crise existencial grave, recomende que ele busque aconselhamento com o pastor da sua igreja."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da Semana",
+      "texto": "Deus é o nosso refúgio e fortaleza, socorro bem presente na angústia.",
+      "referencia": "Salmo 46.1"
+    }
+  ]
+}

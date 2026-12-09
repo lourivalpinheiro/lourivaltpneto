@@ -1,0 +1,35 @@
+{
+  "data": "2027-01-10",
+  "formato": "post",
+  "serie": "Quem é Deus? (BCW 4)",
+  "tema": "Deus é espírito",
+  "base": "Jo 4.24",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-latest",
+  "verificar": [
+    "João 4.24: 'Deus é espírito; e importa que os seus adoradores o adorem em espírito e em verdade.'"
+  ],
+  "para_voce": {
+    "resumo": "O post ensina que Deus é espírito, ou seja, Ele é incorpóreo, invisível e não está limitado pela matéria. Isso significa que nossa adoração não depende de rituais vazios ou locais sagrados específicos, mas de um coração sincero regenerado por Cristo.",
+    "perguntas": [
+      {
+        "pergunta": "Se Deus é espírito, por que a Bíblia fala dos 'olhos' ou das 'mãos' de Deus?",
+        "resposta": "A Bíblia usa figuras de linguagem humanas para nos ajudar a entender o cuidado, a ação e o poder de Deus, mas Ele não tem um corpo físico."
+      },
+      {
+        "pergunta": "Como podemos adorar em espírito e em verdade?",
+        "resposta": "Adoramos em espírito com a mente e o coração regenerados pelo Espírito Santo, e em verdade quando nos achegamos a Deus conforme a Sua Palavra revelada em Cristo."
+      }
+    ],
+    "pastor": "Você pode explicar com simplicidade que Deus não tem corpo e está em todo lugar, mas se entrarem em debates metafísicos sobre a essência divina ou antropomorfismos complexos, recomende conversar com o pastor."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Quem é Deus?",
+      "texto": "Deus é espírito; e importa que os seus adoradores o adorem em espírito e em verdade.",
+      "referencia": "João 4.24"
+    }
+  ]
+}

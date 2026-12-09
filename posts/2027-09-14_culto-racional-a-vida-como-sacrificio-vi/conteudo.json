@@ -1,0 +1,39 @@
+{
+  "data": "2027-09-14",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Culto racional: a vida como sacrifício vivo",
+  "base": "Rm 12.1",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Romanos 12.1 (ARA)"
+  ],
+  "para_voce": {
+    "resumo": "O post apresenta o versículo da semana sobre o culto racional em Romanos 12.1, lembrando que a vida cristã inteira é uma oferta a Deus, fundamentada na obra de Cristo.",
+    "perguntas": [
+      {
+        "pergunta": "O que significa culto racional?",
+        "resposta": "Significa a nossa resposta de gratidão a Deus, oferecendo a nossa vida inteira a Ele de forma consciente, motivados pelas misericórdias que recebemos em Cristo."
+      },
+      {
+        "pergunta": "Isso quer dizer que o culto na igreja no domingo não é importante?",
+        "resposta": "Não, o culto dominical é fundamental para a comunhão e edificação da igreja. O texto amplia a nossa visão para mostrar que a vida toda, incluindo a segunda-feira e os demais dias, deve ser vivida para a glória de Deus."
+      },
+      {
+        "pergunta": "Como posso oferecer meu corpo como sacrifício vivo na prática?",
+        "resposta": "Fazendo as nossas tarefas cotidianas com honestidade, amor e dedicação, lembrando que pertencemos a Cristo e que Ele nos resgatou para vivermos de maneira santa."
+      }
+    ],
+    "pastor": "Vou conversar com o meu pastor sobre isso caso surjam dúvidas mais profundas sobre a liturgia e a aplicação prática da ética cristã."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Rogo-vos, pois, irmãos, pelas misericórdias de Deus, que apresenteis o vosso corpo por sacrifício vivo, santo e agradável a Deus, que é o vosso culto racional.",
+      "referencia": "Romanos 12.1"
+    }
+  ]
+}

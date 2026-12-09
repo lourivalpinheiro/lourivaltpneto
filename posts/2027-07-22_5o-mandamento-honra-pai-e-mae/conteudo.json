@@ -1,0 +1,80 @@
+{
+  "data": "2027-07-22",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "5º mandamento: honra pai e mãe",
+  "base": "BCW 63-66; Ex 20.12; Ef 6.1-3",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Honra a teu pai e a tua mãe."
+  ],
+  "para_voce": {
+    "resumo": "Este post explica o quinto mandamento com base no Breve Catecismo, mostrando que ele abrange honrar pais e autoridades. O foco aponta para a obediência perfeita de Cristo, que nos substitui e nos capacita a viver com gratidão.",
+    "perguntas": [
+      {
+        "pergunta": "Isso significa que devo obedecer aos meus pais mesmo quando eles pedem algo errado?",
+        "resposta": "A Bíblia nos ensina que devemos obediência aos pais no Senhor. Se houver conflito com a lei de Deus, a Palavra de Deus tem prioridade."
+      },
+      {
+        "pergunta": "O quinto mandamento vale só para crianças?",
+        "resposta": "Não, o Catecismo mostra que ele se aplica a todas as relações de autoridade, independentemente da idade."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre conflitos familiares profundos ou casos de abuso, é melhor dizer: vou conversar com o meu pastor sobre isso."
+  },
+  "titulo": "Honra teu pai e tua mãe",
+  "etiqueta": "Breve Catecismo de Westminster",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar no significado do quinto mandamento da lei de Deus?",
+      "texto": "O quinto mandamento",
+      "destaque": "quinto mandamento",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "Em Êxodo, capítulo vinte, versículo doze, lemos: Honra a teu pai e a tua mãe.",
+      "texto": "Honra teu pai",
+      "destaque": "Honra",
+      "visual": "versiculo",
+      "referencia": "Êxodo 20.12"
+    },
+    {
+      "narracao": "O Breve Catecismo de Westminster nos ensina que isso inclui respeitar e amar aqueles que exercem autoridade sobre nós.",
+      "texto": "Respeitar e amar",
+      "destaque": "amar",
+      "visual": "coracao"
+    },
+    {
+      "narracao": "Essa ordem não vale apenas dentro de casa, mas se estende a todas as relações de autoridade na sociedade.",
+      "texto": "Autoridade e respeito",
+      "destaque": "Autoridade",
+      "visual": "multidao"
+    },
+    {
+      "narracao": "Mas como podemos cumprir esse dever perante tantas falhas humanas?",
+      "texto": "Nossas falhas",
+      "destaque": "falhas",
+      "visual": "caminho"
+    },
+    {
+      "narracao": "Olhamos para Jesus Cristo, o Filho perfeito que sempre honrou e obedeceu ao Pai celestial em tudo.",
+      "texto": "Cristo obedeceu",
+      "destaque": "Cristo",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Ele cumpriu perfeitamente a lei que nós quebramos todos os dias, tornando-se a nossa justiça.",
+      "texto": "Nossa justiça",
+      "destaque": "justiça",
+      "visual": "luz"
+    },
+    {
+      "narracao": "Portanto, pela graça de Deus, podemos viver essa obediência como uma forma de gratidão ao nosso Salvador.",
+      "texto": "Viver em gratidão",
+      "destaque": "gratidão",
+      "visual": "pessoa"
+    }
+  ]
+}

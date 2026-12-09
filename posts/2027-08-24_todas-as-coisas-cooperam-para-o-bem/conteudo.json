@@ -1,0 +1,35 @@
+{
+  "data": "2027-08-24",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Todas as coisas cooperam para o bem",
+  "base": "Rm 8.28",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-latest",
+  "verificar": [
+    "Romanos 8.28 (ARA): 'Sabemos que todas as coisas cooperam para o bem daqueles que amam a Deus, daqueles que são chamados segundo o seu propósito.'"
+  ],
+  "para_voce": {
+    "resumo": "O post esclarece o verdadeiro sentido de Romanos 8.28: não é uma promessa de que tudo dará certo humanamente falando, mas de que a providência divina conduz tudo para a nossa salvação e conformidade com Cristo. Isso é verdade porque o próprio texto bíblico liga esse 'bem' ao propósito eterno de Deus revelado em Jesus.",
+    "perguntas": [
+      {
+        "pergunta": "Isso significa que até o mal e as tragédias são coisas boas?",
+        "resposta": "O mal continua sendo mal e nos causa dor legítima. A promessa não é que a dor em si seja boa, mas que Deus é soberano e poderoso para conduzir até os momentos mais difíceis para o nosso bem eterno."
+      },
+      {
+        "pergunta": "Qual é esse 'bem' de que o versículo fala?",
+        "resposta": "O contexto do capítulo mostra que esse bem é a nossa santificação e salvação final: sermos cada vez mais parecidos com Cristo e chegarmos à glória com Ele."
+      }
+    ],
+    "pastor": "Você pode acolher a dor de quem está sofrendo e afirmar o cuidado soberano de Deus, mas questões complexas sobre a origem do mal e decretos divinos devem ser encaminhadas para a conversa pastoral."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Sabemos que todas as coisas cooperam para o bem daqueles que amam a Deus, daqueles que são chamados segundo o seu propósito.",
+      "referencia": "Romanos 8.28"
+    }
+  ]
+}

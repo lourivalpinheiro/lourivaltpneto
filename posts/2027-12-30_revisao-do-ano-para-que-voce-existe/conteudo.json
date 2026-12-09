@@ -1,0 +1,93 @@
+{
+  "data": "2027-12-30",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "Revisão do ano: para que você existe?",
+  "base": "BCW 1; 1Co 10.31; Sl 73.25-26",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Portanto, quer comais, quer bebais ou façam outra coisa qualquer, fazei tudo para a glória de Deus (ajustado para a linguagem simples da narração mantendo a fidelidade à ARA)"
+  ],
+  "para_voce": {
+    "resumo": "O post fecha o ano relembrando a primeira pergunta do Breve Catecismo: o fim principal do homem é glorificar a Deus e alegrar-se nele para sempre. O texto conecta isso à obra de Cristo, mostrando que só Nele recuperamos esse propósito, conforme Primeira Coríntios dez, versículo trinta e um.",
+    "perguntas": [
+      {
+        "pergunta": "Como posso glorificar a Deus nas coisas comuns do dia a dia?",
+        "resposta": "Fazendo as tarefas simples com honestidade, gratidão e amor ao próximo, lembrando que tudo pertence a Ele."
+      },
+      {
+        "pergunta": "O que significa 'gozar a Deus para sempre'?",
+        "resposta": "Significa encontrar a nossa maior satisfação e alegria na comunhão com Ele, tanto agora quanto na eternidade."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre detalhes profundos da predestinação ou da bem-aventurança eterna, direi que devemos conversar com o nosso pastor para entender melhor as Escrituras."
+  },
+  "titulo": "Para que você existe?",
+  "etiqueta": "Breve Catecismo · Revisão do Ano",
+  "cenas": [
+    {
+      "narracao": "Chegando ao fim deste ano, vale a pena parar e pensar sobre o sentido da nossa vida.",
+      "texto": "Para que você existe?",
+      "destaque": "sentido da vida",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "No corre-corre dos dias, a gente acaba correndo atrás de tantas coisas passageiras.",
+      "texto": "Dias corridos",
+      "destaque": "passageiras",
+      "visual": "caminho"
+    },
+    {
+      "narracao": "Mas o Breve Catecismo de Westminster nos lembra da nossa verdadeira direção com uma verdade simples.",
+      "texto": "O fim principal do homem",
+      "destaque": "verdadeira direção",
+      "visual": "biblia"
+    },
+    {
+      "narracao": "Existimos para glorificar a Deus e para gozá-lo para sempre.",
+      "texto": "Glorificar e desfrutar de Deus",
+      "destaque": "para sempre",
+      "visual": "luz"
+    },
+    {
+      "narracao": "Isso significa que fomos criados para encontrar alegria plena no Criador, e não nas coisas deste mundo.",
+      "texto": "Alegria plena em Deus",
+      "destaque": "Criador",
+      "visual": "coracao"
+    },
+    {
+      "narracao": "Entretanto, nós nos desviamos desse alvo pelo pecado e perdemos o rumo.",
+      "texto": "O desvio do pecado",
+      "destaque": "perdemos o rumo",
+      "visual": "correntes"
+    },
+    {
+      "narracao": "Por isso, Jesus Cristo veio ao mundo, viveu sem pecado e morreu na cruz para nos trazer de volta a Deus.",
+      "texto": "Cristo nos traz de volta",
+      "destaque": "morreu na cruz",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Pela graça, Ele ressuscitou e nos reconduz ao propósito para o qual fomos criados.",
+      "texto": "Nova vida em Cristo",
+      "destaque": "ressuscitou",
+      "visual": "tumulo_vazio"
+    },
+    {
+      "narracao": "Como está escrito em Primeira Coríntios, capítulo dez, versículo trinta e um.",
+      "texto": "Portanto, comam, bebam ou façam outra coisa,",
+      "texto_secundario": "façam tudo para a glória de Deus.",
+      "destaque": "glória de Deus",
+      "visual": "versiculo",
+      "referencia": "1 Coríntios 10.31"
+    },
+    {
+      "narracao": "Que neste novo ano a nossa vida aponte sempre para a glória Dele.",
+      "texto": "Tudo para a glória Dele",
+      "destaque": "novo ano",
+      "visual": "criacao"
+    }
+  ]
+}

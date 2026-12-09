@@ -1,0 +1,35 @@
+{
+  "data": "2027-06-27",
+  "formato": "post",
+  "serie": "Quem é Deus? (BCW 4)",
+  "tema": "Deus é verdadeiro",
+  "base": "Nm 23.19",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-3.1-flash-lite",
+  "verificar": [
+    "Deus não é homem, para que minta; nem filho de homem, para que se arrependa. Porventura, tendo ele prometido, não o fará? Ou, tendo falado, não o cumprirá? - Números 23.19"
+  ],
+  "para_voce": {
+    "resumo": "O post destaca a veracidade e a imutabilidade de Deus com base em Números 23.19. Explica que a fidelidade de Deus é absoluta e encontra seu cumprimento final na pessoa de Jesus Cristo.",
+    "perguntas": [
+      {
+        "pergunta": "Se Deus é verdadeiro, por que às vezes parece que Ele não responde às minhas orações?",
+        "resposta": "Deus sempre responde conforme a Sua vontade e no Seu tempo perfeito. Às vezes, o que entendemos como silêncio é, na verdade, o cuidado de Deus nos ensinando a confiar mais nEle do que em nossos próprios desejos."
+      },
+      {
+        "pergunta": "Como saber se estou interpretando corretamente as promessas de Deus na Bíblia?",
+        "resposta": "É importante ler a Bíblia dentro do seu contexto e sempre buscar o entendimento junto com a igreja. Se tiver dúvida, podemos conversar com o nosso pastor sobre o que aquele texto significa."
+      }
+    ],
+    "pastor": "O autor pode explicar o caráter de Deus, mas se a dúvida for sobre uma promessa específica ou interpretação bíblica complexa, deve orientar a pessoa a conversar com o pastor."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Quem é Deus?",
+      "texto": "Deus não é homem, para que minta; nem filho de homem, para que se arrependa. Porventura, tendo ele prometido, não o fará? Ou, tendo falado, não o cumprirá?",
+      "referencia": "Números 23.19"
+    }
+  ]
+}

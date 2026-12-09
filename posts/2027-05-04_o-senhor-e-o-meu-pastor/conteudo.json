@@ -1,0 +1,35 @@
+{
+  "data": "2027-05-04",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "O Senhor é o meu pastor",
+  "base": "Sl 23.1",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-3.5-flash",
+  "verificar": [
+    "Salmo 23.1 (ARA): \"O SENHOR é o meu pastor; nada me faltará.\""
+  ],
+  "para_voce": {
+    "resumo": "O post apresenta a verdade de que o Senhor cuida das Suas ovelhas e que esse cuidado é plenamente manifestado em Jesus Cristo. O texto destaca a dependência do crente em relação à provisão divina, contrapondo o orgulho humano com a suficiência da graça.",
+    "perguntas": [
+      {
+        "pergunta": "Se o Senhor é o meu pastor e nada me falta, por que passo por momentos de privação?",
+        "resposta": "O texto não promete a ausência de lutas ou a realização de desejos materiais, mas garante que Deus supre tudo o que é necessário para a nossa vida espiritual e salvação eterna."
+      },
+      {
+        "pergunta": "Como esse Salmo aponta para Jesus?",
+        "resposta": "No Evangelho de João, Jesus se apresenta como o Bom Pastor que dá a vida pelas ovelhas. Ele cumpre perfeitamente o cuidado descrito no Salmo 23."
+      }
+    ],
+    "pastor": "O autor pode confortar os irmãos lembrando o cuidado do Senhor; se a conversa avançar para o problema do sofrimento humano ou falsas teologias de prosperidade, o ideal é indicar a orientação do pastor."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "O SENHOR é o meu pastor; nada me faltará.",
+      "referencia": "Salmo 23.1"
+    }
+  ]
+}

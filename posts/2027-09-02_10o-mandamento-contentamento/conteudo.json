@@ -1,0 +1,94 @@
+{
+  "data": "2027-09-02",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "10º mandamento: contentamento",
+  "base": "BCW 79-81; Ex 20.17; Hb 13.5",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Não cobiçarás a casa do teu próximo. Não cobiçarás a mulher do teu próximo, nem o seu servo, nem a sua serva, nem o seu boi, nem o seu jumento, nem coisa alguma que pertença ao teu próximo.",
+    "Sejam livres do amor ao dinheiro e contentem-se com o que vocês têm, porque Deus mesmo disse: Nunca o deixarei, jamais o abandonarei."
+  ],
+  "para_voce": {
+    "resumo": "O post explica o décimo mandamento com base no Breve Catecismo de Westminster, mostrando que a cobiça é um pecado do coração e que o verdadeiro contentamento só é encontrado em Cristo.",
+    "perguntas": [
+      {
+        "pergunta": "Como posso aprender a ser contente se a minha situação financeira é difícil?",
+        "resposta": "O contentamento cristão não depende de riqueza, mas da certeza de que Deus cuida de nós e nos deu o maior tesouro em Jesus."
+      },
+      {
+        "pergunta": "Todo desejo por algo melhor é cobiça?",
+        "resposta": "Não. Desejar melhorar de vida ou buscar um trabalho não é cobiça. O problema é quando esse desejo vira inveja do que é do outro ou insatisfação com o que Deus nos deu."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre como lidar com dívidas ou insatisfação profunda com a própria vida, oriente a buscar o conselho e a oração do seu pastor."
+  },
+  "titulo": "A alegria de estar contente",
+  "etiqueta": "Breve Catecismo de Westminster",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar no que está escondido no fundo de cada desejo do nosso coração?",
+      "texto": "O desejo do coração",
+      "destaque": "desejo",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "O décimo mandamento nos ensina que o problema não é apenas o que fazemos, mas o que cobiceamos em segredo.",
+      "texto": "O décimo mandamento",
+      "destaque": "décimo",
+      "visual": "tabuas"
+    },
+    {
+      "narracao": "Em Êxodo, capítulo vinte, versículo dezessete, lemos sobre não cobiçar nada que pertença ao nosso próximo.",
+      "texto": "Não cobiçarás",
+      "destaque": "Não cobiçarás",
+      "visual": "versiculo",
+      "referencia": "Êxodo 20.17"
+    },
+    {
+      "narracao": "O Breve Catecismo de Westminster nos lembra que somos chamados a estar plenamente contentes com a nossa própria condição.",
+      "texto": "Contentamento na vida",
+      "destaque": "contentes",
+      "visual": "coracao"
+    },
+    {
+      "narracao": "Isso significa olhar para o que Deus nos deu com gratidão, em vez de desejar o que Ele reservou para o outro.",
+      "texto": "Gratidão pelo que temos",
+      "destaque": "gratidão",
+      "visual": "criacao"
+    },
+    {
+      "narracao": "Mas nós falhamos nisso todos os dias. O nosso coração vive inquieto, querendo sempre mais do que aquilo que recebemos.",
+      "texto": "Coração inquieto",
+      "destaque": "inquieto",
+      "visual": "balanca"
+    },
+    {
+      "narracao": "A boa notícia é que Jesus Cristo veio para nos resgatar justamente dessa insatisfação que nos escraviza e nos afasta de Deus.",
+      "texto": "Cristo nos resgata",
+      "destaque": "Cristo",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Ele viveu a vida perfeitamente contente e obediente que nós jamais conseguimos viver, e pagou a culpa da nossa cobiça.",
+      "texto": "Obediência perfeita por nós",
+      "destaque": "perfeita",
+      "visual": "luz"
+    },
+    {
+      "narracao": "Por isso, Hebreus, capítulo treze, versículo cinco, nos exorta dizendo: Sejam livres do amor ao dinheiro e contentem-se com o que vocês têm.",
+      "texto": "Contentem-se com o que têm",
+      "destaque": "contentem-se",
+      "visual": "versiculo",
+      "referencia": "Hebreus 13.5"
+    },
+    {
+      "narracao": "Que hoje possamos descansar na provisão de Deus, encontrando em Jesus a verdadeira paz para a nossa alma.",
+      "texto": "Descanso em Jesus",
+      "destaque": "paz",
+      "visual": "caminho"
+    }
+  ]
+}

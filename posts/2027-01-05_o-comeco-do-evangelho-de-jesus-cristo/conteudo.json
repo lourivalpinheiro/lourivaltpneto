@@ -1,0 +1,35 @@
+{
+  "data": "2027-01-05",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "O começo do evangelho de Jesus Cristo",
+  "base": "Mc 1.1",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-3.5-flash",
+  "verificar": [
+    "Marcos 1.1 (ARA): 'Princípio do evangelho de Jesus Cristo, Filho de Deus.'"
+  ],
+  "para_voce": {
+    "resumo": "O post apresenta a abertura do Evangelho segundo Marcos para lembrar que o evangelho é a boa notícia da salvação em Jesus Cristo. O objetivo é fundamentar a semana do leitor na pessoa e na obra graciosa do Filho de Deus.",
+    "perguntas": [
+      {
+        "pergunta": "O que significa a palavra evangelho?",
+        "resposta": "A palavra significa 'boas notícias'. No Novo Testamento, refere-se à boa notícia de que Deus enviou Seu Filho, Jesus Cristo, para salvar os pecadores."
+      },
+      {
+        "pergunta": "Por que Marcos já começa afirmando que Jesus é o Filho de Deus?",
+        "resposta": "Porque ele deseja deixar clara a identidade e a divindade de Jesus desde a primeira frase, mostrando que Ele é o Messias prometido nas Escrituras."
+      }
+    ],
+    "pastor": "Se alguém fizer perguntas teológicas complexas sobre a autoria ou a comparação entre os quatro evangelhos, diga o essencial e se coloque à disposição para conversar com o pastor da igreja sobre o assunto."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Princípio do evangelho de Jesus Cristo, Filho de Deus.",
+      "referencia": "Marcos 1.1"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "data": "2027-07-29",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "6º mandamento: não matarás",
+  "base": "BCW 67-69; Ex 20.13; Mt 5.21-22",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Ouvistes que foi dito aos antigos: Não matarás; mas eu, porém, vos digo que todo aquele que se irar contra seu irmão estará sujeito a juízo"
+  ],
+  "para_voce": {
+    "resumo": "Este post explica o sexto mandamento com base no Breve Catecismo, mostrando que ele proíbe não só o homicídio físico, mas também a ira pecaminosa no coração, conforme o ensino de Jesus em Mateus 5. O foco é apontar para a necessidade da graça de Cristo diante da nossa incapacidade de guardar a lei perfeitamente.",
+    "perguntas": [
+      {
+        "pergunta": "Então ter raiva de alguém é o mesmo que matar?",
+        "resposta": "Jesus nos ensina que a raiz do homicídio está no coração, no ódio e no desprezo. O mandamento é espiritual e exige pureza em nossos afetos, não apenas na ação exterior."
+      },
+      {
+        "pergunta": "O que o catecismo diz que devemos fazer positivamente?",
+        "resposta": "O Breve Catecismo explica que devemos usar de meios lícitos para preservar a nossa vida e a vida do nosso próximo, buscando o bem-estar de todos."
+      }
+    ],
+    "pastor": "Caso alguém pergunte sobre legítima defesa ou pena de morte no âmbito do sexto mandamento, direi que vou conversar com o meu pastor sobre isso."
+  },
+  "titulo": "O valor da vida",
+  "etiqueta": "Breve Catecismo · Sexto Mandamento",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar no que significa o sexto mandamento quando diz não matarás?",
+      "texto": "Não matarás",
+      "destaque": "não matarás",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "O Breve Catecismo de Westminster nos ensina que este mandamento exige que preservemos a nossa própria vida e a dos outros.",
+      "texto": "Preservar a vida",
+      "destaque": "vida",
+      "visual": "tabuas"
+    },
+    {
+      "narracao": "Afinal, Deus é o criador de tudo e a vida humana é um presente precioso que vem das mãos dEle.",
+      "texto": "Presente de Deus",
+      "destaque": "Deus",
+      "visual": "criacao"
+    },
+    {
+      "narracao": "Mas Jesus nos mostrou que a obediência a Deus vai muito além de não tirar a vida física de alguém.",
+      "texto": "Além do ato",
+      "destaque": "Jesus",
+      "visual": "caminho"
+    },
+    {
+      "narracao": "Em Mateus, capítulo cinco, versículos vinte e um e vinte e dois, Ele nos alerta sobre a ira em nosso coração.",
+      "texto": "Mateus cinco",
+      "destaque": "capítulo cinco",
+      "visual": "biblia"
+    },
+    {
+      "narracao": "Ouvistes que foi dito aos antigos: Não matarás; mas eu, porém, vos digo que todo aquele que se irar contra seu irmão estará sujeito a juízo.",
+      "texto": "A ira no coração",
+      "destaque": "irará",
+      "visual": "versiculo",
+      "referencia": "Mateus 5.21-22"
+    },
+    {
+      "narracao": "Jesus sonda o nosso interior e mostra que o ódio e o desprezo já violam a santa lei de Deus.",
+      "texto": "Sonda o interior",
+      "destaque": "interior",
+      "visual": "coracao"
+    },
+    {
+      "narracao": "Como todos nós já falhamos nisso, precisamos olhar para Cristo, que entregou a sua vida por pecadores.",
+      "texto": "Cristo entregou-se",
+      "destaque": "Cristo",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Pela graça de Deus, somos perdoados e capacitados para amar e promover a paz ao nosso redor.",
+      "texto": "Promover a paz",
+      "destaque": "paz",
+      "visual": "luz"
+    }
+  ]
+}

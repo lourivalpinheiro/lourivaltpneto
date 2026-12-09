@@ -1,0 +1,35 @@
+{
+  "data": "2027-11-09",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Toda a armadura de Deus",
+  "base": "Ef 6.10-11",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Efésios 6.13"
+  ],
+  "para_voce": {
+    "resumo": "O post traz o texto bíblico de Efésios sobre a armadura de Deus em formato de post único, destacando que a nossa firmeza está na força do Senhor e não em nós mesmos, apontando para a vitória que temos em Cristo.",
+    "perguntas": [
+      {
+        "pergunta": "O que significa vestir a armadura de Deus?",
+        "resposta": "Significa confiar na força de Deus e nos manter firmes na verdade do Evangelho, vivendo em obediência à Sua Palavra todos os dias."
+      },
+      {
+        "pergunta": "Como Cristo nos ajuda nas lutas?",
+        "resposta": "Cristo já venceu o mal por nós na cruz e nos dá o Seu Espírito para nos fortalecer e guardar em meio às tribulações."
+      }
+    ],
+    "pastor": "Se houver dúvidas mais profundas sobre guerra espiritual ou interpretação de textos apocalípticos, vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Portanto, tomai toda a armadura de Deus, para que possais resistir no dia mau e, depois de teris vencido tudo, permanecer inabaláveis.",
+      "referencia": "Efésios 6.13"
+    }
+  ]
+}

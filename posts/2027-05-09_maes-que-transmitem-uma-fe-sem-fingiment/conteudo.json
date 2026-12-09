@@ -1,0 +1,35 @@
+{
+  "data": "2027-05-09",
+  "formato": "post",
+  "serie": "Calendário IPB",
+  "tema": "Mães que transmitem uma fé sem fingimento",
+  "base": "2Tm 1.5; Pv 31.28",
+  "ocasiao_ipb": "2º domingo de maio — Dia das Mães",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-latest",
+  "verificar": [
+    "2 Timóteo 1.5 (ARA): 'lembrando-me da fé não fingida que há em ti, a qual habitou primeiro em tua avó Lóide e em tua mãe Eunice, e estou certo de que também em ti.'"
+  ],
+  "para_voce": {
+    "resumo": "O post celebra o Dia das Mães pelo calendário oficial da IPB destacando o exemplo bíblico de Lóide e Eunice. O objetivo é lembrar que a maior herança de uma mãe é ensinar a Palavra e viver uma fé verdadeira, apontando para o amor e o cuidado sacrificial de Cristo.",
+    "perguntas": [
+      {
+        "pergunta": "O que fazer se orei a vida toda e meu filho ainda não se converteu?",
+        "resposta": "A salvação pertence ao Senhor e o tempo dEle é perfeito; continue perseverando em oração e demonstrando o amor de Cristo, descansando na fidelidade de Deus."
+      },
+      {
+        "pergunta": "Como ser testemunho se o pai não é crente e a mãe está sozinha na fé?",
+        "resposta": "Eunice também viveu isso, pois o pai de Timóteo era grego; com mansidão, bom testemunho diário e oração, a graça de Deus se manifesta com poder no coração dos filhos."
+      }
+    ],
+    "pastor": "Se alguém nos comentários expressar grande angústia pastoral por crises familiares graves ou luto, acolha com carinho e recomende que a irmã converse pessoalmente com o pastor da sua igreja local."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Dia das Mães",
+      "texto": "Lembrando-me da fé não fingida que há em ti, a qual habitou primeiro em tua avó Lóide e em tua mãe Eunice, e estou certo de que também em ti.",
+      "referencia": "2 Timóteo 1.5"
+    }
+  ]
+}

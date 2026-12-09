@@ -1,0 +1,35 @@
+{
+  "data": "2027-10-26",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Criados em Cristo Jesus para boas obras",
+  "base": "Ef 2.10",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Efésios 2.10"
+  ],
+  "para_voce": {
+    "resumo": "Este post destaca Efésios 2.10 para lembrar que as boas obras são o fruto, e não a causa, da salvação em Cristo. Fomos recriados por Ele para andar nelas.",
+    "perguntas": [
+      {
+        "pergunta": "Então quer dizer que as minhas obras ajudam a me salvar?",
+        "resposta": "Não! A Bíblia nos ensina que somos salvos somente pela graça de Deus, por meio da fé em Cristo. As boas obras são o resultado da salvação, e não o pagamento por ela."
+      },
+      {
+        "pergunta": "O que são essas boas obras preparadas por Deus?",
+        "resposta": "São as oportunidades que Deus nos dá no dia a dia para servir ao próximo, amar a nossa família e glorificar o nome dEle em tudo o que fazemos."
+      }
+    ],
+    "pastor": "Caso surjam dúvidas mais profundas sobre a relação entre fé, obras e a justificação somente pela fé, vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Porque somos feitura dele, criados em Cristo Jesus para boas obras, as quais Deus de antemão preparou para que andemos nelas.",
+      "referencia": "Efésios 2.10"
+    }
+  ]
+}

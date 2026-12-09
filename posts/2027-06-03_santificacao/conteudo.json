@@ -1,0 +1,86 @@
+{
+  "data": "2027-06-03",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "Santificação",
+  "base": "BCW 35; 2Ts 2.13; Fp 2.12-13",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Deus vos escolheu desde o princípio para a salvação, pela santificação do Espírito e fé na verdade"
+  ],
+  "para_voce": {
+    "resumo": "O post explica de forma simples a doutrina da santificação com base no Breve Catecismo e nas Escrituras. A ideia central é mostrar que a transformação do crente é uma obra contínua da graça de Deus, que nos capacita a viver para a sua glória.",
+    "perguntas": [
+      {
+        "pergunta": "Se a santificação é obra de Deus, qual é o nosso papel?",
+        "resposta": "O nosso papel é cooperar com essa graça, buscando a obediência e os meios de graça que Deus instituiu, lembrando sempre que é Ele quem nos dá tanto o desejo quanto a força para agir."
+      },
+      {
+        "pergunta": "Por que a santificação é um processo que dura a vida toda?",
+        "resposta": "Porque ainda lutamos contra o pecado nesta vida, e a promessa da Bíblia é que seremos completamente transformados quando Cristo voltar."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre o livre-arbítrio detalhado na santificação ou sobre a perfeição cristã nesta vida, direi que vou conversar com o meu pastor sobre isso."
+  },
+  "titulo": "O que é santificação",
+  "etiqueta": "Breve Catecismo · Santificação",
+  "cenas": [
+    {
+      "narracao": "Você já percebeu que a vida cristã não para no dia em que cremos em Cristo?",
+      "texto": "A vida cristã continua",
+      "destaque": "continua",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "O Breve Catecismo de Westminster nos ajuda a entender o que a Bíblia ensina sobre a nossa transformação.",
+      "texto": "O que diz o Catecismo",
+      "destaque": "Catecismo",
+      "visual": "biblia"
+    },
+    {
+      "narracao": "A santificação é a obra da graça de Deus pela qual somos renovados em todo o nosso ser.",
+      "texto": "Renovados por Deus",
+      "destaque": "Renovados",
+      "visual": "luz"
+    },
+    {
+      "narracao": "Isso acontece à imagem de Deus, para que possamos viver de um modo que o agrada.",
+      "texto": "À imagem de Deus",
+      "destaque": "imagem",
+      "visual": "pessoa"
+    },
+    {
+      "narracao": "Tudo isso tem raiz na cruz de Cristo, que nos comprou e nos purificou para si mesmo.",
+      "texto": "A raiz na cruz",
+      "destaque": "cruz",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Como lemos em Segunda Tessalonicenses, capítulo dois, versículo treze, Deus vos escolheu desde o princípio para a salvação, pela santificação do Espírito e fé na verdade.",
+      "texto": "Santificação do Espírito",
+      "destaque": "Espírito",
+      "visual": "versiculo",
+      "referencia": "2 Tessalonicenses 2.13"
+    },
+    {
+      "narracao": "Essa obra é contínua e nos capacita a morrer cada vez mais para o pecado e a viver para a justiça.",
+      "texto": "Morrer para o pecado",
+      "destaque": "pecado",
+      "visual": "correntes"
+    },
+    {
+      "narracao": "Por isso, como Paulo escreve aos Filipenses no capítulo dois, devemos desenvolver a nossa salvação com temor e tremor, sabendo que é Deus quem opera em nós.",
+      "texto": "Deus opera em nós",
+      "destaque": "Deus opera",
+      "visual": "caminho"
+    },
+    {
+      "narracao": "Que o Senhor nos ajude a crescer na graça a cada dia, firmados na esperança do evangelho.",
+      "texto": "Crescer na graça",
+      "destaque": "crescer",
+      "visual": "criacao"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "data": "2027-11-30",
+  "formato": "post",
+  "serie": "Calendário IPB",
+  "tema": "Todo cristão é um teólogo",
+  "base": "Pv 9.10; 2Pe 3.18",
+  "ocasiao_ipb": "30/11 — Dia do Teólogo",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Provérbios 9.10"
+  ],
+  "para_voce": {
+    "resumo": "O post mostra que todo crente estuda a Deus de alguma forma e que a teologia não é apenas para pastores, mas para a vida de todo cristão. O fundamento é Cristo, a Palavra revelada.",
+    "perguntas": [
+      {
+        "pergunta": "Mas eu preciso estudar muito para ser considerado um teólogo?",
+        "resposta": "Não no sentido acadêmico. Significa apenas que você busca conhecer a Deus pela Bíblia no dia a dia."
+      },
+      {
+        "pergunta": "Onde entra Jesus nisso?",
+        "resposta": "Jesus é Aquele que nos revela o Pai e nos dá sabedoria para conhecê-Lo de verdade."
+      }
+    ],
+    "pastor": "O autor pode explicar que teologia é para todos os crentes; se houver dúvidas sobre o sacerdócio de todos os crentes, é melhor conversar com o pastor."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Dia do Teólogo",
+      "texto": "O temor do Senhor é o princípio da sabedoria, e o conhecimento do Santo é prudência.",
+      "referencia": "Provérbios 9.10"
+    }
+  ]
+}

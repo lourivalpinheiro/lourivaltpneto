@@ -1,0 +1,87 @@
+{
+  "data": "2027-01-07",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "A Bíblia é a nossa única regra de fé e prática",
+  "base": "BCW 2; 2Tm 3.16; Ef 2.20",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-latest",
+  "verificar": [
+    "Breve Catecismo de Westminster, Pergunta 2: 'A Palavra de Deus, que se acha nas Escrituras do Velho e do Novo Testamento, é a única regra para nos dirigir na maneira de o glorificar e gozar.'",
+    "2 Timóteo 3.16 na ARA: 'Toda a Escritura é inspirada por Deus e útil para o ensino, para a repreensão, para a correção, para a educação na justiça,'",
+    "Efésios 2.20 na ARA: 'edificados sobre o fundamento dos apóstolos e profetas, sendo ele mesmo, Cristo Jesus, a pedra angular;'"
+  ],
+  "para_voce": {
+    "resumo": "O post explica o princípio do Breve Catecismo sobre a Bíblia ser nossa única regra de fé e prática. Mostra que não dependemos de intuições ou tradições humanas para conhecer a Deus, pois Ele já se revelou de forma suficiente e perfeita nas Escrituras, cujo centro é a redenção em Jesus Cristo.",
+    "perguntas": [
+      {
+        "pergunta": "Se a Bíblia é a única regra, por que usamos confissões e catecismos?",
+        "resposta": "Os catecismos e confissões não estão no mesmo nível da Bíblia. Eles são resumos fiéis do que a própria Escritura ensina, servindo como uma ajuda útil para organizar o nosso aprendizado, mas sempre subordinados à Bíblia."
+      },
+      {
+        "pergunta": "O que significa 'regra de fé e prática'?",
+        "resposta": "Significa que a Bíblia define tanto aquilo em que devemos crer (nossa doutrina e confiança em Deus) quanto a maneira como devemos agir no dia a dia (nossa conduta moral e adoração)."
+      }
+    ],
+    "pastor": "Você pode explicar com tranquilidade a importância de ler a Bíblia e confiar nela como guia final; se surgirem debates técnicos sobre o cânon bíblico ou críticas textuais complexas, oriente o irmão a procurar o pastor da igreja."
+  },
+  "titulo": "A Bíblia Como Única Regra",
+  "etiqueta": "Breve Catecismo · Fé e Prática",
+  "cenas": [
+    {
+      "narracao": "Onde você busca direção quando precisa tomar decisões importantes sobre a sua vida e a sua fé?",
+      "texto": "Onde encontrar direção segura?",
+      "destaque": "direção segura",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "Vivemos cercados por conselhos e opiniões que mudam a cada instante, deixando o coração inquieto e sem rumo.",
+      "texto": "Mundo de incertezas",
+      "destaque": "incertezas",
+      "visual": "multidao"
+    },
+    {
+      "narracao": "Mas Deus não nos deixou no escuro. Ele próprio nos deu a Sua Palavra, revelada nas Sagradas Escrituras.",
+      "texto": "Deus falou na Escritura",
+      "destaque": "Escritura",
+      "visual": "biblia"
+    },
+    {
+      "narracao": "Aprendemos no Breve Catecismo que a Bíblia é a nossa única regra para saber como glorificar a Deus.",
+      "texto": "Nossa única regra",
+      "destaque": "única regra",
+      "visual": "lampada"
+    },
+    {
+      "narracao": "Isso significa que ela nos ensina com clareza exatamente em que devemos crer e como devemos viver todos os dias.",
+      "texto": "O que crer e viver",
+      "destaque": "crer e viver",
+      "visual": "caminho"
+    },
+    {
+      "narracao": "Em cada página, a Bíblia nos aponta para Jesus Cristo, a pedra angular sobre a qual edificamos a nossa vida.",
+      "texto": "Cristo no centro",
+      "destaque": "Cristo",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Foi na cruz e na ressurreição do Senhor Jesus que a promessa bíblica de salvação se cumpriu plenamente por nós.",
+      "texto": "Salvação consumada",
+      "destaque": "Salvação",
+      "visual": "tumulo_vazio"
+    },
+    {
+      "narracao": "Nossos sentimentos variam, mas a verdade do Senhor permanece para sempre como um guia seguro para a caminhada.",
+      "texto": "Verdade inabalável",
+      "destaque": "Verdade",
+      "visual": "luz"
+    },
+    {
+      "narracao": "Por isso, abra a Bíblia com humildade e oração, buscando conhecer mais a Cristo e viver para a Sua glória.",
+      "texto": "Viver para Sua glória",
+      "destaque": "Sua glória",
+      "visual": "pessoa"
+    }
+  ]
+}

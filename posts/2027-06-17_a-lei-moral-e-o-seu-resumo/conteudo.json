@@ -1,0 +1,93 @@
+{
+  "data": "2027-06-17",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "A lei moral e o seu resumo",
+  "base": "BCW 39-42; Mt 22.37-40; Rm 2.14-15",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-3.1-flash-lite",
+  "verificar": [
+    "Amarás o Senhor, teu Deus, de todo o teu coração, de toda a tua alma e de todo o teu entendimento.",
+    "Amarás o teu próximo como a ti mesmo."
+  ],
+  "para_voce": {
+    "resumo": "O post explica que a lei moral se resume no amor a Deus e ao próximo. Destaca que a falha humana em cumprir a lei aponta para a necessidade da obediência perfeita de Cristo.",
+    "perguntas": [
+      {
+        "pergunta": "Se Jesus resumiu a lei, os Dez Mandamentos ainda valem?",
+        "resposta": "Sim, os Dez Mandamentos continuam sendo a expressão da vontade de Deus para nós, e o resumo de Jesus nos ajuda a entender o espírito e a intenção de toda a lei."
+      },
+      {
+        "pergunta": "Como posso amar a Deus e ao próximo se sou falho?",
+        "resposta": "Nós amamos porque Ele nos amou primeiro. O nosso amor é uma resposta à graça de Deus, e crescemos nisso à medida que conhecemos mais a Jesus."
+      }
+    ],
+    "pastor": "Se alguém questionar sobre a validade da lei como regra de vida para o crente (terceiro uso da lei), recomendo conversar com o seu pastor para entender melhor a distinção entre lei e evangelho."
+  },
+  "titulo": "O resumo da lei de Deus",
+  "etiqueta": "Breve Catecismo · Lei Moral",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar em como resumir tudo o que Deus espera de nós? A Bíblia nos dá uma resposta clara.",
+      "texto": "O resumo da lei",
+      "destaque": "resumo",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "O Breve Catecismo de Westminster nos ensina que o dever que Deus exige do homem é a obediência à sua vontade revelada.",
+      "texto": "Obediência à vontade",
+      "destaque": "vontade",
+      "visual": "tabuas"
+    },
+    {
+      "narracao": "Essa vontade está resumida na lei moral, que nos foi dada originalmente no coração humano e, depois, escrita nas tábuas de pedra.",
+      "texto": "Lei escrita no coração",
+      "destaque": "coração",
+      "visual": "coracao"
+    },
+    {
+      "narracao": "O próprio Jesus resumiu essa lei de forma perfeita no Evangelho de Mateus, capítulo vinte e dois.",
+      "texto": "Jesus resumiu a lei",
+      "destaque": "Jesus",
+      "visual": "biblia"
+    },
+    {
+      "narracao": "Ele disse: Amarás o Senhor, teu Deus, de todo o teu coração, de toda a tua alma e de todo o teu entendimento.",
+      "texto": "Amarás o Senhor",
+      "destaque": "Amarás",
+      "visual": "versiculo",
+      "referencia": "Mateus 22.37"
+    },
+    {
+      "narracao": "E o segundo mandamento, semelhante a este, é: Amarás o teu próximo como a ti mesmo.",
+      "texto": "Amarás o teu próximo",
+      "destaque": "próximo",
+      "visual": "multidao"
+    },
+    {
+      "narracao": "Entretanto, por causa do pecado, nenhum de nós consegue cumprir essa lei perfeitamente por nossas próprias forças.",
+      "texto": "Ninguém cumpre sozinho",
+      "destaque": "sozinho",
+      "visual": "balanca"
+    },
+    {
+      "narracao": "É aqui que a cruz de Cristo se torna a nossa única esperança, pois Ele obedeceu a essa lei em nosso lugar.",
+      "texto": "Cristo obedeceu por nós",
+      "destaque": "Cristo",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Pela fé, a justiça de Jesus é creditada a nós, e agora, como seus filhos, temos o desejo de obedecer por gratidão.",
+      "texto": "Obediência por gratidão",
+      "destaque": "gratidão",
+      "visual": "caminho"
+    },
+    {
+      "narracao": "Que possamos viver hoje buscando amar a Deus e ao próximo, contando sempre com a graça que vem do nosso Salvador.",
+      "texto": "Viver em gratidão",
+      "destaque": "gratidão",
+      "visual": "igreja"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "data": "2027-07-08",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "3º mandamento: o nome de Deus",
+  "base": "BCW 53-56; Ex 20.7; Mt 6.9",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Não tomarás o nome do Senhor, teu Deus, em vão."
+  ],
+  "para_voce": {
+    "resumo": "Este post explica o terceiro mandamento de forma simples, mostrando que o nome de Deus reflete o Seu caráter. O foco é levar o leitor a perceber que falhamos nessa honra, mas que Jesus obedeceu perfeitamente e nos capacita a viver para a glória de Deus.",
+    "perguntas": [
+      {
+        "pergunta": "Usar uma expressão de costume sem pensar é quebrar este mandamento?",
+        "resposta": "O mandamento nos chama a um cuidado sincero com o uso das coisas sagradas, evitando tratar com banalidade aquilo que pertence a Deus."
+      },
+      {
+        "pergunta": "Como posso vigiar melhor o meu falar?",
+        "resposta": "Podemos pedir que o Senhor renove os nossos pensamentos e nos ajude a usar as palavras para abençoar e louvar."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre casos específicos de palavras ou expressões populares, oriente a conversar com o pastor da igreja local."
+  },
+  "titulo": "O Nome de Deus",
+  "etiqueta": "Breve Catecismo de Westminster",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar na seriedade de usarmos o nome do Criador em nossas conversas do dia a dia?",
+      "texto": "O nome de Deus",
+      "destaque": "nome",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "O terceiro mandamento nos ensina que não devemos tomar o nome do Senhor de maneira vazia ou desrespeitosa.",
+      "texto": "Não tomar em vão",
+      "destaque": "em vão",
+      "visual": "tabuas"
+    },
+    {
+      "narracao": "Na Bíblia, em Êxodo, capítulo vinte, versículo sete, lemos: Não tomarás o nome do Senhor, teu Deus, em vão.",
+      "texto": "Não tomarás o nome",
+      "destaque": "Senhor",
+      "visual": "versiculo",
+      "referencia": "Êxodo 20.7"
+    },
+    {
+      "narracao": "Isso significa que o nome Dele representa quem Ele é, a Sua santidade, a Sua glória e o Seu caráter perfeito.",
+      "texto": "Quem Deus é",
+      "destaque": "santidade",
+      "visual": "luz"
+    },
+    {
+      "narracao": "O Breve Catecismo nos lembra que somos chamados para honrar a Deus com o nosso falar e o nosso viver.",
+      "texto": "Honrar a Deus",
+      "destaque": "honrar",
+      "visual": "biblia"
+    },
+    {
+      "narracao": "Infelizmente, por causa do nosso pecado, muitas vezes tratamos as coisas sagradas com descuido e leviandade.",
+      "texto": "Nossas falhas",
+      "destaque": "pecado",
+      "visual": "correntes"
+    },
+    {
+      "narracao": "É por isso que precisamos olhar para Jesus Cristo, Aquele que sempre honrou perfeitamente o nome do Pai em nosso lugar.",
+      "texto": "Cristo obedece",
+      "destaque": "Jesus",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Pela graça de Cristo, recebemos um coração transformado para que o nosso falar reflita a bondade do Senhor.",
+      "texto": "Coração transformado",
+      "destaque": "graça",
+      "visual": "coracao"
+    },
+    {
+      "narracao": "Que possamos pedir ajuda a Deus para que as nossas palavras sejam sempre cheias de respeito e louvor.",
+      "texto": "Viver para a glória",
+      "destaque": "louvor",
+      "visual": "caminho"
+    }
+  ]
+}

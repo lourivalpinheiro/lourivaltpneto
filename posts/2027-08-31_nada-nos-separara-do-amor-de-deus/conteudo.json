@@ -1,0 +1,39 @@
+{
+  "data": "2027-08-31",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Nada nos separará do amor de Deus",
+  "base": "Rm 8.38-39",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Romanos 8.38-39"
+  ],
+  "para_voce": {
+    "resumo": "O post traz o texto de Romanos 8 sobre a segurança eterna do crente. Mostra que o amor de Deus em Cristo é inabalável, independentemente das circunstâncias ou fraquezas.",
+    "perguntas": [
+      {
+        "pergunta": "Como posso ter certeza de que sou amado por Deus mesmo quando falho?",
+        "resposta": "A nossa segurança não está na força do nosso amor por Deus, mas na firmeza do amor dEle por nós em Cristo Jesus, que nunca falha."
+      },
+      {
+        "pergunta": "Isso significa que posso viver de qualquer maneira porque já estou salvo?",
+        "resposta": "De modo algum. Quem é alcançado pelo amor de Deus em Cristo recebe um novo coração e deseja viver para agradá-Lo."
+      },
+      {
+        "pergunta": "E se eu passar por um momento de grande sofrimento e duvidar da minha fé?",
+        "resposta": "O apóstolo Paulo diz que nem as tribulações nos separam desse amor. Quando fraquejamos, a graça de Cristo nos sustenta."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre a doutrina da perseverança dos santos de forma muito técnica, vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Estou certo de que nem a morte, nem a vida, nem os anjos, nem os poderes, nem o presente, nem o futuro, nem criatura alguma poderá separar-nos do amor de Deus, que está em Cristo Jesus, nosso Senhor.",
+      "referencia": "Romanos 8.38-39"
+    }
+  ]
+}

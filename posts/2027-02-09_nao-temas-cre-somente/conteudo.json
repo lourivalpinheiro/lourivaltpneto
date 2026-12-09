@@ -1,0 +1,35 @@
+{
+  "data": "2027-02-09",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Não temas, crê somente",
+  "base": "Mc 5.36",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Marcos 5.36"
+  ],
+  "para_voce": {
+    "resumo": "O post traz o texto de Marcos 5.36 para lembrar que, em momentos de medo e angústia, somos chamados a confiar em Cristo. Ele é soberano sobre todas as coisas, inclusive sobre a morte, e nos dá paz.",
+    "perguntas": [
+      {
+        "pergunta": "Como posso crer quando tudo parece dar errado?",
+        "resposta": "A nossa fé não depende das circunstâncias, mas da pessoa de Cristo, que já provou o seu amor por nós na cruz."
+      },
+      {
+        "pergunta": "Ter medo é falta de fé?",
+        "resposta": "O medo é um sentimento comum na nossa fraqueza, mas a Bíblia nos convida a entregar essa ansiedade a Deus e confiar na palavra Dele."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre como Deus age em relação aos milagres hoje em dia comparado aos tempos bíblicos, vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Não temas, crê somente.",
+      "referencia": "Marcos 5.36"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "data": "2027-04-27",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Que é o homem para que dele te lembres?",
+  "base": "Sl 8.3-4",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Salmo 8.3-4"
+  ],
+  "para_voce": {
+    "resumo": "O post lembra que, diante da grandiosidade da criação, o ser humano é pequeno, mas é alvo do amor e da atenção de Deus. A centralidade está em Cristo, que se fez homem para nos visitar e salvar.",
+    "perguntas": [
+      {
+        "pergunta": "Como Deus pode se importar comigo se o universo é tão grande?",
+        "resposta": "Porque Deus não mede o nosso valor pelo tamanho físico, mas pelo seu amor em Cristo, que nos resgatou."
+      },
+      {
+        "pergunta": "O que significa dizer que Deus nos visita?",
+        "resposta": "Significa que Ele se aproximou de nós na pessoa de Jesus Cristo para nos trazer salvação."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre detalhes da criação e da ciência, mantenha o foco na grandeza de Deus e na encarnação de Cristo; para questões mais complexas sobre cosmologia e teologia, consulte o seu pastor."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Quando vejo os teus céus, obra dos teus dedos, a lua e as estrelas que preparaste, que é o homem para que dele te lembres? e o filho do homem, para que o visites?",
+      "referencia": "Salmo 8.3-4"
+    }
+  ]
+}

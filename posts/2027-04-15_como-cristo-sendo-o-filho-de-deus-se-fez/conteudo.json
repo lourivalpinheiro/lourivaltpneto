@@ -1,0 +1,79 @@
+{
+  "data": "2027-04-15",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "Como Cristo, sendo o Filho de Deus, se fez homem",
+  "base": "BCW 22; Hb 2.14-17; Hb 4.15",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-3.5-flash",
+  "verificar": [
+    "Porque não temos um sumo sacerdote que não possa compadecer-se das nossas fraquezas; antes, foi ele tentado em todas as coisas, à nossa semelhança, mas sem pecado. (Hebreus 4.15)"
+  ],
+  "para_voce": {
+    "resumo": "Este post explica a Pergunta 22 do Breve Catecismo de Westminster sobre a união hipostática de forma simples. Mostra que Jesus é 100% Deus e 100% homem em uma só pessoa, nascido de Maria e sem pecado, para ser nosso Salvador e Mediador perfeito. O objetivo é confortar o crente ao saber que Cristo compreende nossas fraquezas.",
+    "perguntas": [
+      {
+        "pergunta": "Se Jesus é Deus, como Ele pôde sentir fome e cansaço?",
+        "resposta": "Porque ao se encarnar Ele assumiu uma natureza humana real e completa, com corpo e alma humanos, sujeita às limitações deste mundo, porém sem pecado."
+      },
+      {
+        "pergunta": "Por que era necessário que o Salvador fosse homem e Deus ao mesmo tempo?",
+        "resposta": "Como homem, Ele podia nos representar e pagar a dívida humana na cruz. Como Deus, o valor do Seu sacrifício é infinito para salvar o Seu povo."
+      }
+    ],
+    "pastor": "Explique com simplicidade as duas naturezas de Cristo numa só pessoa; se a conversa avançar para debates históricos profundos sobre heresias cristológicas anticatólicas ou bizantinas, recomende conversar com o pastor."
+  },
+  "titulo": "Como Deus se tornou homem?",
+  "etiqueta": "Breve Catecismo · Pergunta 22",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar no mistério da encarnação? Como o Filho de Deus, que criou o universo, pôde se tornar um de nós?",
+      "texto": "Como Deus se tornou homem?",
+      "destaque": "homem",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "A Bíblia nos ensina que o Filho de Deus assumiu um corpo verdadeiro e uma alma humana, nascendo da virgem Maria.",
+      "texto": "Deus verdadeiramente homem",
+      "destaque": "homem",
+      "visual": "estrela"
+    },
+    {
+      "narracao": "Ele não deixou de ser Deus. Pela ação do Espírito Santo, duas naturezas completas se uniram em uma só pessoa.",
+      "texto": "Sem deixar de ser Deus",
+      "destaque": "Deus",
+      "visual": "luz"
+    },
+    {
+      "narracao": "Jesus sentiu fome, cansaço, tristeza e todas as limitações humanas. Ele viveu a nossa realidade de forma real e completa.",
+      "texto": "Passou pelas nossas dores",
+      "destaque": "dores",
+      "visual": "caminho"
+    },
+    {
+      "narracao": "Contudo, em tudo Ele foi tentado, mas permaneceu totalmente sem pecado. Ele viveu a vida perfeita que nós não conseguimos viver.",
+      "texto": "Sem nenhum pecado",
+      "destaque": "pecado",
+      "visual": "correntes"
+    },
+    {
+      "narracao": "Ele se fez homem para poder morrer em nosso lugar. Somente um homem podia representar os homens, e somente Deus podia suportar o castigo.",
+      "texto": "O motivo da encarnação",
+      "destaque": "encarnação",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Por causa disso, hoje temos um Salvador que nos entende perfeitamente em nossas fraquezas e intercede por nós diante do Pai.",
+      "texto": "Um Salvador que compreende",
+      "destaque": "compreende",
+      "visual": "ovelha"
+    },
+    {
+      "narracao": "Na próxima vez que sentir o peso das dificuldades, lembre-se de que Jesus conhece as suas lutas. Vá até Ele em oração.",
+      "texto": "Confie em Jesus hoje",
+      "destaque": "Confie",
+      "visual": "igreja"
+    }
+  ]
+}

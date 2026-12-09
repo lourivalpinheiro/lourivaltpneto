@@ -1,0 +1,35 @@
+{
+  "data": "2027-03-02",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "De que adianta ganhar o mundo inteiro?",
+  "base": "Mc 8.36",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Pois que aproveita ao homem ganhar o mundo inteiro e perder a sua alma? - Marcos 8.36"
+  ],
+  "para_voce": {
+    "resumo": "O post traz a pergunta de Jesus sobre o valor da alma humana em comparação com o mundo inteiro. Mostra que nenhuma conquista terrena se compara à salvação que temos em Cristo.",
+    "perguntas": [
+      {
+        "pergunta": "Como não focar tanto nas coisas materiais?",
+        "resposta": "Lembrando diariamente do sacrifício de Cristo e entendendo que a nossa maior alegria e segurança estão Nele e não nas coisas que passam."
+      },
+      {
+        "pergunta": "Perder a alma significa o quê?",
+        "resposta": "Significa estar separado de Deus para sempre, sem a vida e a comunhão que só Jesus pode nos dar."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre o estado eterno dos que nunca ouviram o evangelho ou sobre detalhes complexos da perdição, vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Pois que aproveita ao homem ganhar o mundo inteiro e perder a sua alma?",
+      "referencia": "Marcos 8.36"
+    }
+  ]
+}

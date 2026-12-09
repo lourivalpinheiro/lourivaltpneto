@@ -1,0 +1,95 @@
+{
+  "data": "2027-09-30",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "Os meios de graça e a Palavra",
+  "base": "BCW 88-90; At 2.41-42; Sl 119.11",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Atos 2.42",
+    "Salmo 119.11"
+  ],
+  "para_voce": {
+    "resumo": "Este post explica de forma simples a base dos meios de graça segundo o Breve Catecismo, focando na Palavra de Deus como principal instrumento que Cristo usa para nos abençoar. A ideia é mostrar que Deus usa meios ordinários para sustentar a nossa fé.",
+    "perguntas": [
+      {
+        "pergunta": "O que são exatamente os meios de graça?",
+        "resposta": "São os instrumentos instituídos por Cristo para comunicar os benefícios da salvação aos crentes, como a Palavra, os sacramentos e a oração."
+      },
+      {
+        "pergunta": "Por que a Palavra é o principal meio?",
+        "resposta": "Porque é através dela que conhecemos a vontade de Deus e a pessoa de Jesus Cristo, sendo o instrumento que o Espírito Santo usa para gerar e fortalecer a fé."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre a eficácia exata dos sacramentos comparada à Palavra, direi para conversar com o pastor."
+  },
+  "titulo": "Como Deus nos abençoa?",
+  "etiqueta": "Breve Catecismo · Meios de Graça",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar como Deus age na nossa vida no dia a dia?",
+      "texto": "Como Deus age?",
+      "destaque": "Deus age",
+      "visual": "pergunta",
+      "referencia": ""
+    },
+    {
+      "narracao": "O Breve Catecismo de Westminster nos ensina que Cristo nos comunica os benefícios da salvação.",
+      "texto": "Os benefícios da salvação",
+      "destaque": "benefícios",
+      "visual": "cruz",
+      "referencia": ""
+    },
+    {
+      "narracao": "Ele faz isso usando meios ordenados por Ele mesmo, chamados de meios de graça.",
+      "texto": "Meios de graça",
+      "destaque": "meios de graça",
+      "visual": "luz",
+      "referencia": ""
+    },
+    {
+      "narracao": "Os principais meios são a leitura e a pregação da Palavra, os sacramentos e a oração.",
+      "texto": "Palavra, sacramentos e oração",
+      "destaque": "Palavra",
+      "visual": "biblia",
+      "referencia": ""
+    },
+    {
+      "narracao": "A Bíblia diz em Atos, capítulo dois, versículo quarenta e dois, que a igreja perseverava na doutrina dos apóstolos.",
+      "texto": "Perseveravam na doutrina",
+      "destaque": "doutrina",
+      "visual": "igreja",
+      "referencia": "Atos 2.42"
+    },
+    {
+      "narracao": "Isso significa que ouvir a Palavra de Deus é o principal instrumento para a nossa fé crescer.",
+      "texto": "A fé cresce",
+      "destaque": "fé cresce",
+      "visual": "criacao",
+      "referencia": ""
+    },
+    {
+      "narracao": "O salmista escreveu escondi a tua palavra no meu coração para não pecar contra ti.",
+      "texto": "Escondi a tua palavra",
+      "destaque": "sua palavra",
+      "visual": "lampada",
+      "referencia": "Salmo 119.11"
+    },
+    {
+      "narracao": "Jesus Cristo é o centro de tudo isso, pois Ele é a Palavra viva que nos resgatou.",
+      "texto": "Cristo é a Palavra",
+      "destaque": "Palavra viva",
+      "visual": "coracao",
+      "referencia": ""
+    },
+    {
+      "narracao": "Que possamos valorizar a leitura da Bíblia e buscar a comunhão na igreja todos os dias.",
+      "texto": "Busquem a Palavra",
+      "destaque": "valorizar",
+      "visual": "caminho",
+      "referencia": ""
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "data": "2027-07-13",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Não me envergonho do evangelho",
+  "base": "Rm 1.16",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Pois não me envergonho do evangelho, porque é o poder de Deus para a salvação de todo aquele que crê (Romanos 1.16)"
+  ],
+  "para_voce": {
+    "resumo": "O post lembra que o evangelho não deve ser motivo de vergonha, mas de confiança, pois é o poder de Deus para salvar. A centralidade está na obra de Cristo, que nos reconciliou com o Pai e nos dá ousadia para testemunhar.",
+    "perguntas": [
+      {
+        "pergunta": "Como não ter vergonha da fé no dia a dia?",
+        "resposta": "Lembrando que o poder não está em nós, mas na mensagem de Cristo, e pedindo ao Senhor coragem para falar dele com mansidão."
+      },
+      {
+        "pergunta": "O que significa dizer que o evangelho é o poder de Deus?",
+        "resposta": "Significa que é o meio que Deus usa para transformar corações e salvar pecadores, algo que nenhuma força humana consegue fazer."
+      }
+    ],
+    "pastor": "Fique no testemunho simples da suficiência da cruz; se surgirem dúvidas profundas sobre predestinação e eficácia da graça no texto de Romanos, vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Pois não me envergonho do evangelho, porque é o poder de Deus para a salvação de todo aquele que crê.",
+      "referencia": "Romanos 1.16"
+    }
+  ]
+}

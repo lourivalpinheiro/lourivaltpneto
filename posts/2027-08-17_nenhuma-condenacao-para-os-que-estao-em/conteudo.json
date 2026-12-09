@@ -1,0 +1,35 @@
+{
+  "data": "2027-08-17",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Nenhuma condenação para os que estão em Cristo",
+  "base": "Rm 8.1",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Romanos 8.1"
+  ],
+  "para_voce": {
+    "resumo": "O post traz o versículo central da segurança da salvação em Romanos 8.1. Explica que a ausência de condenação é exclusiva para os que estão unidos a Cristo pela fé, fundamentada na obra de Jesus e não em nossos méritos.",
+    "perguntas": [
+      {
+        "pergunta": "Como posso ter certeza de que não há condenação para mim?",
+        "resposta": "A nossa certeza não está em nossa fidelidade, mas na obra perfeita de Jesus Cristo por nós na cruz."
+      },
+      {
+        "pergunta": "Isso significa que posso viver de qualquer maneira?",
+        "resposta": "De modo nenhum. Quem está em Cristo foi transformado pelo Espírito Santo e deseja viver para a glória de Deus, embora ainda tropece."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre a segurança eterna e a perseverança dos santos de forma a negar a necessidade de santificação, vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Portanto, agora, nenhuma condenação há para os que estão em Cristo Jesus.",
+      "referencia": "Romanos 8.1"
+    }
+  ]
+}

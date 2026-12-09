@@ -1,0 +1,77 @@
+{
+  "data": "2027-07-15",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "4º mandamento: o Dia do Senhor",
+  "base": "BCW 57-62; Ex 20.8-11; Ap 1.10",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-3.5-flash",
+  "verificar": [],
+  "para_voce": {
+    "resumo": "O quarto mandamento exige a santificação de um dia em sete para o descanso e culto a Deus. Na antiga aliança, esse dia era o sábado; com a ressurreição de Cristo no primeiro dia da semana, a igreja cristã passou a guardar o domingo como o Dia do Senhor.",
+    "perguntas": [
+      {
+        "pergunta": "Por que os cristãos guardam o domingo e não o sábado?",
+        "resposta": "Porque Jesus ressuscitou no primeiro dia da semana (o domingo). Desde os apóstolos, a igreja cristã se reúne nesse dia para celebrar a vitória de Cristo sobre a morte."
+      },
+      {
+        "pergunta": "É pecado trabalhar no domingo?",
+        "resposta": "O catecismo ensina que obras de necessidade e de misericórdia (como serviços de saúde e emergência) são permitidas, mas devemos evitar trabalhos comuns que desviam o foco do descanso e da adoração."
+      }
+    ],
+    "pastor": "Se perguntarem sobre detalhes teológicos acerca da transição do sábado para o domingo ou sobre casuística em empregos de escala no domingo, oriente o irmão a conversar com o pastor da igreja local."
+  },
+  "titulo": "Por que guardamos o Dia do Senhor",
+  "etiqueta": "Breve Catecismo · Quarto Mandamento",
+  "cenas": [
+    {
+      "narracao": "Você já sentiu que a rotina consome todas as suas forças e que nunca há tempo para descansar de verdade?",
+      "texto": "Por que guardamos o Dia do Senhor",
+      "destaque": "Dia do Senhor",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "No quarto mandamento, Deus estabeleceu um dia em sete para ser separado das tarefas comuns e dedicado à adoração.",
+      "texto": "Um dia separado para Deus",
+      "destaque": "separado",
+      "visual": "tabuas"
+    },
+    {
+      "narracao": "Desde a criação, o próprio Senhor trabalhou seis dias e abençoou o dia de descanso, nos dando um padrão com sabedoria.",
+      "texto": "O padrão da criação",
+      "destaque": "padrão",
+      "visual": "criacao"
+    },
+    {
+      "narracao": "No Antigo Testamento, o povo guardava o sábado. Com o Novo Testamento, a igreja passou a se reunir no domingo.",
+      "texto": "Do sábado ao domingo",
+      "destaque": "domingo",
+      "visual": "igreja"
+    },
+    {
+      "narracao": "Esse foi o dia em que Jesus Cristo ressuscitou vitorioso sobre a morte, garantindo o nosso descanso definitivo e a salvação.",
+      "texto": "A ressurreição de Cristo",
+      "destaque": "ressurreição",
+      "visual": "tumulo_vazio"
+    },
+    {
+      "narracao": "Na cruz, Ele pagou nossas dívidas. Por causa da sua obra perfeita, a nossa adoração aos domingos é alegre e graciosa.",
+      "texto": "Descanso conquistado na cruz",
+      "destaque": "conquistado",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Guardar o Dia do Senhor não é um fardo, mas a oportunidade de renovar as forças na Palavra e na comunhão dos irmãos.",
+      "texto": "Renovo na Palavra e comunhão",
+      "destaque": "Renovo",
+      "visual": "biblia"
+    },
+    {
+      "narracao": "Separar este dia nos lembra que não somos escravos da produtividade, pois o nosso verdadeiro sustento vem de Deus.",
+      "texto": "Livres para descansar em Deus",
+      "destaque": "Livres",
+      "visual": "caminho"
+    }
+  ]
+}

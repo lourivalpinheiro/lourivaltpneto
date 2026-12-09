@@ -1,0 +1,35 @@
+{
+  "data": "2027-12-05",
+  "formato": "post",
+  "serie": "Quem é Deus? (BCW 4)",
+  "tema": "Deus é glorioso",
+  "base": "Is 42.8",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Isaías 42.8"
+  ],
+  "para_voce": {
+    "resumo": "Este post destaca a exclusividade da glória de Deus, conforme Isaías 42.8. O objetivo é lembrar que Deus não divide a sua honra com ídolos ou com o homem, e que toda a nossa existência deve apontar para Ele, especialmente por meio da obra de Cristo.",
+    "perguntas": [
+      {
+        "pergunta": "O que significa dizer que Deus não divide a sua glória?",
+        "resposta": "Significa que Ele é o Criador e único digno de todo louvor e adoração, não havendo outro igual a Ele."
+      },
+      {
+        "pergunta": "Como Cristo se relaciona com a glória de Deus?",
+        "resposta": "Cristo é a expressa imagem da glória de Deus e veio para nos reconciliar com o Pai, para que possamos viver para o louvor da sua graça."
+      }
+    ],
+    "pastor": "Se surgir alguma dúvida profunda sobre os atributos in comunicáveis de Deus, direi: vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Quem é Deus",
+      "texto": "Eu sou o Senhor, este é o meu nome; a minha glória, não a darei a outrem, nem a minha honra, às imagens de escultura.",
+      "referencia": "Isaías 42.8"
+    }
+  ]
+}

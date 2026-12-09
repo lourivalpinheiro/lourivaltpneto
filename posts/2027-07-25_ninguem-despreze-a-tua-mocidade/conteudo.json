@@ -1,0 +1,36 @@
+{
+  "data": "2027-07-25",
+  "formato": "post",
+  "serie": "Calendário IPB",
+  "tema": "Ninguém despreze a tua mocidade",
+  "base": "1Tm 4.12; Sl 119.9",
+  "ocasiao_ipb": "4º domingo de julho — Dia do Adolescente Presbiteriano",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "1 Timóteo 4.12",
+    "Salmo 119.9"
+  ],
+  "para_voce": {
+    "resumo": "O post homenageia o Dia do Adolescente Presbiteriano, destacando o texto de 1 Timóteo 4.12 sobre a mocidade. Mostra que o padrão exigido aponta para a obra perfeita de Cristo, nossa justiça.",
+    "perguntas": [
+      {
+        "pergunta": "Ser jovem na igreja hoje é muito difícil?",
+        "resposta": "Sim, há muitos desafios, mas a graça de Deus nos sustenta e a Sua Palavra nos guia em comunhão com os irmãos."
+      },
+      {
+        "pergunta": "O que significa ser padrão dos fiéis?",
+        "resposta": "Significa viver de maneira que glorifique a Deus nas atitudes diárias, refletindo o caráter de Cristo para as outras pessoas."
+      }
+    ],
+    "pastor": "Para dúvidas específicas sobre a organização interna da igreja ou liderança juvenil, vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Dia do Adolescente",
+      "texto": "Ninguém despreze a tua mocidade; pelo contrário, torna-te padrão dos fiéis, na palavra, no procedimento, no amor, na fé, na pureza.",
+      "referencia": "1 Timóteo 4.12"
+    }
+  ]
+}

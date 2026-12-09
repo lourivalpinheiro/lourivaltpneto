@@ -1,0 +1,86 @@
+{
+  "data": "2027-05-13",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "A vocação eficaz",
+  "base": "BCW 31; 2Tm 1.9; Ez 36.26-27",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Deus nos salvou e chamou com santa vocação"
+  ],
+  "para_voce": {
+    "resumo": "Este post explica a doutrina da vocação eficaz de forma simples, baseada no Breve Catecismo e nos textos de Segunda Timóteo e Ezequiel. A ideia central é mostrar que a conversão é obra exclusiva da graça de Deus, que muda o nosso coração e nos atrai para Cristo.",
+    "perguntas": [
+      {
+        "pergunta": "Se Deus nos chama de forma eficaz, o ser humano não tem nenhuma responsabilidade?",
+        "resposta": "A Bíblia ensina que Deus opera em nós e, ao mesmo tempo, nós nos arrependemos e cremos. Deus transforma o nosso coração para que nós mesmos desejemos a Cristo."
+      },
+      {
+        "pergunta": "Como posso saber se fui chamado por Deus?",
+        "resposta": "Se você confia em Cristo para a salvação e deseja viver em obediência à Palavra de Deus, essa é a evidência da obra do Espírito Santo na sua vida."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre a ordem exata da salvação e o livre arbítrio em profundidade, é melhor sugerir uma conversa com o pastor."
+  },
+  "titulo": "Deus chama e nós respondemos",
+  "etiqueta": "Breve Catecismo de Westminster",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar no que acontece quando Deus decide transformar a nossa vida?",
+      "texto": "Como Deus transforma vidas?",
+      "destaque": "transforma vidas",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "O Breve Catecismo nos lembra que existe um chamado especial de Deus que muda tudo.",
+      "texto": "O chamado que muda tudo",
+      "destaque": "chamado",
+      "visual": "biblia"
+    },
+    {
+      "narracao": "A Bíblia nos mostra que não viemos até Ele por nossa própria força ou mérito.",
+      "texto": "Não foi por nossa força",
+      "destaque": "nossa força",
+      "visual": "balanca"
+    },
+    {
+      "narracao": "Em Segunda Timóteo, capítulo um, versículo nove, lemos que Deus nos salvou e chamou com santa vocação.",
+      "texto": "Santa vocação",
+      "destaque": "santa vocação",
+      "visual": "versiculo",
+      "referencia": "2 Timóteo 1.9"
+    },
+    {
+      "narracao": "Esse chamado é eficaz porque vem acompanhado da graça que nos foi dada em Cristo antes dos tempos.",
+      "texto": "Graça dada em Cristo",
+      "destaque": "Cristo",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Quando Ele chama, Ele também nos dá um coração novo, como está prometido em Ezequiel.",
+      "texto": "Um coração novo",
+      "destaque": "coração novo",
+      "visual": "coracao"
+    },
+    {
+      "narracao": "O Espírito Santo remove o nosso coração insensível e nos capacita a andar nos caminhos do Senhor.",
+      "texto": "Espírito Santo atuando",
+      "destaque": "Espírito Santo",
+      "visual": "luz"
+    },
+    {
+      "narracao": "Isso significa que a iniciativa da nossa salvação pertence inteiramente a Deus, para a glória Dele.",
+      "texto": "A iniciativa é de Deus",
+      "destaque": "Deus",
+      "visual": "trono"
+    },
+    {
+      "narracao": "Que possamos descansar na graça desse chamado e caminhar hoje com gratidão e alegria.",
+      "texto": "Caminhar com gratidão",
+      "destaque": "gratidão",
+      "visual": "caminho"
+    }
+  ]
+}

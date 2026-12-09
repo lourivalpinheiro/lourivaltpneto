@@ -1,0 +1,87 @@
+{
+  "data": "2027-05-20",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "Justificação: declarados justos em Cristo",
+  "base": "BCW 32-33; Rm 3.24; 2Co 5.21",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "sendo justificados gratuitamente por sua graça"
+  ],
+  "para_voce": {
+    "resumo": "O post explica a doutrina da justificação de forma simples, usando o Breve Catecismo e as Escrituras. O foco é mostrar que a justificação é forense (somos declarados justos) e baseada exclusivamente na justiça de Cristo imputada a nós, recebida somente pela fé.",
+    "perguntas": [
+      {
+        "pergunta": "Se sou justificado sem obras, posso viver de qualquer maneira?",
+        "resposta": "A verdadeira fé sempre produz frutos de obediência e gratidão, como a Bíblia nos ensina, pois quem foi perdoado deseja viver para agradar a Deus."
+      },
+      {
+        "pergunta": "O que significa ser declarado justo?",
+        "resposta": "Significa que Deus olha para nós e, por causa de Cristo, nos vê sem culpa, como se tivéssemos cumprido toda a lei perfeitamente."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre a diferença exata entre justificação e santificação, explique o básico e diga: vou conversar com o meu pastor sobre isso para aprofundarmos juntos."
+  },
+  "titulo": "Declarados justos em Cristo",
+  "etiqueta": "Breve Catecismo · Justificação",
+  "cenas": [
+    {
+      "narracao": "Como podemos ser justos diante de Deus, tendo em vista que todos nós erramos?",
+      "texto": "Justos diante de Deus",
+      "destaque": "Deus",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "O Breve Catecismo de Westminster nos lembra que a justificação é um ato da graça livre de Deus.",
+      "texto": "Graça livre de Deus",
+      "destaque": "graça",
+      "visual": "luz"
+    },
+    {
+      "narracao": "Isso significa que Ele perdoa todos os nossos pecados e nos aceita.",
+      "texto": "Perdão e aceitação",
+      "destaque": "perdão",
+      "visual": "coracao"
+    },
+    {
+      "narracao": "Não fazemos nada para merecer isso. Somos aceitos por causa da justiça de Cristo.",
+      "texto": "Justiça de Cristo",
+      "destaque": "Cristo",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Como está escrito em Romanos, capítulo três, verso vinte e quatro: sendo justificados gratuitamente por sua graça.",
+      "texto": "Justificados gratuitamente",
+      "destaque": "gratuitamente",
+      "visual": "versiculo",
+      "referencia": "Romanos 3.24"
+    },
+    {
+      "narracao": "Essa justiça perfeita de Cristo é creditada a nós, e Ele levou sobre Si os nossos pecados na cruz.",
+      "texto": "Creditados por Cristo",
+      "destaque": "creditados",
+      "visual": "correntes"
+    },
+    {
+      "narracao": "O apóstolo Paulo explica isso em Segunda Coríntios, capítulo cinco, verso vinte e um.",
+      "texto": "A troca na cruz",
+      "destaque": "troca",
+      "visual": "versiculo",
+      "referencia": "2 Coríntios 5.21"
+    },
+    {
+      "narracao": "Por isso, diante do Criador, já não somos contados como culpados, mas como filhos amados.",
+      "texto": "Contados como filhos",
+      "destaque": "filhos",
+      "visual": "pessoa"
+    },
+    {
+      "narracao": "Que essa verdade traga paz ao seu coração hoje, vivendo alegre na esperança da salvação.",
+      "texto": "Paz na salvação",
+      "destaque": "paz",
+      "visual": "caminho"
+    }
+  ]
+}

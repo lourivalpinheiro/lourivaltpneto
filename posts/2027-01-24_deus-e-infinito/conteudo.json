@@ -1,0 +1,35 @@
+{
+  "data": "2027-01-24",
+  "formato": "post",
+  "serie": "Quem é Deus? (BCW 4)",
+  "tema": "Deus é infinito",
+  "base": "1Rs 8.27",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-latest",
+  "verificar": [
+    "1 Reis 8.27: \"Mas, de fato, habitaria Deus sobre a terra? Eis que os céus e até o céu dos céus te não podem conter, quanto menos esta casa que eu edifiquei?\" (ARA)"
+  ],
+  "para_voce": {
+    "resumo": "O post ensina o atributo da infinitude de Deus com base em 1 Reis 8.27 e na pergunta 4 do Breve Catecismo. Deus não tem limites espaciais ou temporais, e o ápice dessa realidade é a encarnação de Cristo, onde o Infinito se fez homem para nos salvar.",
+    "perguntas": [
+      {
+        "pergunta": "O que significa dizer que Deus é infinito?",
+        "resposta": "Significa que Deus não tem limites nem no espaço nem no tempo, e é perfeito e inesgotável em tudo o que Ele é."
+      },
+      {
+        "pergunta": "Se os céus não podem conter a Deus, por que vamos à igreja no domingo?",
+        "resposta": "Porque não vamos à igreja para prender Deus em quatro paredes, mas para nos reunir como seu povo obedecendo ao mandamento de adorá-lo juntos."
+      }
+    ],
+    "pastor": "Você pode explicar com tranquilidade a ideia geral de que Deus é maior que tudo, mas se a conversa entrar em debates filosóficos sobre onipresença, espaço e tempo, diga com naturalidade que vai conversar com seu pastor."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Quem é Deus?",
+      "texto": "Mas, de fato, habitaria Deus sobre a terra? Eis que os céus e até o céu dos céus te não podem conter, quanto menos esta casa que eu edifiquei?",
+      "referencia": "1 Reis 8.27"
+    }
+  ]
+}

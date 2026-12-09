@@ -1,0 +1,80 @@
+{
+  "data": "2027-11-04",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "Pai nosso, que estás nos céus",
+  "base": "BCW 100; Mt 6.9; Rm 8.15",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Romanos 8.15"
+  ],
+  "para_voce": {
+    "resumo": "O post explica a primeira parte da Oração Dominical segundo o Breve Catecismo, mostrando que a paternidade de Deus nos dá acesso livre a Ele por Cristo. A ideia é afastar a visão de um Deus distante e destacar a adoção espiritual.",
+    "perguntas": [
+      {
+        "pergunta": "Qualquer pessoa pode chamar Deus de Pai?",
+        "resposta": "Todos são criados por Deus, mas a Bíblia ensina que a adoção como filhos vem por meio da fé em Jesus Cristo."
+      },
+      {
+        "pergunta": "Por que dizemos que Ele está nos céus se Deus está em todo lugar?",
+        "resposta": "Significa a Sua exaltação e poder soberano acima de tudo, não que Ele esteja preso a um lugar físico."
+      }
+    ],
+    "pastor": "Se houver dúvidas mais complexas sobre a diferença entre criação geral e adoção em Cristo, vou conversar com o meu pastor sobre isso."
+  },
+  "titulo": "Por que chamamos Deus de Pai?",
+  "etiqueta": "Breve Catecismo",
+  "cenas": [
+    {
+      "narracao": "Quando Jesus nos ensinou a orar, Ele começou chamando a Deus de Pai, e isso muda tudo quanto à nossa segurança.",
+      "texto": "Pai Nosseo",
+      "destaque": "Pai",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "O Breve Catecismo de Westminster nos ajuda a entender que essa palavra nos mostra algo extraordinário sobre o Criador.",
+      "texto": "O Breve Catecismo",
+      "destaque": "Catecismo",
+      "visual": "biblia"
+    },
+    {
+      "narracao": "Deus nos convida a nos aproximarmos dEle com toda a liberdade e confiança, como filhos amados diante de um pai bondoso.",
+      "texto": "Liberdade e confiança",
+      "destaque": "confiança",
+      "visual": "coracao"
+    },
+    {
+      "narracao": "Isso acontece não por causa dos nossos méritos, mas porque Jesus Cristo nos alcançou com a Sua maravilhosa graça.",
+      "texto": "Por meio de Cristo",
+      "destaque": "Cristo",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "O apóstolo Paulo escreveu em Romanos, capítulo oito, versículo quinze, que recebemos o Espírito de adoção, clamando Aba, Pai.",
+      "texto": "Espírito de adoção",
+      "destaque": "adoção",
+      "visual": "versiculo",
+      "referencia": "Romanos 8.15"
+    },
+    {
+      "narracao": "E a continuação da oração nos lembra que este Pai está nos céus, o que significa que Ele governa sobre todas as coisas.",
+      "texto": "Nos céus",
+      "destaque": "céus",
+      "visual": "trono"
+    },
+    {
+      "narracao": "Ele tem todo o poder para nos ouvir e para nos socorrer em qualquer dificuldade que venha a surgir na jornada.",
+      "texto": "Todo o poder",
+      "destaque": "poder",
+      "visual": "luz"
+    },
+    {
+      "narracao": "Portanto, quando você for falar com Deus hoje, lembre-se de que Ele cuida de você com amor eterno e soberano.",
+      "texto": "Cuidado soberano",
+      "destaque": "amor",
+      "visual": "pessoa"
+    }
+  ]
+}

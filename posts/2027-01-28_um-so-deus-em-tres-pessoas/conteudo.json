@@ -1,0 +1,77 @@
+{
+  "data": "2027-01-28",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "Um só Deus em três pessoas",
+  "base": "BCW 5-6; Dt 6.4; Mt 28.19",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-latest",
+  "verificar": [],
+  "para_voce": {
+    "resumo": "O post explica a doutrina da Trindade com base nas perguntas 5 e 6 do Breve Catecismo: há apenas um único Deus, mas três pessoas divinas distintas (Pai, Filho e Espírito Santo), da mesma substância e iguais em glória. A salvação mostra a atuação perfeita do Deus trino.",
+    "perguntas": [
+      {
+        "pergunta": "Se são três pessoas, por que não dizemos que são três deuses?",
+        "resposta": "Porque a Bíblia afirma repetidas vezes que o Senhor é um só. As três pessoas compartilham a mesmíssima essência divina, de modo inseparável e eterno."
+      },
+      {
+        "pergunta": "Como posso explicar a Trindade usando alguma ilustração prática?",
+        "resposta": "Toda ilustração humana (como água, gelo e vapor, ou o sol) acaba caindo em erros como o modalismo. O mais seguro é nos apegarmos ao que a Escritura diz, reconhecendo com humildade que a essência de Deus supera a nossa imaginação."
+      }
+    ],
+    "pastor": "O autor pode explicar que Deus é um só em três pessoas iguais em poder e glória, mas se a conversa entrar em detalhes técnicos históricos (como as heresias antigas ou termos do grego patrístico), deve orientar a procurar o pastor."
+  },
+  "titulo": "Um só Deus em três pessoas",
+  "etiqueta": "Breve Catecismo de Westminster",
+  "cenas": [
+    {
+      "narracao": "Como podemos crer em um único Deus e, ao mesmo tempo, falar do Pai, do Filho e do Espírito Santo?",
+      "texto": "Um só Deus em três pessoas?",
+      "destaque": "três pessoas",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "As Escrituras ensinam com clareza: o Senhor, nosso Deus, é o único Senhor. Não existem outros deuses.",
+      "texto": "O Senhor é o único Deus",
+      "destaque": "único Deus",
+      "visual": "luz"
+    },
+    {
+      "narracao": "Contudo, essa mesma Bíblia nos revela o Pai, o Filho e o Espírito Santo como Deus verdadeiro.",
+      "texto": "Pai, Filho e Espírito Santo",
+      "destaque": "revela",
+      "visual": "biblia"
+    },
+    {
+      "narracao": "Não adoramos três deuses diferentes, nem dizemos que Deus apenas veste três máscaras ao longo da história.",
+      "texto": "Nem três deuses, nem máscaras",
+      "destaque": "Não adoramos",
+      "visual": "texto"
+    },
+    {
+      "narracao": "O Breve Catecismo resume que há três pessoas na Divindade, da mesma substância, iguais em poder e glória.",
+      "texto": "Iguais em poder e glória",
+      "destaque": "iguais",
+      "visual": "coroa"
+    },
+    {
+      "narracao": "Vemos esse mistério com clareza na cruz: o Pai enviou o Filho para morrer por nós, e o Espírito aplica essa salvação ao nosso coração.",
+      "texto": "A salvação revelada na cruz",
+      "destaque": "cruz",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Jesus mandou batizar em um só nome: o nome do Pai, do Filho e do Espírito Santo.",
+      "texto": "Em um só nome",
+      "destaque": "só nome",
+      "visual": "agua"
+    },
+    {
+      "narracao": "Não precisamos compreender tudo para adorar. Podemos apenas descansar no amor do Deus trino que nos salvou.",
+      "texto": "Descanse no Deus que salva",
+      "destaque": "Descanse",
+      "visual": "caminho"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "data": "2027-10-17",
+  "formato": "post",
+  "serie": "Calendário IPB",
+  "tema": "Professores que ensinam e praticam a Palavra",
+  "base": "Ed 7.10; Tg 3.1",
+  "ocasiao_ipb": "3º domingo de outubro — Dia do Professor da Escola Bíblica Dominical",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-latest",
+  "verificar": [
+    "Esdras 7.10 (ARA) no slide: conferir pontuação e exatidão do texto bíblico."
+  ],
+  "para_voce": {
+    "resumo": "O post comemora o Dia do Professor da Escola Dominical no calendário da IPB. Ele usa o modelo de Esdras (buscar, praticar e ensinar) para mostrar a seriedade do ensino bíblico e aponta para Cristo como o Mestre definitivo que cumpriu toda a Palavra.",
+    "perguntas": [
+      {
+        "pergunta": "Por que a responsabilidade do professor da EBD é considerada tão séria?",
+        "resposta": "Porque Tiago nos ensina que quem instrui outros na verdade de Deus responde diante dEle pelo que ensina e pelo testemunho que dá."
+      },
+      {
+        "pergunta": "Qualquer membro pode lecionar na Escola Dominical?",
+        "resposta": "O ensino na igreja é confiado pelo Conselho àqueles que demonstram piedade, fidelidade bíblica e aptidão para instruir os irmãos."
+      }
+    ],
+    "pastor": "Você pode manifestar gratidão e destacar a importância do estudo bíblico; se surgirem dúvidas sobre a nomeação de professores ou discordâncias sobre o ensino local, oriente o seguidor a falar com o pastor da igreja dele."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Dia do Professor da EBD",
+      "texto": "Porque Esdras tinha disposto o coração para buscar a Lei do SENHOR, e para a cumprir, e para ensinar em Israel os seus estatutos e os seus juízos.",
+      "referencia": "Esdras 7.10"
+    }
+  ]
+}

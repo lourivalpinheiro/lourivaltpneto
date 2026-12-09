@@ -1,0 +1,80 @@
+{
+  "data": "2027-10-14",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "O batismo",
+  "base": "BCW 94-95; Mt 28.19; At 2.38-39",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Mateus 28.19"
+  ],
+  "para_voce": {
+    "resumo": "Este post explica de forma simples o conceito do batismo conforme o Breve Catecismo de Westminster, mostrando que ele é um sinal e selo da graça, apontando para a obra de Cristo e para a nossa inclusão na aliança.",
+    "perguntas": [
+      {
+        "pergunta": "O batismo nos salva?",
+        "resposta": "Não, o batismo é um sinal visível da graça, mas a salvação vem somente pela fé em Jesus Cristo."
+      },
+      {
+        "pergunta": "Por que usamos água no batismo?",
+        "resposta": "A água é um símbolo que nos lembra a limpeza dos pecados pelo sangue de Jesus e a nossa purificação."
+      }
+    ],
+    "pastor": "Caso alguém pergunte sobre a eficácia do batismo em crianças ou detalhes sobre a forma de administração, oriente a conversar com o pastor."
+  },
+  "titulo": "O que é o batismo",
+  "etiqueta": "Breve Catecismo · O Batismo",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar com atenção no significado do batismo que nós sempre vemos acontecendo na igreja?",
+      "texto": "O que é o batismo",
+      "destaque": "batismo",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "O Breve Catecismo de Westminster nos ajuda a entender que o batismo não é apenas um banho comum ou um simples ritual.",
+      "texto": "Muito mais que água",
+      "destaque": "Muito mais",
+      "visual": "agua"
+    },
+    {
+      "narracao": "Ele é um santo sacramento instituído pelo próprio Senhor Jesus Cristo para o bem do Seu povo ao longo das gerações.",
+      "texto": "Instituído por Cristo",
+      "destaque": "Cristo",
+      "visual": "igreja"
+    },
+    {
+      "narracao": "A água que é usada aponta diretamente para a nossa limpeza do pecado através do precioso sangue de Jesus derramado na cruz.",
+      "texto": "Limpeza do pecado",
+      "destaque": "pecado",
+      "visual": "correntes"
+    },
+    {
+      "narracao": "Lembrando o que lemos em Mateus, capítulo vinte e oito, somos batizados em nome do Pai, e do Filho, e do Espírito Santo.",
+      "texto": "Em nome do Senhor",
+      "destaque": "Senhor",
+      "visual": "versiculo",
+      "referencia": "Mateus 28.19"
+    },
+    {
+      "narracao": "Isso mostra de maneira visível a nossa união com Ele, participando da Sua morte e também da Sua gloriosa ressurreição.",
+      "texto": "Unidos com Cristo",
+      "destaque": "Unidos",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "O batismo também funciona como um selo que confirma a nossa entrada na família de Deus, que é a Sua igreja amada.",
+      "texto": "Selo da aliança",
+      "destaque": "aliança",
+      "visual": "multidao"
+    },
+    {
+      "narracao": "Que possamos olhar para o nosso batismo e lembrar sempre da graça maravilhosa que nos alcançou por meio de Jesus.",
+      "texto": "Lembrar da graça",
+      "destaque": "graça",
+      "visual": "pessoa"
+    }
+  ]
+}

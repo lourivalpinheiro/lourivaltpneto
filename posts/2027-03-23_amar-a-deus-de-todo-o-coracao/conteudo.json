@@ -1,0 +1,35 @@
+{
+  "data": "2027-03-23",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Amar a Deus de todo o coração",
+  "base": "Mc 12.30",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Amarás, pois, o Senhor, teu Deus, de todo o teu coração, de toda a tua alma, de todo o teu entendimento e de toda a tua força. - Marcos 12.30"
+  ],
+  "para_voce": {
+    "resumo": "O post apresenta o mandamento de amar a Deus com todo o ser, mostrando na legenda que a nossa capacidade de amar vem da obra de Cristo, já que falhamos nessa exigência por nós mesmos.",
+    "perguntas": [
+      {
+        "pergunta": "Como posso amar a Deus desse jeito se meu coração é tão falho?",
+        "resposta": "Reconhecendo a nossa fraqueza e olhando para Cristo, que cumpriu a lei perfeitamente por nós e nos dá um novo coração."
+      },
+      {
+        "pergunta": "Amar a Deus significa não amar mais nada na Terra?",
+        "resposta": "Não, significa amar a Deus em primeiro lugar, de modo que todas as outras coisas e pessoas sejam amadas em sujeição e para a glória dEle."
+      }
+    ],
+    "pastor": "Se surgir dúvida sobre a distinção entre a lei como regra de vida e a lei como pacto de obras, vale a pena conversar com o meu pastor para entender melhor."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Amarás, pois, o Senhor, teu Deus, de todo o teu coração, de toda a tua alma, de todo o teu entendimento e de toda a tua força.",
+      "referencia": "Marcos 12.30"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "data": "2027-01-26",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "A família de Jesus",
+  "base": "Mc 3.35",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-latest",
+  "verificar": [
+    "Marcos 3.35: \"Portanto, qualquer que fizer a vontade de Deus, esse é meu irmão, irmã e mãe.\""
+  ],
+  "para_voce": {
+    "resumo": "O texto ensina que os verdadeiros laços com Jesus são espirituais e eternos, firmados na fé e obediência a Deus. Nós só podemos fazer a vontade do Pai porque Cristo nos resgatou na cruz e nos deu o Seu Espírito, fazendo-nos filhos adotivos de Deus.",
+    "perguntas": [
+      {
+        "pergunta": "Fazer a vontade de Deus significa que preciso ser perfeito para pertencer à família de Jesus?",
+        "resposta": "Não. Fazer a vontade de Deus começa com crer de coração em Cristo como Salvador e depender da Sua graça todos os dias para viver de modo que Lhe agrade."
+      },
+      {
+        "pergunta": "Jesus estava rejeitando a própria mãe e os irmãos de sangue nessa passagem?",
+        "resposta": "De forma alguma. Jesus sempre honrou Sua família terrena, mas usou o momento para ensinar que o laço espiritual com Deus e com a Igreja é ainda mais profundo e eterno."
+      }
+    ],
+    "pastor": "Você pode explicar o consolo de sermos acolhidos como família de Deus por meio da fé em Jesus; se a pessoa entrar em debates difíceis sobre relações familiares rompidas ou detalhes da doutrina da adoção, oriente-a a conversar com o pastor."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Portanto, qualquer que fizer a vontade de Deus, esse é meu irmão, irmã e mãe.",
+      "referencia": "Marcos 3.35"
+    }
+  ]
+}

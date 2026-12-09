@@ -1,0 +1,82 @@
+{
+  "data": "2027-09-16",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "Fé em Jesus Cristo",
+  "base": "BCW 85-86; At 20.21; Jo 1.12",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Atos 20.21",
+    "João 1.12"
+  ],
+  "para_voce": {
+    "resumo": "Este post explica que a fé salvadora não é apenas um assentimento intelectual, mas confiança pessoal em Cristo e recepção de sua obra. O objetivo é mostrar que a fé verdadeira nos leva a descansar inteiramente na graça.",
+    "perguntas": [
+      {
+        "pergunta": "Qual é a diferença entre saber que Deus existe e ter fé em Jesus?",
+        "resposta": "Saber que Deus existe é apenas um fato, mas a fé envolve confiar nele e receber a salvação que Ele nos dá em Cristo."
+      },
+      {
+        "pergunta": "Como posso saber se tenho essa fé?",
+        "resposta": "A fé verdadeira se mostra quando deixamos de confiar em nós mesmos e descansamos apenas na obra de Jesus Cristo para sermos salvos."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre a relação exata entre a eleição, a regeneração e o ato da fé, oriente a pessoa a conversar com o pastor para um estudo mais profundo da Palavra."
+  },
+  "titulo": "O que é a fé?",
+  "etiqueta": "Breve Catecismo · Pergunta oitenta e cinco",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar no que significa crer de verdade em Jesus Cristo?",
+      "texto": "O que é a fé",
+      "destaque": "fé",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "O Breve Catecismo de Westminster nos ajuda a entender isso olhando para as Escrituras Sagradas.",
+      "texto": "A Palavra de Deus",
+      "destaque": "Palavra",
+      "visual": "biblia"
+    },
+    {
+      "narracao": "A fé em Jesus Cristo não é apenas saber que Ele existe, mas confiar de todo o coração.",
+      "texto": "Confiar em Jesus",
+      "destaque": "Confiar",
+      "visual": "coracao"
+    },
+    {
+      "narracao": "É receber a salvação que Ele conquistou lá na cruz, onde morreu pelos nossos pecados.",
+      "texto": "A cruz de Cristo",
+      "destaque": "cruz",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "A Bíblia nos resume essa mensagem dizendo que devemos nos converter a Deus e ter fé em nosso Senhor.",
+      "texto": "Arrependimento e fé",
+      "destaque": "fé",
+      "visual": "versiculo",
+      "referencia": "Atos vinte, vinte e um"
+    },
+    {
+      "narracao": "Isso significa descansar na obra de Cristo, pois Ele é a nossa única esperança diante do Pai.",
+      "texto": "Descansar em Cristo",
+      "destaque": "Descansar",
+      "visual": "caminho"
+    },
+    {
+      "narracao": "A todos quantos o receberam, aos que crêem no seu nome, deu-lhes o poder de serem feitos filhos de Deus.",
+      "texto": "Filhos de Deus",
+      "destaque": "filhos",
+      "visual": "versiculo",
+      "referencia": "João um, doze"
+    },
+    {
+      "narracao": "Que você possa hoje confiar firmemente nesse Salvador que nos acolhe pela graça.",
+      "texto": "Creia em Jesus",
+      "destaque": "Creia",
+      "visual": "pessoa"
+    }
+  ]
+}

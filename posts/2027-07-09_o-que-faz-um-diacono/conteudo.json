@@ -1,0 +1,72 @@
+{
+  "data": "2027-07-09",
+  "formato": "carrossel",
+  "serie": "Calendário IPB",
+  "tema": "O que faz um diácono?",
+  "base": "At 6.1-6; 1Tm 3.8-13",
+  "ocasiao_ipb": "09/07 — Dia do Diácono Presbiteriano",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Atos 6.6",
+    "1 Timóteo 3.12"
+  ],
+  "para_voce": {
+    "resumo": "O post explica o papel bíblico e confessional dos diáconos na Igreja Presbiteriana do Brasil, destacando o cuidado aos necessitados e a ordem nos cultos com base em Atos e nas Epístolas Pastorais, apontando sempre para o exemplo de Cristo.",
+    "perguntas": [
+      {
+        "pergunta": "Qual é a diferença entre presbítero e diácono na igreja?",
+        "resposta": "O presbítero cuida principalmente da disciplina, doutrina e governo espiritual da igreja, enquanto o diácono foca na assistência aos necessitados, na beneficência e na ordem material."
+      },
+      {
+        "pergunta": "Como posso ajudar o trabalho dos diáconos?",
+        "resposta": "Você pode ajudar orando por eles, colaborando com os projetos de assistência da igreja e avisando quando souber de alguém que esteja passando por necessidade."
+      }
+    ],
+    "pastor": "O autor pode explicar o papel geral do diácono conforme a Bíblia e o Manual da Igreja Presbiteriana do Brasil; caso haja dúvidas sobre elegibilidade ou casos específicos de assistência da igreja local, é melhor dizer 'vou conversar com o meu pastor sobre isso'."
+  },
+  "slides": [
+    {
+      "tipo": "capa",
+      "etiqueta": "Dia do Diácono",
+      "titulo": "O que faz um *diácono*?",
+      "subtitulo": "Na Igreja Presbiteriana do Brasil, celebramos hoje o cuidado e o serviço que refletem o amor de Cristo."
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "Serviço",
+      "titulo": "Chamados para *servir*",
+      "corpo": "A Bíblia nos mostra que o diaconato nasceu da necessidade de cuidar das pessoas, garantindo que ninguém fosse esquecido na comunidade.\n\nEles cuidam da assistência aos necessitados e da ordem nos cultos."
+    },
+    {
+      "tipo": "texto",
+      "tema": "claro",
+      "etiqueta": "Exemplo bíblico",
+      "titulo": "O início em *Atos*",
+      "corpo": "Os apóstolos orientaram a igreja a escolher homens de boa reputação, cheios do Espírito e de sabedoria para essa tarefa.",
+      "versiculo": "E os apóstolos oraram e lhes impuseram as mãos.",
+      "referencia": "Atos 6.6"
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "Requisitos",
+      "titulo": "Uma vida *íntegra*",
+      "corpo": "O apóstolo Paulo orienta que os diáconos devem ser respeitáveis, de uma só palavra, não dados a muito vinho, nem cobiçosos de torpe ganância, guardando o mistério da fé numa consciência limpa.",
+      "versiculo": "Os diáconos sejam maridos de uma só mulher e governem bem seus filhos e a própria casa.",
+      "referencia": "1 Timóteo 3.12"
+    },
+    {
+      "tipo": "texto",
+      "tema": "claro",
+      "etiqueta": "Olhar em Cristo",
+      "titulo": "Servindo como *Ele* serviu",
+      "corpo": "Todo esse trabalho aponta para Jesus Cristo, que não veio para ser servido, mas para servir e dar a sua vida em resgate por muitos.\n\nOs diáconos lembram a igreja, com atos práticos, do cuidado amoroso do nosso Salvador."
+    },
+    {
+      "tipo": "final",
+      "titulo": "Ore pelos nossos *diáconos*",
+      "corpo": "Agradeça a Deus por esses irmãos que dedicam tempo e amor ao serviço da igreja.",
+      "chamada": "Envie para alguém que precisa saber disso."
+    }
+  ]
+}

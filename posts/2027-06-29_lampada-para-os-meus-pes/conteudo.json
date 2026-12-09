@@ -1,0 +1,35 @@
+{
+  "data": "2027-06-29",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Lâmpada para os meus pés",
+  "base": "Sl 119.105",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-3-flash-preview",
+  "verificar": [
+    "Salmo 119.105 na Almeida Revista e Atualizada"
+  ],
+  "para_voce": {
+    "resumo": "O post destaca a suficiência e a clareza das Escrituras para a vida cristã diária. O foco é mostrar que a Bíblia não é apenas um livro de regras, mas a revelação de Deus que nos guia a Cristo, a luz perfeita.",
+    "perguntas": [
+      {
+        "pergunta": "Como posso entender melhor a Bíblia no meu dia a dia?",
+        "resposta": "Além da leitura constante, ajuda muito usar os nossos símbolos de fé, como o Breve Catecismo, que resume as doutrinas bíblicas de forma simples."
+      },
+      {
+        "pergunta": "O que fazer quando sinto dificuldade de ler a Palavra?",
+        "resposta": "Devemos orar pedindo que o Espírito Santo ilumine nossa mente e nos dê fome das Escrituras, lembrando que a leitura é um meio de graça."
+      }
+    ],
+    "pastor": "O autor pode incentivar a leitura e a confiança na Bíblia, mas dúvidas difíceis de interpretação devem ser encaminhadas ao pastor para uma orientação exegética."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Lâmpada para os meus pés é a tua palavra e luz para os meus caminhos.",
+      "referencia": "Salmo 119.105"
+    }
+  ]
+}

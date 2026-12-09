@@ -1,0 +1,77 @@
+{
+  "data": "2027-01-14",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "O que as Escrituras ensinam principalmente",
+  "base": "BCW 3; Mq 6.8; Jo 20.31",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-latest",
+  "verificar": [],
+  "para_voce": {
+    "resumo": "A Pergunta 3 do Breve Catecismo divide toda a revelação bíblica em duas partes essenciais: doutrina (o que crer sobre Deus) e ética/dever (o que Ele requer de nós). Essa ordem é vital: primeiro a fé na graça de Cristo, depois a obediência motivada por essa fé.",
+    "perguntas": [
+      {
+        "pergunta": "Por que a fé vem antes da obediência?",
+        "resposta": "Porque não obedecemos para sermos salvos, mas obedecemos porque já fomos salvos por Cristo. Primeiro conhecemos a graça de Deus, e a nossa resposta é viver em obediência por amor a Ele."
+      },
+      {
+        "pergunta": "A Bíblia então não serve para dar conselhos diários?",
+        "resposta": "Serve sim, ela é lâmpada para os nossos pés. A diferença é que esses conselhos só ganham o sentido correto quando entendemos o plano principal de Deus centrado em Cristo."
+      }
+    ],
+    "pastor": "Você pode explicar com tranquilidade a ordem entre crer e obedecer; se entrarem em debates difíceis sobre a Lei e o Evangelho ou questões morais muito específicas, diga: 'esse é um tema profundo e o pastor da minha igreja pode nos orientar ainda melhor'."
+  },
+  "titulo": "O que a Bíblia ensina principalmente?",
+  "etiqueta": "Breve Catecismo · Fé e Dever",
+  "cenas": [
+    {
+      "narracao": "Quando você abre a Bíblia pela manhã, o que você procura nela?",
+      "texto": "O que a Bíblia ensina?",
+      "destaque": "ensina",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "Muitas vezes, lemos as Escrituras apenas buscando frases bonitas de conforto ou conselhos práticos para o dia a dia.",
+      "texto": "Apenas conselhos?",
+      "destaque": "conselhos",
+      "visual": "biblia"
+    },
+    {
+      "narracao": "Entretanto, ela nos dá algo infinitamente maior do que um simples manual de regras ou de autoajuda.",
+      "texto": "Algo muito maior",
+      "destaque": "maior",
+      "visual": "luz"
+    },
+    {
+      "narracao": "O Breve Catecismo nos ajuda a enxergar com simplicidade: as Escrituras ensinam o que devemos crer sobre Deus e o que Ele requer de nós.",
+      "texto": "O que crer e viver",
+      "destaque": "crer",
+      "visual": "tabuas"
+    },
+    {
+      "narracao": "Primeiro, ela nos ensina quem Deus é: Sua santidade, Sua soberania e o Seu plano para resgatar pecadores.",
+      "texto": "Quem Deus é",
+      "destaque": "Deus",
+      "visual": "trono"
+    },
+    {
+      "narracao": "Esse plano se cumpre todo em Jesus Cristo. Na cruz e na ressurreição, conhecemos verdadeiramente o amor e a graça do Pai.",
+      "texto": "Revelado em Cristo",
+      "destaque": "Cristo",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Depois de crer no Salvador, aprendemos como viver. Uma vida de gratidão, praticando a justiça e andando humildemente com Deus.",
+      "texto": "Como devemos viver",
+      "destaque": "viver",
+      "visual": "caminho"
+    },
+    {
+      "narracao": "A Palavra foi escrita para que você creia em Jesus e encontre nEle verdadeira vida e direção.",
+      "texto": "Vida Nele",
+      "destaque": "vida",
+      "visual": "pessoa"
+    }
+  ]
+}

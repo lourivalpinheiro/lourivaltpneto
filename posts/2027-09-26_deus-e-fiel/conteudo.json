@@ -1,0 +1,35 @@
+{
+  "data": "2027-09-26",
+  "formato": "post",
+  "serie": "Quem é Deus? (BCW 4)",
+  "tema": "Deus é fiel",
+  "base": "2Tm 2.13",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "2 Timóteo 2.13 (ARA)"
+  ],
+  "para_voce": {
+    "resumo": "O post destaca a doutrina da fidelidade imutável de Deus com base em 2 Timóteo 2.13 e no Breve Catecismo. Mostra que a nossa salvação e constância dependem da fidelidade de Cristo, e não da nossa.",
+    "perguntas": [
+      {
+        "pergunta": "Se eu pecar muito, Deus deixa de ser fiel comigo?",
+        "resposta": "A Bíblia nos ensina que a fidelidade de Deus não depende da nossa perfeição, mas do caráter dEle em Cristo. O crente que cai é disciplinado pelo Pai e levado ao arrependimento, mas nunca abandonado."
+      },
+      {
+        "pergunta": "Como posso ter certeza da minha salvação?",
+        "resposta": "A nossa certeza vem da obra completa de Cristo na cruz e das promessas de Deus, que é fiel para cumprir o que prometeu, guardando os seus até o fim."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre a segurança eterna e a perseverança dos santos em profundidade, vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Breve Catecismo · Pergunta 4",
+      "texto": "Se formos infiéis, ele permanece fiel, pois de maneira nenhuma pode negar-se a si mesmo.",
+      "referencia": "2 Timóteo 2.13"
+    }
+  ]
+}

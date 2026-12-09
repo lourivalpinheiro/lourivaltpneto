@@ -1,0 +1,35 @@
+{
+  "data": "2027-12-21",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Eu sou o caminho, a verdade e a vida",
+  "base": "Jo 14.6",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Respondeu-lhe Jesus: Eu sou o caminho, e a verdade, e a vida; ninguém vem ao Pai senão por mim. — João 14.6 (ARA)"
+  ],
+  "para_voce": {
+    "resumo": "O post destaca a exclusividade e a suficiência de Cristo conforme o texto de João 14.6. Ele é o único meio de salvação, a verdade absoluta e a fonte da vida eterna, mostrando que a aproximação com Deus só é possível por meio de Jesus.",
+    "perguntas": [
+      {
+        "pergunta": "Isso quer dizer que Jesus é o único caminho mesmo?",
+        "resposta": "Sim, a Bíblia é muito clara ao afirmar que ninguém vai ao Pai senão por Cristo. Ele é a única provisão de Deus para a nossa salvação."
+      },
+      {
+        "pergunta": "Como Cristo pode ser o caminho para Deus?",
+        "resposta": "Porque Ele viveu a vida perfeita que não conseguimos viver e levou sobre si a nossa culpa na cruz, pagando o preço para nos reconciliar com Deus."
+      }
+    ],
+    "pastor": "O autor pode afirmar a exclusividade de Cristo na salvação; se surgir alguma questão mais técnica sobre pluralismo religioso ou soteriologia profunda, é melhor sugerir uma conversa com o pastor."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "João 14.6",
+      "texto": "Respondeu-lhe Jesus: Eu sou o caminho, e a verdade, e a vida; ninguém vem ao Pai senão por mim.",
+      "referencia": "João 14.6"
+    }
+  ]
+}

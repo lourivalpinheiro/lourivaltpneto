@@ -1,0 +1,87 @@
+{
+  "data": "2027-02-04",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "Os decretos de Deus",
+  "base": "BCW 7-8; Ef 1.11; Rm 11.36",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-latest",
+  "verificar": [
+    "Efésios 1.11 (conforme ARA: 'conforme o conselho da sua vontade')",
+    "Breve Catecismo de Westminster, Pergunta 7 e 8"
+  ],
+  "para_voce": {
+    "resumo": "Os decretos de Deus são o plano eterno pelo qual Ele ordenou tudo o que acontece para sua glória, executando-o na criação e na providência. Essa doutrina bíblica não deve soar como fatalismo ou destino cego, mas como o cuidado de um Deus pessoal cuja salvação culmina em Cristo Jesus.",
+    "perguntas": [
+      {
+        "pergunta": "Se Deus já decretou tudo, nós ainda temos responsabilidade pelo que fazemos?",
+        "resposta": "Sim. A Bíblia ensina a soberania de Deus e a responsabilidade humana juntas: as nossas decisões são reais e têm consequências, enquanto Deus governa todas as coisas de forma soberana e santa."
+      },
+      {
+        "pergunta": "Deus é o autor do pecado, já que preordenou tudo?",
+        "resposta": "De forma nenhuma. A Escritura afirma que Deus é plenamente santo e justo; Ele permite a entrada do mal e governa sobre ele para o seu bom propósito, mas jamais é o autor do pecado."
+      }
+    ],
+    "pastor": "Você pode explicar o consolo de saber que Deus governa a vida e que somos salvos em Cristo, mas se o debate entrar em questões filosóficas complexas sobre o livre-arbítrio e a origem do mal, diga: 'esse é um tema profundo da teologia e vale a pena conversar com o nosso pastor'."
+  },
+  "titulo": "O acaso governa a nossa vida?",
+  "etiqueta": "Breve Catecismo · Os Decretos",
+  "cenas": [
+    {
+      "narracao": "Você já teve a sensação de que a vida é uma sucessão de acasos e que estamos desamparados no mundo?",
+      "texto": "O acaso governa a vida?",
+      "destaque": "O acaso",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "A Bíblia nos mostra exatamente o oposto: Deus está no controle soberano de todas as coisas desde a eternidade.",
+      "texto": "Deus governa a história",
+      "destaque": "governa",
+      "visual": "trono"
+    },
+    {
+      "narracao": "O Breve Catecismo resume isso ensinando que o Senhor tem um plano eterno e perfeito para a sua própria glória.",
+      "texto": "O plano sábio de Deus",
+      "destaque": "plano sábio",
+      "visual": "biblia"
+    },
+    {
+      "narracao": "Em Efésios, a Escritura nos ensina que Deus faz todas as coisas conforme o conselho da sua vontade.",
+      "texto": "Segundo a sua vontade",
+      "destaque": "sua vontade",
+      "visual": "versiculo",
+      "referencia": "Efésios 1.11"
+    },
+    {
+      "narracao": "Ele executa esse decreto criando o universo e governando cada detalhe dos nossos dias com sabedoria.",
+      "texto": "Na criação e providência",
+      "destaque": "providência",
+      "visual": "criacao"
+    },
+    {
+      "narracao": "E o coração desse plano não é um destino frio, mas a nossa redenção consumada em Jesus Cristo na cruz.",
+      "texto": "O centro em Jesus Cristo",
+      "destaque": "Jesus Cristo",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Pela sua ressurreição, temos a certeza de que a nossa salvação foi estabelecida pelo Pai antes de o mundo existir.",
+      "texto": "Vitória consumada na ressurreição",
+      "destaque": "ressurreição",
+      "visual": "tumulo_vazio"
+    },
+    {
+      "narracao": "Saber disso não serve para disputas teológicas, mas para acalmar a nossa alma no meio das aflições cotidianas.",
+      "texto": "Descanso para o coração",
+      "destaque": "Descanso",
+      "visual": "coracao"
+    },
+    {
+      "narracao": "Podemos seguir em paz, sabendo com firmeza que a nossa vida está guardada nas mãos de um Deus fiel.",
+      "texto": "Confiança para cada passo",
+      "destaque": "Confiança",
+      "visual": "caminho"
+    }
+  ]
+}

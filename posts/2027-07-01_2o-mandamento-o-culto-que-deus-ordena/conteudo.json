@@ -1,0 +1,80 @@
+{
+  "data": "2027-07-01",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "2º mandamento: o culto que Deus ordena",
+  "base": "BCW 49-52; Ex 20.4-6; Jo 4.24",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Deus é espírito, e importa que os seus adoradores o adorem em espírito e em verdade"
+  ],
+  "para_voce": {
+    "resumo": "Este post explica o segundo mandamento com base no Breve Catecismo de Westminster, mostrando que o culto a Deus deve seguir estritamente o que a Bíblia ordena e não a preferência humana. O foco é a centralidade da Palavra na adoração, apontando para Cristo como o mediador do nosso acesso a Deus.",
+    "perguntas": [
+      {
+        "pergunta": "Por que não podemos usar imagens para adorar a Deus?",
+        "resposta": "Porque Deus é Espírito e não pode ser representado por criações humanas, além de ter proibido expressamente o uso de imagens no culto."
+      },
+      {
+        "pergunta": "Qual é a forma certa de adorar hoje?",
+        "resposta": "A forma que a Bíblia ensina, centrada na Palavra, na oração, nos sacramentos e no louvor ordenado por Deus, sempre com o coração sincero."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre detalhes específicos da liturgia ou elementos aceitáveis no culto público, oriente a pessoa a conversar com o seu pastor para uma orientação mais aprofundada."
+  },
+  "titulo": "Como Deus quer ser adorado?",
+  "etiqueta": "Breve Catecismo · Segundo Mandamento",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar se a nossa maneira de adorar a Deus realmente importa para Ele?",
+      "texto": "Como adorar a Deus?",
+      "destaque": "adorar a Deus",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "O segundo mandamento nos ensina algo muito sério sobre isso. Deus não quer que o adoremos do nosso jeito.",
+      "texto": "O segundo mandamento",
+      "destaque": "segundo mandamento",
+      "visual": "tabuas"
+    },
+    {
+      "narracao": "A Bíblia nos mostra claramente que não devemos criar imagens para representar a Deus ou inventar formas de culto.",
+      "texto": "Nada de imagens",
+      "destaque": "Nada de imagens",
+      "visual": "correntes"
+    },
+    {
+      "narracao": "O Breve Catecismo de Westminster nos lembra que devemos obedecer e guardar todas as ordenanças de culto que Deus mesmo estabeleceu.",
+      "texto": "O culto que Deus ordena",
+      "destaque": "culto que Deus ordena",
+      "visual": "biblia"
+    },
+    {
+      "narracao": "Isso acontece porque Deus é Espírito e procura adoradores que o adorem em espírito e em verdade, como diz o evangelho.",
+      "texto": "Em espírito e em verdade",
+      "destaque": "espírito e em verdade",
+      "visual": "versiculo",
+      "referencia": "João 4.24"
+    },
+    {
+      "narracao": "Na cruz, Jesus abriu o caminho para nos aproximarmos de Deus com verdadeira liberdade, mas sempre com reverência.",
+      "texto": "Aproximar-se por Jesus",
+      "destaque": "por Jesus",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Por isso, na vida da igreja, queremos seguir o que a Escritura manda, sem invenções humanas e com o coração sincero.",
+      "texto": "Seguir a Escritura",
+      "destaque": "Seguir a Escritura",
+      "visual": "igreja"
+    },
+    {
+      "narracao": "Que a nossa adoração seja sempre aquela que agrada ao Senhor, firmada na sua santa palavra.",
+      "texto": "Adoração que agrada a Deus",
+      "destaque": "agrada a Deus",
+      "visual": "coracao"
+    }
+  ]
+}

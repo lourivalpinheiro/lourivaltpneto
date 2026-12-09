@@ -1,0 +1,35 @@
+{
+  "data": "2027-04-11",
+  "formato": "post",
+  "serie": "Quem é Deus? (BCW 4)",
+  "tema": "Deus é todo-poderoso",
+  "base": "Jr 32.17",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Ah! Senhor Deus! Eis que fizeste os céus e a terra com o teu grande poder e com o teu braço estendido; coisa alguma há que te seja demasiadamente maravilhosa. (Jeremias 32.17)"
+  ],
+  "para_voce": {
+    "resumo": "Este post destaca a onipotência de Deus com base em Jeremias 32.17, mostrando que nada é impossível para Ele e apontando para a obra de Cristo como demonstração desse poder e graça. O objetivo é consolar o crente na soberania divina.",
+    "perguntas": [
+      {
+        "pergunta": "Se Deus é todo-poderoso, por que passamos por sofrimentos?",
+        "resposta": "A Bíblia nos ensina que Deus usa todas as coisas para o nosso bem e para a glória dEle, mesmo quando não entendemos o caminho. Em Cristo temos a certeza de que Ele nos sustenta em meio às lutas."
+      },
+      {
+        "pergunta": "Como saber que Deus realmente se importa com os meus problemas?",
+        "resposta": "Olhando para a cruz de Cristo. Se Deus não poupou o próprio Filho, mas o entregou por nós, temos a prova definitiva do seu amor e cuidado em todas as situações."
+      }
+    ],
+    "pastor": "Se a conversa entrar em debates complexos sobre o livre-arbítrio e o determinismo absoluto, é melhor dizer 'vou conversar com o meu pastor sobre isso'."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Quem é Deus?",
+      "texto": "Ah! Senhor Deus! Eis que fizeste os céus e a terra com o teu grande poder e com o teu braço estendido; coisa alguma há que te seja demasiadamente maravilhosa.",
+      "referencia": "Jeremias 32.17"
+    }
+  ]
+}

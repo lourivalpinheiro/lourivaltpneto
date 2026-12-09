@@ -1,0 +1,86 @@
+{
+  "data": "2027-05-27",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "Adoção: filhos de Deus",
+  "base": "BCW 34; 1Jo 3.1; Gl 4.4-7",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Vede que grande amor nos tem concedido o Pai, de sermos chamados filhos de Deus; e andamos de fato sendo filhos de Deus"
+  ],
+  "para_voce": {
+    "resumo": "Este post explica a doutrina da adoção cristã com base no Breve Catecismo de Westminster. O objetivo é mostrar que a adoção é um ato gratuito de Deus, fundamentado na obra de Cristo, que transforma o crente em filho e membro da família de Deus.",
+    "perguntas": [
+      {
+        "pergunta": "Qualquer pessoa já nasce sendo filha de Deus no sentido espiritual?",
+        "resposta": "A Bíblia ensina que todos são criados por Deus, mas a condição de filhos adotados pela graça é concedida àqueles que creem em Jesus Cristo, pois por natureza estamos afastados dele."
+      },
+      {
+        "pergunta": "Como essa verdade da adoção me ajuda no dia a dia?",
+        "resposta": "Saber que Deus é nosso Pai amoroso nos tira o medo do julgamento final e nos dá confiança para conversar com ele em oração a qualquer momento, como filhos queridos."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre o livre-arbítrio na conversão ou sobre quem tem direito a essa adoção, vou conversar com o meu pastor sobre isso."
+  },
+  "titulo": "Adotados por Deus",
+  "etiqueta": "Breve Catecismo · Adoção",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar no que significa ser chamado de filho de Deus?",
+      "texto": "Filhos de Deus",
+      "destaque": "Filhos",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "O Breve Catecismo de Westminster nos lembra que a adoção é um ato da graça de Deus.",
+      "texto": "Ato da graça",
+      "destaque": "graça",
+      "visual": "biblia"
+    },
+    {
+      "narracao": "Isso quer dizer que não é algo que a gente conquista por mérito ou esforço próprio.",
+      "texto": "Não por mérito",
+      "destaque": "mérito",
+      "visual": "balanca"
+    },
+    {
+      "narracao": "Antes, é o próprio Pai que nos recebe em sua família por causa de Jesus Cristo.",
+      "texto": "Família de Deus",
+      "destaque": "família",
+      "visual": "multidao"
+    },
+    {
+      "narracao": "Como lemos em Primeira João, capítulo três, verso um: Vede que grande amor nos tem concedido o Pai.",
+      "texto": "Vede que grande amor",
+      "destaque": "grande amor",
+      "visual": "versiculo",
+      "referencia": "1 João 3.1"
+    },
+    {
+      "narracao": "Esse amor foi mostrado quando Deus enviou seu Filho para nos resgatar da escravidão do pecado.",
+      "texto": "Resgatados por Cristo",
+      "destaque": "resgatados",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Por meio de Jesus, nós recebemos o direito de sermos chamados filhos de Deus.",
+      "texto": "Direito de filhos",
+      "destaque": "filhos",
+      "visual": "coracao"
+    },
+    {
+      "narracao": "Isso muda completamente a nossa identidade e a forma como olhamos para o futuro.",
+      "texto": "Nossa identidade",
+      "destaque": "identidade",
+      "visual": "pessoa"
+    },
+    {
+      "narracao": "Portanto, vivamos hoje lembrando que temos um Pai celestial que cuida de nós com amor.",
+      "texto": "Um Pai que cuida",
+      "destaque": "Pai",
+      "visual": "caminho"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "data": "2027-03-11",
+  "formato": "animacao",
+  "serie": "Calendário IPB",
+  "tema": "Educação cristã: ensinar a próxima geração",
+  "base": "Dt 6.6-7; 2Tm 3.14-15",
+  "ocasiao_ipb": "11/03 — Dia da Educação Cristã",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-3.5-flash",
+  "verificar": [
+    "sabes as sagradas letras, que podem tornar-te sábio para a salvação pela fé em Cristo Jesus (2 Timóteo 3.15 - ARA)"
+  ],
+  "para_voce": {
+    "resumo": "Este post celebra o Dia da Educação Cristã lembrando que a transmissão da fé começa no lar e se desenvolve na igreja. O objetivo central do ensino cristão não é mera moralização ou transmissão de regras, mas apresentar Jesus Cristo como único Salvador revelado nas Escrituras.",
+    "perguntas": [
+      {
+        "pergunta": "Se os meus pais não me ensinaram a Bíblia na infância, ainda posso aprender e ensinar meus filhos?",
+        "resposta": "Com certeza. A graça de Deus nos alcança em qualquer momento da vida. O importante é começar hoje a buscar ao Senhor nas Escrituras e viver a verdade em casa."
+      },
+      {
+        "pergunta": "A responsabilidade de educar na fé é da escola dominical ou dos pais?",
+        "resposta": "A responsabilidade principal dada por Deus pertence aos pais no lar, enquanto a igreja atua como uma parceira abençoada nesse processo de instrução."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre como lidar com filhos rebeldes ou dilemas pedagógicos específicos de doutrina profunda, recomende que a pessoa converse com o pastor da igreja local."
+  },
+  "titulo": "Transmitindo a fé às próximas gerações",
+  "etiqueta": "Dia da Educação Cristã",
+  "cenas": [
+    {
+      "narracao": "Como garantir que a preciosa fé no Pai chegue com fidelidade ao coração das próximas gerações?",
+      "texto": "Transmitindo a fé às próximas gerações",
+      "destaque": "próximas gerações",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "Todos os dias, nossas crianças e jovens são bombardeados por ideias e valores passageiros deste mundo.",
+      "texto": "O mundo ensina seus valores",
+      "destaque": "seus valores",
+      "visual": "multidao"
+    },
+    {
+      "narracao": "A Bíblia nos ensina que a Palavra de Deus deve estar primeiro em nosso próprio coração.",
+      "texto": "Guardar a Palavra no coração",
+      "destaque": "próprio coração",
+      "visual": "coracao"
+    },
+    {
+      "narracao": "Depois, precisamos ensiná-la no dia a dia, conversando sobre a verdade ao andar pelo caminho.",
+      "texto": "Ensinar no cotidiano da vida",
+      "destaque": "cotidiano",
+      "visual": "caminho"
+    },
+    {
+      "narracao": "Contudo, a educação cristã não busca apenas bons costumes. Seu objetivo principal é mostrar a pessoa de Jesus.",
+      "texto": "O objetivo é mostrar Cristo",
+      "destaque": "mostrar Cristo",
+      "visual": "luz"
+    },
+    {
+      "narracao": "Como está escrito na Segunda Carta a Timóteo, capítulo três: as sagradas letras podem tornar-te sábio para a salvação pela fé em Cristo Jesus.",
+      "texto": "Sábios para a salvação",
+      "destaque": "salvação",
+      "visual": "versiculo",
+      "referencia": "2 Timóteo 3.15"
+    },
+    {
+      "narracao": "É o Evangelho da graça na cruz de Cristo que transforma verdadeiramente a vida dos nossos filhos.",
+      "texto": "A graça que transforma vidas",
+      "destaque": "transforma vidas",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Por isso, tanto as famílias quanto a igreja local precisam caminhar juntas no ensino da verdade.",
+      "texto": "Família e igreja unidas",
+      "destaque": "unidas",
+      "visual": "igreja"
+    },
+    {
+      "narracao": "Que o Senhor nos conceda graça para ensinar com perseverança, oração e amor a próxima geração.",
+      "texto": "Ensinar a próxima geração",
+      "destaque": "próxima geração",
+      "visual": "pessoa"
+    }
+  ]
+}

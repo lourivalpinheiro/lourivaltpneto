@@ -1,0 +1,86 @@
+{
+  "data": "2026-12-31",
+  "formato": "animacao",
+  "serie": "Breve Catecismo",
+  "tema": "Como Deus faz você crescer em 2027: os meios de graça",
+  "base": "BCW 88; At 2.42",
+  "ocasiao_ipb": "31/12 — Ano Novo",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-3.5-flash",
+  "verificar": [
+    "Atos 2.42"
+  ],
+  "para_voce": {
+    "resumo": "O post apresenta a doutrina dos meios de graça (BCW 88) aplicada ao contexto de Ano Novo. Em vez de depender de promessas vazias ou esforço próprio, o cristão cresce usando o que Deus instituiu: a Palavra, os sacramentos e a oração, que aplicam a obra de Cristo ao nosso coração.",
+    "perguntas": [
+      {
+        "pergunta": "O que significa dizer que esses meios são 'ordinários'?",
+        "resposta": "Significa que são os caminhos comuns e habituais que Deus escolheu usar no dia a dia, como ler a Bíblia e orar, sem precisarmos procurar coisas espetaculares."
+      },
+      {
+        "pergunta": "Se eu ler a Bíblia e orar todo dia, estou garantido de crescer espiritual?",
+        "resposta": "Essas práticas não são um amuleto. Elas funcionam porque o Espírito Santo age através delas nos conectando a Jesus."
+      }
+    ],
+    "pastor": "Você pode explicar o valor da Bíblia, oração e comunhão na vida prática; se surgirem debates sobre a eficácia exata dos sacramentos ou controvérsias sobre os meios de graça, recomende conversar com o pastor."
+  },
+  "titulo": "Como Deus faz você crescer em 2027",
+  "etiqueta": "Breve Catecismo · Meios de Graça",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar nas suas metas espirituais para o novo ano que está começando?",
+      "texto": "Como crescer em 2027?",
+      "destaque": "2027",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "Muitas vezes, tentamos crescer na fé contando apenas com a nossa própria força de vontade.",
+      "texto": "Além da força de vontade",
+      "destaque": "força",
+      "visual": "caminho"
+    },
+    {
+      "narracao": "Contudo, o Senhor providenciou meios simples e cotidianos para nos abençoar e nos transformar.",
+      "texto": "Deus nos deu meios",
+      "destaque": "meios",
+      "visual": "biblia"
+    },
+    {
+      "narracao": "No livro de Atos, capítulo dois, vemos que a igreja perseverava na doutrina dos apóstolos, na comunhão, no partir do pão e nas orações.",
+      "texto": "E perseveravam na doutrina dos apóstolos",
+      "destaque": "perseveravam",
+      "visual": "versiculo",
+      "referencia": "Atos 2.42"
+    },
+    {
+      "narracao": "A leitura e a pregação da Palavra são o canal principal pelo qual o Espírito Santo fala ao nosso coração.",
+      "texto": "A Palavra nos guia",
+      "destaque": "Palavra",
+      "visual": "lampada"
+    },
+    {
+      "narracao": "A oração diária e a vida comunitária, juntamente com os sacramentos, fortalecem nossa fé na jornada.",
+      "texto": "Oração e sacramentos",
+      "destaque": "Oração",
+      "visual": "igreja"
+    },
+    {
+      "narracao": "Esses recursos não têm valor mágico em si mesmos, mas nos conectam à graça conquistada por Jesus na cruz.",
+      "texto": "Tudo aponta para Cristo",
+      "destaque": "Cristo",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "É o Cristo ressurreto quem opera em nós através dessas disciplinas ordinárias estabelecidas por Ele.",
+      "texto": "Ele nos sustenta",
+      "destaque": "sustenta",
+      "visual": "tumulo_vazio"
+    },
+    {
+      "narracao": "Neste novo ano, permaneça firme no uso constante dos caminhos que Deus já nos deu.",
+      "texto": "Firmes na graça",
+      "destaque": "graça",
+      "visual": "pessoa"
+    }
+  ]
+}

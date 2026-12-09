@@ -1,0 +1,35 @@
+{
+  "data": "2027-05-02",
+  "formato": "post",
+  "serie": "Calendário IPB",
+  "tema": "Cantai ao Senhor um cântico novo",
+  "base": "Sl 96.1; Cl 3.16",
+  "ocasiao_ipb": "1º domingo de maio — Dia do Músico Presbiteriano",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Salmo 96.1"
+  ],
+  "para_voce": {
+    "resumo": "O post celebra o Dia do Músico Presbiteriano, agradecendo aos músicos da igreja e lembrando que o louvor bíblico aponta para a obra de Cristo e é sustentado pela Palavra.",
+    "perguntas": [
+      {
+        "pergunta": "Por que a música na igreja precisa ser reformada e bíblica?",
+        "resposta": "Porque cantamos para expressar e fixar as verdades das Escrituras, guiados pelo que Deus mesmo revelou na Sua Palavra."
+      },
+      {
+        "pergunta": "Como posso apoiar os músicos da minha igreja?",
+        "resposta": "Orando por eles, cantando com ânimo junto com a congregação e agradecendo pelo serviço prestado."
+      }
+    ],
+    "pastor": "O autor pode falar sobre a beleza da música sacra e gratidão aos músicos; se houver debates sobre estilos musicais na igreja, é melhor dizer 'vou conversar com o meu pastor sobre isso'."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Dia do Músico",
+      "texto": "Cantai ao Senhor um cântico novo, cantai ao Senhor, todos os habitantes da terra.",
+      "referencia": "Salmo 96.1"
+    }
+  ]
+}

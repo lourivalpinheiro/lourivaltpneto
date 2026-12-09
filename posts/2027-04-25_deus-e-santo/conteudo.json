@@ -1,0 +1,35 @@
+{
+  "data": "2027-04-25",
+  "formato": "post",
+  "serie": "Quem é Deus? (BCW 4)",
+  "tema": "Deus é santo",
+  "base": "Is 6.3",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Isaías 6.3"
+  ],
+  "para_voce": {
+    "resumo": "Este post destaca a santidade de Deus com base em Isaías 6.3, mostrando o contraste entre a pureza divina e a nossa condição, apontando diretamente para a obra redentora de Cristo.",
+    "perguntas": [
+      {
+        "pergunta": "Se Deus é tão santo, como podemos nos aproximar dEle?",
+        "resposta": "Apenas por meio de Jesus Cristo, que levou sobre si os nossos pecados para nos reconciliar com Deus."
+      },
+      {
+        "pergunta": "O que significa dizer que Deus é santo?",
+        "resposta": "Significa que Ele é separado do mal, absolutamente puro e perfeito em tudo o que faz."
+      }
+    ],
+    "pastor": "Fale apenas sobre a pureza de Deus e a nossa necessidade de Cristo; se houver dúvidas profundas sobre a transcendência e a imanência divina, vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Quem é Deus? · Santo",
+      "texto": "Santo, santo, santo é o Senhor dos Exércitos; toda a terra está cheia da sua glória.",
+      "referencia": "Isaías 6.3"
+    }
+  ]
+}

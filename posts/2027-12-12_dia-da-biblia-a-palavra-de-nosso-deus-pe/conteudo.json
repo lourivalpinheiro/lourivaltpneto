@@ -1,0 +1,35 @@
+{
+  "data": "2027-12-12",
+  "formato": "post",
+  "serie": "Calendário IPB",
+  "tema": "Dia da Bíblia: a palavra de nosso Deus permanece para sempre",
+  "base": "Is 40.8",
+  "ocasiao_ipb": "2º domingo de dezembro — Dia da Bíblia e Dia da Esposa do Pastor Presbiteriano",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Isaías 40.8"
+  ],
+  "para_voce": {
+    "resumo": "O post destaca o Dia da Bíblia celebrando a eternidade e a fidelidade da palavra de Deus, contrastando a fragilidade humana com a firmeza das Escrituras, que apontam diretamente para Cristo.",
+    "perguntas": [
+      {
+        "pergunta": "Como podemos ter certeza de que a Bíblia é a palavra de Deus?",
+        "resposta": "A própria Bíblia testifica de sua origem divina, e o Espírito Santo convence o nosso coração da sua verdade quando a lemos."
+      },
+      {
+        "pergunta": "Por que a Bíblia aponta para Cristo?",
+        "resposta": "Porque todo o plano de Deus revelado nas Escrituras tem como centro a obra de salvação realizada por Jesus na cruz."
+      }
+    ],
+    "pastor": "Caso surjam dúvidas mais profundas sobre a formação e a tradução do cânon bíblico, vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Dia da Bíblia",
+      "texto": "Seca-se a erva, e caem as flores, mas a palavra de nosso Deus permanece eternamente.",
+      "referencia": "Isaías 40.8"
+    }
+  ]
+}

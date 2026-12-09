@@ -1,0 +1,35 @@
+{
+  "data": "2027-05-30",
+  "formato": "post",
+  "serie": "Quem é Deus? (BCW 4)",
+  "tema": "Deus é justo",
+  "base": "Dt 32.4",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Deuteronômio 32.4"
+  ],
+  "para_voce": {
+    "resumo": "Este post destaca a justiça de Deus com base em Deuteronômio 32.4, mostrando que Ele é a Rocha cujos caminhos são retos. O foco é direcionado para a cruz, onde a justiça divina foi satisfeita em Cristo, garantindo redenção aos crentes.",
+    "perguntas": [
+      {
+        "pergunta": "Se Deus é justo, por que sofremos tanto com as injustiças no mundo?",
+        "resposta": "A Bíblia nos lembra que Deus governa com retidão e trará juízo perfeito no tempo dEle. Enquanto isso, Ele nos chama a confiar na sua soberania e na obra redentora de Cristo."
+      },
+      {
+        "pergunta": "Como a justiça de Deus pode ser uma boa notícia?",
+        "resposta": "Porque em Cristo a justiça de Deus foi satisfeita a nosso favor, nos tornando justos diante dEle não por nossos méritos, mas pela graça."
+      }
+    ],
+    "pastor": "A partir de perguntas muito detalhadas sobre a teodicéia e o problema do mal, é melhor dizer: vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Quem é Deus",
+      "texto": "Ele é a Rocha, cuja obra é perfeita, porque todos os seus caminhos são juízo; Deus é fidelidade, e não há nele injustiça; justo e reto é.",
+      "referencia": "Deuteronômio 32.4"
+    }
+  ]
+}

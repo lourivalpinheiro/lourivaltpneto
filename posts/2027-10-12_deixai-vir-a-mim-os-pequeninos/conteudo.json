@@ -1,0 +1,35 @@
+{
+  "data": "2027-10-12",
+  "formato": "post",
+  "serie": "Calendário IPB",
+  "tema": "Deixai vir a mim os pequeninos",
+  "base": "Mc 10.14",
+  "ocasiao_ipb": "12/10 — Dia das Crianças e Dia Nacional das Crianças Presbiterianas",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Marcos 10.14"
+  ],
+  "para_voce": {
+    "resumo": "O post celebra o Dia Nacional das Crianças Presbiterianas usando as palavras de Jesus em Marcos 10.14. Aponta para o acolhimento de Cristo aos pequeninos e como isso reflete a graça que recebemos sem merecer.",
+    "perguntas": [
+      {
+        "pergunta": "As crianças já têm capacidade de entender o evangelho?",
+        "resposta": "Sim, a Bíblia nos mostra que Deus opera nos corações dos pequeninos, e é nosso dever ensiná-las a Palavra de forma simples desde cedo."
+      },
+      {
+        "pergunta": "Qual é o papel da igreja na vida das crianças?",
+        "resposta": "A igreja tem o privilégio de acolher as famílias e instruir as crianças na Palavra, apontando sempre para a obra de Cristo."
+      }
+    ],
+    "pastor": "Vou conversar com o meu pastor sobre isso caso haja dúvidas quanto à participação das crianças na vida da igreja e nos sacramentos."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Dia das Crianças",
+      "texto": "Deixai vir a mim os pequeninos e não os estorveis, porque dos tais é o reino de Deus.",
+      "referencia": "Marcos 10.14"
+    }
+  ]
+}

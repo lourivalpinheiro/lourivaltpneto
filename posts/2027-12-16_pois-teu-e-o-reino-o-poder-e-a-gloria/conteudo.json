@@ -1,0 +1,94 @@
+{
+  "data": "2027-12-16",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "Pois teu é o reino, o poder e a glória",
+  "base": "BCW 107; Mt 6.13; 1Cr 29.11",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Tua é, Senhor, a grandeza, o poder, a honra, a vitória e a majestade"
+  ],
+  "para_voce": {
+    "resumo": "O post explica o significado da última frase da Oração do Pai Nosso com base no Breve Catecismo. Mostra que lembrar da soberania de Deus nos dá confiança e segurança ao orar, sabendo que Ele pode e quer nos atender segundo a sua vontade.",
+    "perguntas": [
+      {
+        "pergunta": "Por que dizemos amém no final?",
+        "resposta": "Porque o amém confirma a nossa certeza de que Deus ouve e atende as nossas orações por causa de Cristo."
+      },
+      {
+        "pergunta": "Deus realmente ouve todas as nossas petições?",
+        "resposta": "Sim, a Bíblia nos garante que Ele cuida de nós e responde no tempo e da maneira que melhor nos convém."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre detalhes profundos da soberania divina e do livre arbítrio, o autor pode explicar de forma simples e, se necessário, dizer: vou conversar com o meu pastor sobre isso."
+  },
+  "titulo": "De quem é o reino?",
+  "etiqueta": "Breve Catecismo · Pergunta cento e sete",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar no final da oração que o próprio Jesus nos ensinou?",
+      "texto": "O final da oração",
+      "destaque": "oração",
+      "visual": "pergunta",
+      "referencia": ""
+    },
+    {
+      "narracao": "Quando dizemos Pois teu é o reino, o poder e a glória para sempre, nós afirmamos algo grandioso.",
+      "texto": "Reino poder e glória",
+      "destaque": "glória",
+      "visual": "trono",
+      "referencia": ""
+    },
+    {
+      "narracao": "O Breve Catecismo de Westminster nos ensina que isso significa que devemos buscar a Deus em nossa oração.",
+      "texto": "Buscar a Deus",
+      "destaque": "Deus",
+      "visual": "biblia",
+      "referencia": ""
+    },
+    {
+      "narracao": "Lembramos que o reino pertence a Ele, e que só Ele tem o poder para nos atender.",
+      "texto": "O reino é Dele",
+      "destaque": "reino",
+      "visual": "coroa",
+      "referencia": ""
+    },
+    {
+      "narracao": "Lemos em Primeira Crônicas, capítulo vinte e nove, versículo onze: Tua é, Senhor, a grandeza, o poder, a honra, a vitória e a majestade.",
+      "texto": "Tua é a grandeza",
+      "destaque": "Senhor",
+      "visual": "versiculo",
+      "referencia": "1 Crônicas 29.11"
+    },
+    {
+      "narracao": "Tudo o que há nos céus e na terra é de Deus, e Ele reina sobre todas as coisas.",
+      "texto": "Deus reina sobre tudo",
+      "destaque": "reina",
+      "visual": "criacao",
+      "referencia": ""
+    },
+    {
+      "narracao": "Mesmo quando enfrentamos lutas, podemos confiar porque Jesus conquistou a nossa paz na cruz.",
+      "texto": "Paz na cruz",
+      "destaque": "cruz",
+      "visual": "cruz",
+      "referencia": ""
+    },
+    {
+      "narracao": "Por isso, quando terminamos de pedir, nós dizemos amém, expressando a nossa certeza de que seremos ouvidos.",
+      "texto": "Amém",
+      "destaque": "certeza",
+      "visual": "coracao",
+      "referencia": ""
+    },
+    {
+      "narracao": "Que você possa descansar hoje, sabendo que o nosso Deus governa com amor e fidelidade.",
+      "texto": "Descanse em Deus",
+      "destaque": "amor",
+      "visual": "caminho",
+      "referencia": ""
+    }
+  ]
+}

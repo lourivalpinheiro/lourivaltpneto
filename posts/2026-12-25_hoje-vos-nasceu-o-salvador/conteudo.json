@@ -1,0 +1,35 @@
+{
+  "data": "2026-12-25",
+  "formato": "post",
+  "serie": "Natal",
+  "tema": "Hoje vos nasceu o Salvador",
+  "base": "Lc 2.10-11",
+  "ocasiao_ipb": "25/12 — Natal",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-3.5-flash",
+  "verificar": [
+    "Lucas 2.11 (ARA): \"É que hoje vos nasceu, na cidade de Davi, o Salvador, que é Cristo, o Senhor.\""
+  ],
+  "para_voce": {
+    "resumo": "Este post celebra a vinda de Jesus Cristo destacando a gratuidade e a humildade da encarnação. O objetivo é direcionar o olhar do leitor para a salvação promovida por Cristo, afastando distrações consumistas e mantendo o foco no evangelho.",
+    "perguntas": [
+      {
+        "pergunta": "Jesus nasceu mesmo no dia 25 de dezembro?",
+        "resposta": "A Bíblia não informa a data exata do nascimento de Jesus. Aproveitamos esta data no calendário para celebrar o fato histórico de Sua encarnação e render graças a Deus por Seu Filho."
+      },
+      {
+        "pergunta": "Por que o nascimento de Jesus é chamado de boas-novas?",
+        "resposta": "Porque representa a chegada do Salvador prometido por Deus para nos livrar do pecado e nos dar vida eterna, algo que jamais conseguiríamos por nós mesmos."
+      }
+    ],
+    "pastor": "Se surgirem dúvidas teológicas mais profundas sobre a observância de datas ou controvérsias históricas, dê uma resposta simples sobre o foco em Cristo e recomende a orientação do pastor."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Natal",
+      "texto": "É que hoje vos nasceu, na cidade de Davi, o Salvador, que é Cristo, o Senhor.",
+      "referencia": "Lucas 2.11"
+    }
+  ]
+}

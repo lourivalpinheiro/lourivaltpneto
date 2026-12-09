@@ -1,0 +1,35 @@
+{
+  "data": "2027-12-25",
+  "formato": "post",
+  "serie": "Calendário IPB",
+  "tema": "Natal: ele salvará o seu povo dos pecados deles",
+  "base": "Mt 1.21; Is 9.6",
+  "ocasiao_ipb": "25/12 — Natal",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Ela dará à luz um filho e lhe porás o nome de Jesus, porque ele salvará o seu povo dos pecados deles. (Mateus 1.21)"
+  ],
+  "para_voce": {
+    "resumo": "O post mostra que o verdadeiro significado do Natal não está apenas no nascimento de um bebê na manjedoura, mas no propósito salvífico dessa encarnação: Jesus veio para morrer pelos pecados do seu povo.",
+    "perguntas": [
+      {
+        "pergunta": "Por que o Natal é tão importante para os presbiterianos?",
+        "resposta": "Porque celebramos a encarnação do Filho de Deus, que se fez homem para cumprir a lei e morrer na cruz em nosso lugar."
+      },
+      {
+        "pergunta": "Jesus veio salvar todas as pessoas do mundo?",
+        "resposta": "A Bíblia diz que Ele salva o seu povo. Ele veio cumprir perfeitamente o plano de redenção do Pai para os eleitos."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre a extensão da expiação ou quem exatamente faz parte do povo de Deus, vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Natal na Bíblia",
+      "texto": "Ela dará à luz um filho e lhe porás o nome de Jesus, porque ele salvará o seu povo dos pecados deles.",
+      "referencia": "Mateus 1.21"
+    }
+  ]
+}

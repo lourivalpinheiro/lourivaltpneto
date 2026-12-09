@@ -1,0 +1,98 @@
+{
+  "data": "2027-03-25",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "Toda a humanidade caiu em Adão",
+  "base": "BCW 16-17; Rm 5.12; 1Co 15.22",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Por um só homem entrou o pecado no mundo."
+  ],
+  "para_voce": {
+    "resumo": "Este post explica a doutrina da queda em Adão e a representatividade pactual, baseada na pergunta dezesseis do Breve Catecismo. O objetivo é mostrar que herdamos a culpa e a corrupção de Adão, o que aponta diretamente para a necessidade urgente de Cristo como o nosso novo e perfeito representante.",
+    "perguntas": [
+      {
+        "pergunta": "Se Adão pecou, é justo eu pagar pelo erro dele?",
+        "resposta": "A Bíblia mostra que nós mesmos escolhemos pecar e que fomos representados por ele. Do mesmo modo, na salvação, nós não merecemos a cruz, mas somos salvos pela justiça de Cristo que é creditada a nós."
+      },
+      {
+        "pergunta": "Isso significa que bebês que nascem já são considerados pecadores?",
+        "resposta": "Sim, o Catecismo e a Bíblia ensinam que nascemos com a natureza corrompida pelo pecado de Adão, precisando da graça de Deus desde o início."
+      }
+    ],
+    "pastor": "Caso alguém questione profundamente sobre o conceito de pacto de obras e a imputação do pecado original com argumentos filosóficos complexos, o limite é explicar o texto bíblico básico e dizer: 'vou conversar com o meu pastor sobre isso'."
+  },
+  "titulo": "Todos caímos em Adão?",
+  "etiqueta": "Breve Catecismo · Pergunta Dezesseis",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar por que o mundo está tão quebrado?",
+      "texto": "Por que o mundo está quebrado?",
+      "destaque": "mundo quebrado",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "A Bíblia nos ensina que a humanidade estava representada em uma única pessoa no começo.",
+      "texto": "Representados em uma pessoa",
+      "destaque": "uma pessoa",
+      "visual": "pessoa"
+    },
+    {
+      "narracao": "Adão foi o nosso primeiro pai e representante diante de Deus.",
+      "texto": "Adão foi o nosso representante",
+      "destaque": "representante",
+      "visual": "criacao"
+    },
+    {
+      "narracao": "Mas ele desobedeceu ao mandamento do Senhor e comeu do fruto proibido.",
+      "texto": "Ele desobedeceu ao Senhor",
+      "destaque": "desobedeceu",
+      "visual": "tabuas"
+    },
+    {
+      "narracao": "Como a nossa cabeça, a queda dele se tornou a nossa própria queda.",
+      "texto": "A queda dele foi nossa",
+      "destaque": "nossa queda",
+      "visual": "correntes"
+    },
+    {
+      "narracao": "O Breve Catecismo resume que o pacto foi feito com Adão e com sua descendência.",
+      "texto": "Pacto feito com a descendência",
+      "destaque": "descendência",
+      "visual": "biblia"
+    },
+    {
+      "narracao": "Por isso, todos nós nascemos em pecado e afastados da comunhão com Deus.",
+      "texto": "Nascemos em pecado",
+      "destaque": "em pecado",
+      "visual": "balanca"
+    },
+    {
+      "narracao": "Como lemos em Romanos, capítulo cinco: Por um só homem entrou o pecado no mundo.",
+      "texto": "O pecado entrou no mundo",
+      "destaque": "pecado no mundo",
+      "visual": "versiculo",
+      "referencia": "Romanos 5.12"
+    },
+    {
+      "narracao": "Mas a história não termina na ruína de Adão.",
+      "texto": "A história não termina na queda",
+      "destaque": "não termina",
+      "visual": "caminho"
+    },
+    {
+      "narracao": "Assim como em Adão todos morrem, em Cristo todos são vivificados.",
+      "texto": "Em Cristo todos são vivificados",
+      "destaque": "em Cristo",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Olhemos para Jesus, o nosso novo representante, que nos traz a vida eterna.",
+      "texto": "Olhemos para Jesus",
+      "destaque": "para Jesus",
+      "visual": "luz"
+    }
+  ]
+}

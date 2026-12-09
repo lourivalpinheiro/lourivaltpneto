@@ -1,0 +1,35 @@
+{
+  "data": "2027-03-30",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Não o que eu quero, mas o que tu queres",
+  "base": "Mc 14.36",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Aba, Pai, tudo te é possível; passa de me este cálice; todavia, não o que eu quero, mas o que tu queres. - Marcos 14.36"
+  ],
+  "para_voce": {
+    "resumo": "O post traz o texto de Marcos 14.36 sobre a oração de Jesus no Getsêmani, destacando a submissão perfeita de Cristo à vontade do Pai diante do sofrimento, apontando para a cruz e para a nossa própria dependência de Deus.",
+    "perguntas": [
+      {
+        "pergunta": "É errado pedir para Deus afastar uma dificuldade da nossa vida?",
+        "resposta": "Não é errado abrir o nosso coração a Deus e expor nossas angústias, mas o exemplo de Cristo nos ensina a sempre subordinar os nossos desejos à vontade santa e perfeita do Pai."
+      },
+      {
+        "pergunta": "Como consigo obedecer a Deus quando o caminho é doloroso?",
+        "resposta": "Olhando para a obra de Cristo e lembrando que a graça dEle nos sustenta e nos fortalece para perseverarmos, mesmo quando não entendemos o que está acontecendo."
+      }
+    ],
+    "pastor": "Se surgir alguma dúvida mais profunda sobre a união das naturezas de Cristo ou a extensão da Sua angústia no Getsêmani, vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Aba, Pai, tudo te é possível; passa de me este cálice; todavia, não o que eu quero, mas o que tu queres.",
+      "referencia": "Marcos 14.36"
+    }
+  ]
+}

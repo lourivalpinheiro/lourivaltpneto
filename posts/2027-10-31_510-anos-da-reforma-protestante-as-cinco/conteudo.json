@@ -1,0 +1,76 @@
+{
+  "data": "2027-10-31",
+  "formato": "carrossel",
+  "serie": "Calendário IPB",
+  "tema": "510 anos da Reforma Protestante: as cinco Solas",
+  "base": "Rm 1.17; Ef 2.8-9; Rm 11.36",
+  "ocasiao_ipb": "31/10 — Dia da Reforma Protestante",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "1 Timóteo 2.5",
+    "Romanos 11.36"
+  ],
+  "para_voce": {
+    "resumo": "O post apresenta as cinco Solas da Reforma Protestante de forma simples e acessível, mostrando que a nossa salvação é inteiramente obra de Deus, centrada em Cristo e revelada nas Escrituras.",
+    "perguntas": [
+      {
+        "pergunta": "O que significa Sola Scriptura?",
+        "resposta": "Significa que a Bíblia é a nossa única regra suprema de fé e prática, acima de qualquer tradição humana."
+      },
+      {
+        "pergunta": "Por que dizemos Soli Deo Gloria?",
+        "resposta": "Porque toda a obra da salvação pertence a Deus, e somente Ele deve receber a honra e o louvor."
+      }
+    ],
+    "pastor": "Se surgir alguma dúvida profunda sobre o contexto histórico detalhado da Reforma ou sobre a formulação teológica, vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "capa",
+      "etiqueta": "Dia da Reforma",
+      "titulo": "As cinco *Solas*",
+      "subtitulo": "Em 31 de outubro de 1517, a história mudou com o retorno à Palavra de Deus."
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "Sola Scriptura",
+      "titulo": "Apenas as *Escrituras*",
+      "corpo": "A Bíblia é a nossa única regra de fé e prática.\n\nTradições humanas passam, mas a Palavra de Deus permanece para sempre como a autoridade suprema para a nossa vida."
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "Sola Gratia",
+      "titulo": "Salvação pela *graça*",
+      "corpo": "Não podemos merecer o favor de Deus por nossos próprios esforços.\n\nA salvação é um presente imerecido concedido por Deus a pecadores perdidos."
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "Sola Fide",
+      "titulo": "Apenas pela *fé*",
+      "corpo": "Somos justificados diante de Deus somente por meio da fé.\n\nRecebemos a justiça de Cristo não por obras que fazemos, mas confiando inteiramente na obra dele."
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "Solus Christus",
+      "titulo": "Somente *Cristo*",
+      "corpo": "Jesus é o único caminho entre Deus e os homens.\n\nEle viveu sem pecado, morreu na cruz em nosso lugar e ressuscitou para nos dar vida eterna. Nele temos tudo.",
+      "versiculo": "Porque há um só Deus e um só Mediador entre Deus e os homens, Cristo Jesus, homem.",
+      "referencia": "1 Timóteo 2.5"
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "Soli Deo Gloria",
+      "titulo": "Glória somente a *Deus*",
+      "corpo": "Tudo o que somos e fazemos existe para o louvor da glória dEle.\n\nNenhuma glória pertence ao ser humano; toda a honra é devida ao Senhor.",
+      "versiculo": "Porque dele, e por meio dele, e para ele são todas as coisas. A ele seja a glória para sempre. Amém!",
+      "referencia": "Romanos 11.36"
+    },
+    {
+      "tipo": "final",
+      "titulo": "Firmados na *verdade*",
+      "corpo": "Que o Senhor mantenha a sua igreja firme no evangelho de Jesus Cristo.",
+      "chamada": "Compartilhe este post com alguém."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "data": "2027-12-08",
+  "formato": "post",
+  "serie": "Calendário IPB",
+  "tema": "Eu e a minha casa serviremos ao Senhor",
+  "base": "Js 24.15; Dt 6.6-7",
+  "ocasiao_ipb": "08/12 — Dia Nacional da Família",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Josué 24.15"
+  ],
+  "para_voce": {
+    "resumo": "Este post destaca o versículo clássico sobre a família no Dia Nacional da Família da Igreja Presbiteriana do Brasil. A mensagem é simples: a liderança espiritual do lar busca servir a Deus, tendo Cristo como o fundamento que nos inclui na família eterna do Pai.",
+    "perguntas": [
+      {
+        "pergunta": "Como posso testemunhar de Cristo dentro da minha própria casa?",
+        "resposta": "Começa nas pequenas coisas: no amor diário, no perdão, na leitura da Palavra e na oração em família, apontando sempre para a graça de Jesus."
+      },
+      {
+        "pergunta": "O que fazer se a minha família não é cristã?",
+        "resposta": "Seja fiel no seu testemunho, ame e sirva aos seus familiares com paciência, colocando-os constantemente em oração diante de Deus."
+      }
+    ],
+    "pastor": "Se houver dúvidas sobre dinâmicas familiares difíceis ou aconselhamento pastoral específico para o lar, vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Dia da Família",
+      "texto": "Porém eu e a minha casa serviremos ao Senhor.",
+      "referencia": "Josué 24.15"
+    }
+  ]
+}

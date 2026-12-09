@@ -1,0 +1,95 @@
+{
+  "data": "2027-08-19",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "8º mandamento: não furtarás",
+  "base": "BCW 73-75; Ex 20.15; Ef 4.28",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Não furtarás",
+    "Efésios 4.28"
+  ],
+  "para_voce": {
+    "resumo": "O post explica o oitavo mandamento com base no Catecismo, mostrando que ele proíbe o furto, mas também exige que busquemos o bem material do próximo. O foco aponta para a nossa falha moral e para a suficiência de Cristo, que cumpre a lei por nós e nos capacita a viver com generosidade.",
+    "perguntas": [
+      {
+        "pergunta": "O que o oitavo mandamento proíbe exatamente?",
+        "resposta": "Ele proíbe não apenas o roubo literal, mas também fraudes, injustiças nos negócios e tudo o que prejudica os bens do próximo."
+      },
+      {
+        "pergunta": "Como a Bíblia diz que devemos agir no lugar disso?",
+        "resposta": "Em Efésios, a Bíblia nos orienta a trabalhar honestamente com as próprias mãos para termos o que repartir com quem passa necessidade."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre casos específicos de restituição financeira ou questões trabalhistas complexas, oriente a pessoa a conversar com o seu pastor para receber um conselho pastoral adequado."
+  },
+  "titulo": "Não furtarás",
+  "etiqueta": "Breve Catecismo · Oitavo Mandamento",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar no significado do oitavo mandamento da lei de Deus?",
+      "texto": "Não furtarás",
+      "destaque": "Não furtarás",
+      "visual": "pergunta",
+      "referencia": null
+    },
+    {
+      "narracao": "Em Êxodo, capítulo vinte, versículo quinze, lemos o mandamento claro que diz não furtarás.",
+      "texto": "Não furtarás",
+      "destaque": "Não furtarás",
+      "visual": "tabuas",
+      "referencia": "Êxodo 20.15"
+    },
+    {
+      "narracao": "O Breve Catecismo de Westminster nos ensina que isso vai muito além de não pegar algo que é do outro.",
+      "texto": "Muito além do roubo",
+      "destaque": "Muito além",
+      "visual": "balanca",
+      "referencia": null
+    },
+    {
+      "narracao": "Deus nos chama a cuidar honestamente dos bens e da riqueza de cada pessoa com quem convivemos.",
+      "texto": "Cuidar do outro",
+      "destaque": "Cuidar do outro",
+      "visual": "multidao",
+      "referencia": null
+    },
+    {
+      "narracao": "Mas nós falhamos nisso tantas vezes, seja por egoísmo, seja por cobiça no coração.",
+      "texto": "Nossas falhas",
+      "destaque": "falhas",
+      "visual": "coracao",
+      "referencia": null
+    },
+    {
+      "narracao": "É exatamente por causa dos nossos pecados que Jesus Cristo veio para nos salvar.",
+      "texto": "Cristo nos salva",
+      "destaque": "Cristo",
+      "visual": "cruz",
+      "referencia": null
+    },
+    {
+      "narracao": "Ele viveu a perfeita justiça que nunca conseguimos cumprir em nossas próprias forças.",
+      "texto": "Perfeita justiça",
+      "destaque": "perfeita justiça",
+      "visual": "luz",
+      "referencia": null
+    },
+    {
+      "narracao": "O apóstolo Paulo nos ensina em Efésios a trabalhar com as mãos para ajudar quem precisa.",
+      "texto": "Trabalhar e repartir",
+      "destaque": "trabalhar",
+      "visual": "caminho",
+      "referencia": "Efésios 4.28"
+    },
+    {
+      "narracao": "Que o Senhor nos ajude a viver com honestidade e generosidade todos os dias.",
+      "texto": "Viver com generosidade",
+      "destaque": "generosidade",
+      "visual": "pessoa",
+      "referencia": null
+    }
+  ]
+}

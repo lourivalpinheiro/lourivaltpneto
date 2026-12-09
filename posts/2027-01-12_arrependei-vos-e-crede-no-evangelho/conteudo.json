@@ -1,0 +1,35 @@
+{
+  "data": "2027-01-12",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Arrependei-vos e crede no evangelho",
+  "base": "Mc 1.15",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-latest",
+  "verificar": [
+    "Marcos 1.15 (ARA): «O tempo está cumprido, e o reino de Deus está próximo; arrependei-vos e crede no evangelho.»"
+  ],
+  "para_voce": {
+    "resumo": "O post destaca o primeiro anúncio do ministério de Jesus em Marcos. Arrependimento e fé caminham juntos: deixamos para trás o pecado e confiamos somente em Cristo para a salvação. É uma verdade básica e necessária para todo cristão lembrar semanalmente.",
+    "perguntas": [
+      {
+        "pergunta": "O que vem primeiro: o arrependimento ou a fé?",
+        "resposta": "Na vida diária, eles acontecem juntos pela ação do Espírito Santo. Ao mesmo tempo em que reconhecemos nosso erro e nos voltamos para Deus, confiamos em Cristo como Salvador."
+      },
+      {
+        "pergunta": "Se eu já sou crente, ainda preciso me arrepender?",
+        "resposta": "Sim. O arrependimento não é só para o dia da conversão, mas uma atitude para a vida inteira. Todos os dias reconhecemos nossas fraquezas e nos achegamos à graça de Jesus."
+      }
+    ],
+    "pastor": "Você pode explicar o arrependimento com suas palavras simples como mudança de rumo e confiança em Jesus; se a conversa avançar para termos técnicos sobre a ordem da salvação ou predestinação, responda: 'vou conversar com o meu pastor sobre isso'."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "O tempo está cumprido, e o reino de Deus está próximo; arrependei-vos e crede no evangelho.",
+      "referencia": "Marcos 1.15"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "data": "2027-03-18",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "A queda",
+  "base": "BCW 13-15; Gn 3.6; Ec 7.29",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Viu a mulher que a árvore era boa para se comer, agradável aos olhos e árvore desejável para dar entendimento; tomou-lhe do fruto e comeu e deu também ao marido, e ele comeu."
+  ],
+  "para_voce": {
+    "resumo": "Este post explica a origem do pecado humano com base no Breve Catecismo e em Gênesis, mostrando que a queda afetou toda a humanidade. O objetivo é apontar para a necessidade urgente da graça de Cristo diante da nossa incapacidade de nos salvar.",
+    "perguntas": [
+      {
+        "pergunta": "Se Deus criou tudo bom, por que permitiu que o homem pecasse?",
+        "resposta": "A Bíblia nos ensina que o homem foi criado livre e responsável, mas escolheu desobedecer por vontade própria. Deus usa até mesmo isso para manifestar a sua maravilhosa graça em Cristo."
+      },
+      {
+        "pergunta": "Nós também somos culpados pelo pecado de Adão?",
+        "resposta": "Sim, as Escrituras mostram que Adão representava toda a humanidade como nosso cabeça, de modo que a culpa e a natureza pecaminosa passaram a todos nós."
+      }
+    ],
+    "pastor": "Caso alguém pergunte sobre a complexidade da aliança de obras e a imputação do pecado de Adão de forma mais técnica, direi que vou conversar com o meu pastor sobre isso."
+  },
+  "titulo": "De onde veio o mal?",
+  "etiqueta": "Breve Catecismo · A Queda",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar por que o mundo está tão cheio de problemas e de sofrimento?",
+      "texto": "De onde vem o mal",
+      "destaque": "mal",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "A Bíblia nos conta que o ser humano não foi criado assim. Deus fez tudo reto e bom.",
+      "texto": "Deus fez tudo bom",
+      "destaque": "bom",
+      "visual": "criacao"
+    },
+    {
+      "narracao": "Entretanto, os nossos primeiros pais caíram do estado em que foram criados, ao pecar contra Deus.",
+      "texto": "Nossos pais pecaram",
+      "destaque": "pecaram",
+      "visual": "correntes"
+    },
+    {
+      "narracao": "Em Gênesis, capítulo três, verso seis, lemos que a mulher viu que a árvore era boa para se comer, tomou do fruto e comeu, e deu também ao marido, e ele comeu.",
+      "texto": "A desobediência",
+      "destaque": "comeu",
+      "visual": "versiculo",
+      "referencia": "Gênesis 3.6"
+    },
+    {
+      "narracao": "O Breve Catecismo de Westminster nos lembra que o pecado consistiu justamente nessa desobediência.",
+      "texto": "O pecado é desobedecer",
+      "destaque": "desobedecer",
+      "visual": "balanca"
+    },
+    {
+      "narracao": "Com isso, nós nos afastamos da fonte da vida e trouxemos a ruína sobre toda a humanidade.",
+      "texto": "Afastados de Deus",
+      "destaque": "afastados",
+      "visual": "multidao"
+    },
+    {
+      "narracao": "Mas a nossa história não termina na queda e na tristeza. Deus não nos abandonou à própria sorte.",
+      "texto": "Deus não nos abandonou",
+      "destaque": "não nos abandonou",
+      "visual": "luz"
+    },
+    {
+      "narracao": "Para nos resgatar, Jesus Cristo veio ao mundo, viveu sem pecado e levou sobre si a nossa culpa na cruz.",
+      "texto": "Cristo nos resgata",
+      "destaque": "resgata",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Hoje podemos olhar para a cruz com esperança, sabendo que a graça de Deus é maior do que a nossa queda.",
+      "texto": "Esperança na cruz",
+      "destaque": "esperança",
+      "visual": "tumulo_vazio"
+    }
+  ]
+}

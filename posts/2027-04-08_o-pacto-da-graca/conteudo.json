@@ -1,0 +1,90 @@
+{
+  "data": "2027-04-08",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "O pacto da graça",
+  "base": "BCW 20; Ef 1.4-5; Gn 3.15",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [],
+  "para_voce": {
+    "resumo": "Este post explica de forma simples a pergunta vinte do Breve Catecismo de Westminster, mostrando que Deus não deixou a humanidade perdida no pecado, mas providenciou a salvação por meio do pacto da graça em Cristo.",
+    "perguntas": [
+      {
+        "pergunta": "O que significa exatamente pacto da graça?",
+        "resposta": "Significa que Deus, por livre amor, decidiu salvar pecadores oferecendo um Salvador, Jesus Cristo, em quem devemos crer para ter vida eterna."
+      },
+      {
+        "pergunta": "Isso quer dizer que Deus já sabia que iríamos pecar?",
+        "resposta": "Sim, a Bíblia nos ensina que a salvação em Cristo foi planejada por Deus desde antes da fundação do mundo, conforme Efésios capítulo um."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre os detalhes teológicos dos pactos nas Escrituras, vale a pena conversar com o meu pastor para estudar mais a fundo."
+  },
+  "titulo": "Deus fez um pacto",
+  "etiqueta": "Breve Catecismo · Pergunta vinte",
+  "cenas": [
+    {
+      "narracao": "Quando o primeiro homem pecou, nós nos afastamos de Deus e perdemos a comunhão com Ele.",
+      "texto": "O homem pecou",
+      "destaque": "pecou",
+      "visual": "correntes"
+    },
+    {
+      "narracao": "Mas Deus, na sua infinita misericórdia, não nos abandonou à própria sorte.",
+      "texto": "Deus não nos abandonou",
+      "destaque": "misericórdia",
+      "visual": "luz"
+    },
+    {
+      "narracao": "Ele mesmo providenciou um caminho de salvação através do pacto da graça.",
+      "texto": "O pacto da graça",
+      "destaque": "graça",
+      "visual": "caminho"
+    },
+    {
+      "narracao": "O Breve Catecismo nos lembra que Deus escolheu salvar pecadores por meio de um Redentor.",
+      "texto": "Salvação por um Redentor",
+      "destaque": "Redentor",
+      "visual": "biblia"
+    },
+    {
+      "narracao": "Desde o início, na promessa feita no livro de Gênesis, capítulo três, verso quinze, Ele anunciou essa esperança.",
+      "texto": "Promessa antiga",
+      "destaque": "Promessa",
+      "visual": "criacao",
+      "referencia": "Gênesis 3.15"
+    },
+    {
+      "narracao": "Essa aliança eterna foi planejada pelo Pai antes mesmo da fundação do mundo.",
+      "texto": "Planejado antes do mundo",
+      "destaque": "antes do mundo",
+      "visual": "trono"
+    },
+    {
+      "narracao": "E tudo isso se cumpre em Jesus Cristo, que veio nos resgatar.",
+      "texto": "Cumprido em Cristo",
+      "destaque": "Cristo",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Jesus é o mediador perfeito que nos traz de volta para a presença de Deus.",
+      "texto": "O mediador perfeito",
+      "destaque": "mediador",
+      "visual": "tumulo_vazio"
+    },
+    {
+      "narracao": "Podemos descansar na certeza de que a nossa salvação depende inteiramente da graça de Deus.",
+      "texto": "Descansar na graça",
+      "destaque": "graça",
+      "visual": "coracao"
+    },
+    {
+      "narracao": "Que possamos viver hoje alegres na esperança e firmes nessa promessa.",
+      "texto": "Firma na esperança",
+      "destaque": "esperança",
+      "visual": "pessoa"
+    }
+  ]
+}

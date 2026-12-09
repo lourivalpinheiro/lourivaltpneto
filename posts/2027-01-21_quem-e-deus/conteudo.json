@@ -1,0 +1,81 @@
+{
+  "data": "2027-01-21",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "Quem é Deus?",
+  "base": "BCW 4; Jo 4.24; Ex 34.6-7",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-latest",
+  "verificar": [
+    "João 4.24",
+    "Êxodo 34.6-7",
+    "Breve Catecismo de Westminster, Pergunta 4"
+  ],
+  "para_voce": {
+    "resumo": "O conteúdo explica de maneira acessível a quarta pergunta do Breve Catecismo. Mostramos que Deus é transcendente e perfeito, mas não distante, pois se revelou de forma acolhedora e definitiva na pessoa e na obra de Jesus Cristo.",
+    "perguntas": [
+      {
+        "pergunta": "Se Deus é espírito, por que a Bíblia fala de olhos e mãos de Deus?",
+        "resposta": "A Bíblia usa essas figuras de linguagem humanas para facilitar nosso entendimento sobre o cuidado e a ação de Deus, mas Ele não possui corpo físico como nós."
+      },
+      {
+        "pergunta": "Como podemos nos aproximar de um Deus tão santo e grandioso?",
+        "resposta": "Nós nos aproximamos unicamente por meio de Jesus Cristo, que pagou pelos nossos pecados na cruz e nos abriu o caminho para o Pai."
+      }
+    ],
+    "pastor": "Se perguntarem detalhes técnicos e filosóficos sobre a simplicidade de Deus ou atributos incomunicáveis, diga que o assunto é muito rico e sugira conversar com o pastor para estudar com profundidade."
+  },
+  "titulo": "Quem realmente é Deus?",
+  "etiqueta": "Breve Catecismo · Pergunta 4",
+  "cenas": [
+    {
+      "narracao": "Quando você pensa em Deus, que imagem vem à sua mente? Muitas vezes, criamos ideias que pouco têm a ver com a realidade.",
+      "texto": "Quem realmente é Deus?",
+      "destaque": "é Deus",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "A Bíblia ensina que Deus é espírito. Ele não tem corpo como nós e não está preso ao tempo ou ao espaço.",
+      "texto": "Deus é espírito",
+      "destaque": "espírito",
+      "visual": "luz"
+    },
+    {
+      "narracao": "Ele é infinito, eterno e jamais muda. A sua sabedoria, a sua justiça e o seu poder nunca se esgotam.",
+      "texto": "Infinito e imutável",
+      "destaque": "imutável",
+      "visual": "trono"
+    },
+    {
+      "narracao": "Ao mesmo tempo, Ele se revelou como um Deus compassivo, paciente, cheio de misericórdia e verdade, que não ignora a maldade humana.",
+      "texto": "Misericordioso e justo",
+      "destaque": "Misericordioso",
+      "visual": "coracao"
+    },
+    {
+      "narracao": "Mas como nós, tão limitados e pecadores, poderíamos conhecer um Deus tão grandioso? A resposta está na história.",
+      "texto": "Como conhecê-lo?",
+      "destaque": "conhecê-lo",
+      "visual": "estrela"
+    },
+    {
+      "narracao": "Em Jesus Cristo, Deus se aproximou. Na vida, na morte e na ressurreição de Cristo, nós vemos a perfeita expressão da santidade e do amor de Deus.",
+      "texto": "Revelado em Cristo",
+      "destaque": "Cristo",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Conhecer a Deus não é um palpite humano; é um dom que recebemos por meio da Sua Palavra e da obra do Seu Filho.",
+      "texto": "Pela Sua Palavra",
+      "destaque": "Palavra",
+      "visual": "biblia"
+    },
+    {
+      "narracao": "Não precisamos inventar quem Ele é. Podemos nos achegar a Ele com reverência, fé e alegria em nosso Salvador.",
+      "texto": "Achegue-se a Ele",
+      "destaque": "Achegue-se",
+      "visual": "caminho"
+    }
+  ]
+}

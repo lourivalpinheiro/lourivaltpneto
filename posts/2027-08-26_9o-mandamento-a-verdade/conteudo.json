@@ -1,0 +1,82 @@
+{
+  "data": "2027-08-26",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "9º mandamento: a verdade",
+  "base": "BCW 76-78; Ex 20.16; Ef 4.25",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Não dirás falso testemunho contra o teu próximo",
+    "Deixai a mentira e falai a verdade, cada um com o seu próximo"
+  ],
+  "para_voce": {
+    "resumo": "Este post explica o nono mandamento a partir do Catecismo, mostrando que a verdade não é apenas não mentir, mas também proteger a honra do próximo. O foco aponta para Cristo, que cumpriu perfeitamente a lei por nós, e para a transformação que Ele opera em nossa fala.",
+    "perguntas": [
+      {
+        "pergunta": "Contar uma mentira pequena também quebra esse mandamento?",
+        "resposta": "Sim, o mandamento nos chama à sinceridade total e à integridade, pois qualquer distorção da verdade fere o padrão santo de Deus."
+      },
+      {
+        "pergunta": "Como posso consertar quando falo mal de alguém?",
+        "resposta": "Devemos confessar o pecado a Deus, pedir perdão à pessoa ferida quando possível e buscar, com a ajuda do Senhor, reparar o dano causado."
+      }
+    ],
+    "pastor": "Vou conversar com o meu pastor sobre isso caso surjam dúvidas complexas sobre difamação pública ou casos específicos de contenda na comunidade."
+  },
+  "titulo": "Não diremos falsos testemunhos",
+  "etiqueta": "Breve Catecismo · Nono Mandamento",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar no peso de uma palavra dita ao vento?",
+      "texto": "Palavras têm peso",
+      "destaque": "peso",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "Na lei que Deus deu ao seu povo no monte Sinai, lemos: Não dirás falso testemunho contra o teu próximo.",
+      "texto": "Não dirás falso testemunho",
+      "destaque": "falso testemunho",
+      "visual": "tabuas",
+      "referencia": "Êxodo 20.16"
+    },
+    {
+      "narracao": "O Breve Catecismo de Westminster nos lembra que o nono mandamento exige a manutenção e promoção da verdade entre os homens.",
+      "texto": "Promover a verdade",
+      "destaque": "verdade",
+      "visual": "biblia"
+    },
+    {
+      "narracao": "Isso significa que nossa fala deve proteger a boa fama do nosso próximo e ser sempre sincera.",
+      "texto": "Proteger o próximo",
+      "destaque": "próximo",
+      "visual": "coracao"
+    },
+    {
+      "narracao": "Entretanto, por causa do nosso pecado, quantas vezes usamos a língua para ferir, manipular ou espalhar mentiras?",
+      "texto": "Falhamos com as palavras",
+      "destaque": "falhamos",
+      "visual": "caminho"
+    },
+    {
+      "narracao": "A nossa esperança está em Jesus Cristo, que é a própria verdade e nunca achou engano em sua boca.",
+      "texto": "Jesus é a verdade",
+      "destaque": "verdade",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Por causa da graça dele, Paulo nos convida em Efésios, capítulo quatro: Deixai a mentira e falai a verdade, cada um com o seu próximo.",
+      "texto": "Falai a verdade",
+      "destaque": "verdade",
+      "visual": "versiculo",
+      "referencia": "Efésios 4.25"
+    },
+    {
+      "narracao": "Que hoje o Senhor guarde os nossos lábios e use a nossa voz para abençoar e refletir o amor dele.",
+      "texto": "Guardai os nossos lábios",
+      "destaque": "nossos lábios",
+      "visual": "luz"
+    }
+  ]
+}

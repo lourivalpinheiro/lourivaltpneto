@@ -1,0 +1,35 @@
+{
+  "data": "2027-08-03",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Cristo morreu por nós sendo nós ainda pecadores",
+  "base": "Rm 5.8",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-3.5-flash",
+  "verificar": [
+    "Romanos 5.8 — 'Mas Deus prova o seu amor para conosco, pelo fato de ter Cristo morrido por nós, sendo nós ainda pecadores.'"
+  ],
+  "para_voce": {
+    "resumo": "Este post destaca a doutrina da graça imerecida com base em Romanos 5.8. A salvação descansa inteiramente na iniciativa de Deus e no sacrifício vicário de Cristo na cruz, e não em qualquer mérito ou virtude humana prévia. É uma mensagem de consolo que tira o peso do moralismo e aponta para o amor de Deus.",
+    "perguntas": [
+      {
+        "pergunta": "Se Cristo morreu por nós quando ainda éramos pecadores, isso significa que posso continuar pecando?",
+        "resposta": "De forma alguma. Quando compreendemos o alto preço que Cristo pagou por nós na cruz, nosso coração é transformado para desejar a santidade e agradar a Deus em gratidão, e não para continuar no pecado."
+      },
+      {
+        "pergunta": "Como posso ter certeza de que Cristo morreu por mim especificamente?",
+        "resposta": "A mensagem do evangelho é um convite gracioso a todos. Se você reconhece sua necessidade de perdão e deposita sua confiança somente em Jesus Cristo como seu Salvador, a promessa do perdão pertence a você."
+      }
+    ],
+    "pastor": "Você pode explicar com simplicidade a graça e o amor de Deus na cruz, mas se o seguidor entrar em discussões teológicas complexas sobre a eleição divina ou a ordem dos decretos, é hora de sugerir uma conversa com o pastor."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da Semana",
+      "texto": "Mas Deus prova o seu amor para conosco, pelo fato de ter Cristo morrido por nós, sendo nós ainda pecadores.",
+      "referencia": "Romanos 5.8"
+    }
+  ]
+}

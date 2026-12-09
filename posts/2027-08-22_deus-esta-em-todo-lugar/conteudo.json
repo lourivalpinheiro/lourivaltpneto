@@ -1,0 +1,35 @@
+{
+  "data": "2027-08-22",
+  "formato": "post",
+  "serie": "Quem é Deus? (BCW 4)",
+  "tema": "Deus está em todo lugar",
+  "base": "Sl 139.7-10",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-3.5-flash",
+  "verificar": [
+    "Salmos 139.7-8 (Almeida Revista e Atualizada)"
+  ],
+  "para_voce": {
+    "resumo": "A quarta pergunta do Breve Catecismo lembra que Deus é Espírito, infinito, eterno e imutável em Seu ser, sabedoria, poder, santidade, justiça, bondade e verdade. O Salmo 139 ensina a onipresença de Deus, mostrando que Ele está presente em todo lugar sustentando a criação. Para o crente, a onipresença não é motivo de medo, mas de grande consolo.",
+    "perguntas": [
+      {
+        "pergunta": "Se Deus está em todo lugar, qual é a diferença entre Ele estar na minha casa e na igreja?",
+        "resposta": "Deus está presente em todo o universo em poder e providência, mas na reunião pública da igreja Ele se manifesta de forma especial por meio da pregação da Palavra e dos sacramentos para abençoar o Seu povo."
+      },
+      {
+        "pergunta": "Deus estar em todo lugar significa que Deus é tudo (panteísmo)?",
+        "resposta": "Não. A fé reformada ensina que Deus é distinto da Sua criação. Ele criou todas as coisas e está presente em todas elas, mas a criação não é Deus."
+      }
+    ],
+    "pastor": "Você pode explicar o consolo da presença de Deus com simplicidade, mas se surgirem debates filosóficos sobre a natureza da presença de Deus no inferno ou dúvidas sobre panteísmo, recomende conversar com o pastor."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Salmos 139",
+      "texto": "Para onde me ausentarei do teu Espírito? Para onde fugirei da tua face? Se subo aos céus, lá estás; se faço a minha cama no mais profundo abismo, lá estás também.",
+      "referencia": "Salmos 139.7-8"
+    }
+  ]
+}

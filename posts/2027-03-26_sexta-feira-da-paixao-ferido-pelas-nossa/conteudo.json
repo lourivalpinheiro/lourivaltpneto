@@ -1,0 +1,35 @@
+{
+  "data": "2027-03-26",
+  "formato": "post",
+  "serie": "Calendário IPB",
+  "tema": "Sexta-feira da Paixão: ferido pelas nossas transgressões",
+  "base": "Is 53.5",
+  "ocasiao_ipb": "26/03 — Dia da Paixão de Cristo",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Isaías 53.5"
+  ],
+  "para_voce": {
+    "resumo": "Este post destaca o sacrifício substitutivo de Cristo na cruz, conforme previsto em Isaías. O objetivo é lembrar o sofrimento de Jesus em nosso lugar para nos dar paz com Deus.",
+    "perguntas": [
+      {
+        "pergunta": "Por que Jesus precisava sofrer tanto?",
+        "resposta": "Porque a justiça de Deus exige que o pecado seja punido. Como nós não podíamos pagar essa dívida, Jesus pagou tudo no nosso lugar."
+      },
+      {
+        "pergunta": "Como posso receber essa cura que o versículo menciona?",
+        "resposta": "Pela fé em Jesus Cristo, reconhecendo nossos pecados e confiando inteiramente na obra que Ele já realizou na cruz por nós."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre o sofrimento físico versus o sofrimento espiritual de Cristo na cruz, posso explicar o básico da propiciação, mas se entrar em debates complexos sobre a extensão da expiação, direi que vou conversar com o meu pastor."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Sexta-feira da Paixão",
+      "texto": "Mas ele foi traspassado pelas nossas transgressões e moído pelas nossas iniquidades; o castigo que nos traz a paz estava sobre ele, e pelas suas pisaduras fomos sarados.",
+      "referencia": "Isaías 53.5"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "data": "2027-11-11",
+  "formato": "animacao",
+  "serie": "Calendário IPB",
+  "tema": "Mulheres notáveis pelas boas obras",
+  "base": "At 9.36; Pv 31.30",
+  "ocasiao_ipb": "11/11 — Dia Nacional da SAF",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Atos 9.36",
+    "Provérbios 31.30"
+  ],
+  "para_voce": {
+    "resumo": "O post homenageia o Dia Nacional da SAF (Sociedade Auxiliadora Feminina) da IPB, destacando o papel das mulheres na igreja através de boas obras. Mostra que o serviço cristão é fruto da graça e aponta para Cristo como o fundamento de toda obra aceitável a Deus.",
+    "perguntas": [
+      {
+        "pergunta": "Qual é a função da Sociedade Auxiliadora Feminina na igreja?",
+        "resposta": "A SAF é uma organização interna da igreja voltada para a comunhão, o serviço cristão, a evangelização e o apoio às obras missionárias e sociais."
+      },
+      {
+        "pergunta": "Por que o texto fala de Dorcas?",
+        "resposta": "Porque Dorcas, mencionada em Atos, é o grande exemplo bíblico de uma mulher marcada por obras de caridade e dedicação aos necessitados na igreja primitiva."
+      }
+    ],
+    "pastor": "Caso haja dúvidas sobre a organização e o funcionamento interno das sociedades internas da IPB, vou conversar com o meu pastor sobre isso."
+  },
+  "titulo": "Legado de Boas Obras",
+  "etiqueta": "Dia Nacional da Sociedade Auxiliadora Feminina",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar no impacto silencioso e profundo de uma vida dedicada a servir ao próximo?",
+      "texto": "Impacto silencioso",
+      "destaque": "Impacto",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "Hoje celebramos o Dia Nacional da Sociedade Auxiliadora Feminina, lembrando irmãs que dedicam seus dias ao Reino.",
+      "texto": "Dia da Sociedade Auxiliadora",
+      "destaque": "Sociedade Auxiliadora",
+      "visual": "igreja"
+    },
+    {
+      "narracao": "As Escrituras nos apresentam mulheres notáveis, cujas vidas foram marcadas por um amor prático e sincero.",
+      "texto": "Mulheres notáveis",
+      "destaque": "notáveis",
+      "visual": "pessoa"
+    },
+    {
+      "narracao": "Lembramos de Dorcas, em Atos, capítulo nove, versículo trinta e seis, cheia de boas obras e esmolas que fazia.",
+      "texto": "Cheia de boas obras",
+      "destaque": "boas obras",
+      "visual": "versiculo",
+      "referencia": "Atos 9.36"
+    },
+    {
+      "narracao": "Essas ações não nascem de uma força própria, mas brotam de um coração que foi alcançado pela graça de Deus.",
+      "texto": "Alcançadas pela graça",
+      "destaque": "graça",
+      "visual": "coracao"
+    },
+    {
+      "narracao": "Pois Jesus Cristo entregou a sua própria vida para nos resgatar e nos transformar em feitura sua, criados para boas obras.",
+      "texto": "Criados para servir",
+      "destaque": "boas obras",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Como diz Provérbios, capítulo trinta e um, versículo trinta, a mulher que teme ao Senhor, essa sim será louvada.",
+      "texto": "A mulher que teme ao Senhor",
+      "destaque": "teme ao Senhor",
+      "visual": "versiculo",
+      "referencia": "Provérbios 31.30"
+    },
+    {
+      "narracao": "Que possamos valorizar e apoiar o trabalho incansável das nossas irmãs em nossas comunidades de fé.",
+      "texto": "Apoiar as irmãs",
+      "destaque": "trabalho",
+      "visual": "multidao"
+    },
+    {
+      "narracao": "Que o exemplo delas nos inspire a viver com dedicação, servindo a Deus enquanto aguardamos a volta do nosso Salvador.",
+      "texto": "Viver com dedicação",
+      "destaque": "dedicação",
+      "visual": "caminho"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "data": "2027-07-06",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Sonda-me, ó Deus",
+  "base": "Sl 139.23-24",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Salmo 139.23-24"
+  ],
+  "para_voce": {
+    "resumo": "O post traz o texto do Salmo 139.23-24 como um convite para a auto-análise sincera diante de Deus. Mostra que o crente não teme ser examinado porque está seguro em Cristo, que é o nosso mediador e Salvador.",
+    "perguntas": [
+      {
+        "pergunta": "Não é perigoso pedir para Deus sondar nossos pecados?",
+        "resposta": "Pelo contrário, é o caminho para o perdão. Deus já conhece tudo, mas quando pedimos isso a Ele, reconhecemos que precisamos da Sua ajuda para mudar."
+      },
+      {
+        "pergunta": "Como Cristo nos ajuda quando o nosso coração falha?",
+        "resposta": "Cristo viveu a vida perfeita que não conseguimos viver e levou sobre si as nossas faltas na cruz, garantindo o nosso perdão e nos dando forças para recomeçar."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre como praticar a disciplina espiritual da confissão e arrependimento sem cair em ansiedade ou culpa excessiva, vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Sonda-me, ó Deus, e conhece o meu coração; prova-me e conhece os meus pensamentos; vê se há em mim algum caminho mau e guia-me pelo caminho eterno.",
+      "referencia": "Salmo 139.23-24"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "data": "2027-09-08",
+  "formato": "post",
+  "serie": "Calendário IPB",
+  "tema": "Orai ao Senhor da seara: seminaristas",
+  "base": "Mt 9.37-38; 2Tm 2.2",
+  "ocasiao_ipb": "08/09 — Dia dos Seminários e Seminaristas",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-3.5-flash",
+  "verificar": [
+    "Mateus 9.37-38 (ARA): 'A seara é realmente grande, mas os trabalhadores são poucos. Rogai, pois, ao Senhor da seara que mande trabalhadores para a sua seara.'"
+  ],
+  "para_voce": {
+    "resumo": "Este post destaca a data do Calendário Oficial da IPB referente ao Dia dos Seminários e Seminaristas. O objetivo é conscientizar a juventude sobre a importância de interceder pelos alunos e professores das nossas instituições teológicas, lembrando que o Senhor da igreja é quem provê obreiros fiéis.",
+    "perguntas": [
+      {
+        "pergunta": "Como uma pessoa sabe se tem vocação para o seminário?",
+        "resposta": "A vocação pastoral envolve o desejo interno de servir a Deus na pregação da Palavra, aliado à confirmação externa da igreja local e do presbitério."
+      },
+      {
+        "pergunta": "Por que a IPB tem um dia específico no calendário para os seminários?",
+        "resposta": "Para lembrar todas as igrejas locais da responsabilidade de apoiar, sustentar e orar pela formação dos futuros pastores que servirão ao nosso povo."
+      }
+    ],
+    "pastor": "Você pode incentivar a oração pelos estudantes e falar sobre o valor do estudo da Bíblia, mas detalhes sobre o processo de vocação presbiteriana e candidatura ao seminário devem ser direcionados ao pastor da igreja local."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Dia dos Seminários",
+      "texto": "A seara é realmente grande, mas os trabalhadores são poucos. Rogai, pois, ao Senhor da seara que mande trabalhadores para a sua seara.",
+      "referencia": "Mateus 9.37-38"
+    }
+  ]
+}

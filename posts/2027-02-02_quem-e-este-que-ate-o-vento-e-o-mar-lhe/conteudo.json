@@ -1,0 +1,35 @@
+{
+  "data": "2027-02-02",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Quem é este que até o vento e o mar lhe obedecem?",
+  "base": "Mc 4.41",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-latest",
+  "verificar": [
+    "Marcos 4.41: \"E eles, possuídos de grande temor, diziam uns aos outros: Quem é este que até o vento e o mar lhe obedecem?\""
+  ],
+  "para_voce": {
+    "resumo": "O episódio da tempestade acalmada ensina que Jesus não é apenas um profeta ou sábio, mas o próprio Deus encarnado com autoridade sobre a criação. No Antigo Testamento, somente o Senhor Deus acalma o mar, e Jesus faz exatamente isso com a Sua palavra. Essa soberania se manifesta de forma definitiva na cruz, onde Ele nos salva do nosso maior perigo.",
+    "perguntas": [
+      {
+        "pergunta": "Isso quer dizer que Jesus vai acalmar todos os problemas e tempestades da minha vida agora?",
+        "resposta": "Não necessariamente. Ele tem poder para intervir em qualquer situação, mas a promessa do evangelho é que Ele está conosco na tempestade e nos guarda eternamente, não que teremos uma vida livre de aflições aqui."
+      },
+      {
+        "pergunta": "Por que os discípulos sentiram tanto medo depois que o mar se acalmou?",
+        "resposta": "Eles perceberam que estavam na presença de Deus. Ver o poder soberano do Criador tão de perto gerou temor reverente, pois reconheceram a santidade e a majestade de Jesus."
+      }
+    ],
+    "pastor": "Você pode conversar tranquilamente sobre o poder de Jesus e o conforto de confiar nEle; se entrarem em debates sobre providência, milagres hoje ou o problema do sofrimento profundo, oriente a procurar o pastor da igreja."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "E eles, possuídos de grande temor, diziam uns aos outros: Quem é este que até o vento e o mar lhe obedecem?",
+      "referencia": "Marcos 4.41"
+    }
+  ]
+}

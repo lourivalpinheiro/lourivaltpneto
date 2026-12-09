@@ -1,0 +1,92 @@
+{
+  "data": "2027-02-25",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "A providência de Deus",
+  "base": "BCW 11; Mt 10.29-30; Sl 145.17",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Salmo 145.17"
+  ],
+  "para_voce": {
+    "resumo": "Este post explica a providência de Deus com base no Breve Catecismo, mostrando que Deus governa todas as suas criaturas e todas as suas ações. O objetivo é trazer consolo prático ao crente, ligando o cuidado diário de Deus à obra de Cristo.",
+    "perguntas": [
+      {
+        "pergunta": "Se Deus controla tudo, por que coisas ruins acontecem?",
+        "resposta": "A Bíblia nos ensina que Deus governa todas as coisas para os Seus propósitos e para o nosso bem, mesmo quando não conseguimos entender os Seus caminhos. Devemos confiar na justiça e na bondade de Deus reveladas em Cristo."
+      },
+      {
+        "pergunta": "Isso significa que as minhas escolhas não importam?",
+        "resposta": "Não. Deus usa meios secundários e nossas escolhas são reais, mas a soberania Dele opera acima de tudo, garantindo que o Seu plano perfeito sempre se cumprirá."
+      }
+    ],
+    "pastor": "Se a conversa entrar em debates complexos sobre determinismo e livre-arbítrio, diga: 'Vou conversar com o meu pastor sobre isso para entender melhor a harmonia entre a soberania de Deus e a responsabilidade humana'."
+  },
+  "titulo": "Deus cuida de tudo?",
+  "etiqueta": "Breve Catecismo",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar quem sustenta cada detalhe da nossa vida todos os dias?",
+      "texto": "Quem sustenta tudo?",
+      "destaque": "sustenta",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "Às vezes olhamos ao redor e parece que o mundo está entregue à própria sorte, sem rumo.",
+      "texto": "Um mundo sem rumo?",
+      "destaque": "sem rumo",
+      "visual": "multidao"
+    },
+    {
+      "narracao": "Mas a Bíblia e o Breve Catecismo de Westminster nos lembram de uma verdade muito consoladora.",
+      "texto": "A providência de Deus",
+      "destaque": "providência",
+      "visual": "biblia"
+    },
+    {
+      "narracao": "Deus não apenas criou todas as coisas, mas Ele governa e sustenta cada uma delas.",
+      "texto": "Deus governa tudo",
+      "destaque": "governa",
+      "visual": "trono"
+    },
+    {
+      "narracao": "O Salmo cento e quarenta e cinco diz que o Senhor é justo em todos os seus caminhos.",
+      "texto": "O Senhor é justo",
+      "destaque": "justo",
+      "visual": "versiculo",
+      "referencia": "Salmo 145.17"
+    },
+    {
+      "narracao": "Isso significa que nada acontece por acaso, por sorte ou por mero destino cego.",
+      "texto": "Nada por acaso",
+      "destaque": "por acaso",
+      "visual": "caminho"
+    },
+    {
+      "narracao": "Jesus mesmo nos ensinou isso ao falar sobre os pardais que caem na terra.",
+      "texto": "Jesus e os pardais",
+      "destaque": "pardais",
+      "visual": "ovelha"
+    },
+    {
+      "narracao": "Ele disse que nem um deles cai sem a permissão do nosso Pai celestial.",
+      "texto": "O cuidado do Pai",
+      "destaque": "Pai",
+      "visual": "luz"
+    },
+    {
+      "narracao": "Tudo isso se cumpre perfeitamente na cruz de Cristo, onde vimos o maior cuidado de Deus por nós.",
+      "texto": "O cuidado na cruz",
+      "destaque": "cruz",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Por isso podemos descansar, sabendo que a nossa vida está inteiramente nas mãos Dele.",
+      "texto": "Descanse Nele",
+      "destaque": "descanse",
+      "visual": "pessoa"
+    }
+  ]
+}

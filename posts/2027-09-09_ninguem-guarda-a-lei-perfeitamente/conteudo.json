@@ -1,0 +1,86 @@
+{
+  "data": "2027-09-09",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "Ninguém guarda a lei perfeitamente",
+  "base": "BCW 82-84; Tg 2.10; Gl 3.10",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-3.5-flash",
+  "verificar": [
+    "Pois qualquer que guarda toda a lei, mas tropeça em um só ponto, se torna culpado de todos. (Tiago 2.10)"
+  ],
+  "para_voce": {
+    "resumo": "Este post trata da incapacidade humana de guardar a lei de Deus perfeitamente (Breve Catecismo de Westminster, perguntas 82 a 84). A lei nos mostra o padrão de Deus, mas revela nossa necessidade de Cristo, o único que cumpriu a lei perfeitamente em nosso lugar.",
+    "perguntas": [
+      {
+        "pergunta": "Se ninguém consegue guardar a lei, para que ela serve?",
+        "resposta": "A lei revela a santidade de Deus e o nosso pecado, mostrando que precisamos de Jesus. Além disso, ela guia o cristão sobre como viver para agradar a Deus."
+      },
+      {
+        "pergunta": "Se falharmos em um só mandamento, somos tão culpados quanto quem quebra todos?",
+        "resposta": "Em relação à culpa diante de Deus, sim, pois desobedecer a um mandamento é desobedecer ao Deus que deu toda a lei. Mas nem todos os pecados têm as mesmas consequências terrenas."
+      }
+    ],
+    "pastor": "Você pode explicar o papel da lei e da graça de forma simples, mas se o assunto entrar em discussões profundas sobre os graus de punição ou teorias da lei, recomende que a pessoa converse com o pastor."
+  },
+  "titulo": "Ninguém guarda a lei perfeitamente",
+  "etiqueta": "Breve Catecismo · Pergunta 82",
+  "cenas": [
+    {
+      "narracao": "Você já tentou passar um dia inteiro sem cometer nenhum erro, sem ter um pensamento ruim ou uma atitude errada?",
+      "texto": "Você consegue obedecer perfeitamente?",
+      "destaque": "obedecer perfeitamente",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "A lei de Deus é perfeita e exige de nós uma obediência completa, diária e sem falhas.",
+      "texto": "A lei exige perfeição",
+      "destaque": "perfeição",
+      "visual": "tabuas"
+    },
+    {
+      "narracao": "Contudo, a verdade é que nenhum ser humano é capaz de guardar toda a lei nesta vida.",
+      "texto": "Nenhum homem consegue",
+      "destaque": "Nenhum homem",
+      "visual": "pessoa"
+    },
+    {
+      "narracao": "Nós pecamos diariamente em pensamentos, palavras e ações, mesmo quando tentamos acertar.",
+      "texto": "Falhamos todos os dias",
+      "destaque": "Falhamos",
+      "visual": "coracao"
+    },
+    {
+      "narracao": "Como a Bíblia nos ensina, quem guarda toda a lei, mas tropeça em um só ponto, se torna culpado de todos.",
+      "texto": "Tropeçar em um ponto",
+      "destaque": "um ponto",
+      "visual": "versiculo",
+      "referencia": "Tiago 2.10"
+    },
+    {
+      "narracao": "Diante do tribunal de Deus, uma única falha nos coloca sob a justa condenação do pecado.",
+      "texto": "Justiça e condenação",
+      "destaque": "condenação",
+      "visual": "balanca"
+    },
+    {
+      "narracao": "É por isso que precisamos desesperadamente de Jesus Cristo. Ele viveu a vida perfeita que nós jamais conseguiríamos viver.",
+      "texto": "Cristo cumpriu a lei",
+      "destaque": "Cristo cumpriu",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Na cruz, Jesus pagou a dívida do nosso pecado e, pela fé, nos veste com a Sua perfeita justiça.",
+      "texto": "Sua justiça é nossa",
+      "destaque": "nossa",
+      "visual": "tumulo_vazio"
+    },
+    {
+      "narracao": "Com base nisso, não precisamos viver sob a ansiedade do perfeccionismo, mas sob a suficiência da graça de Deus.",
+      "texto": "Descanse na graça",
+      "destaque": "graça",
+      "visual": "caminho"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "data": "2027-03-07",
+  "formato": "post",
+  "serie": "Quem é Deus? (BCW 4)",
+  "tema": "Deus é imutável",
+  "base": "Ml 3.6; Tg 1.17",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Porque eu, o Senhor, não mudo. - Malaquias 3.6"
+  ],
+  "para_voce": {
+    "resumo": "O post destaca a imutabilidade de Deus com base no texto de Malaquias. Mostra que, em meio às incertezas da vida, o caráter de Deus e as Suas promessas em Cristo são inabaláveis.",
+    "perguntas": [
+      {
+        "pergunta": "Se Deus não muda, por que a Bíblia diz às vezes que Ele se arrepende?",
+        "resposta": "Quando a Bíblia usa essa linguagem, ela está descrevendo de forma simples a mudança na nossa relação com Ele quando nos voltamos do pecado, e não uma mudança no Seu caráter eterno."
+      },
+      {
+        "pergunta": "Como isso me ajuda nos dias difíceis?",
+        "resposta": "Saber que Deus não muda nos dá a certeza de que as promessas dEle na cruz por nós nunca vão falhar, independentemente do momento que estejamos vivendo."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre discussões filosóficas profundas a respeito da impassibilidade ou decretos eternos, é melhor dizer 'vou conversar com o meu pastor sobre isso'."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Quem é Deus",
+      "texto": "Porque eu, o Senhor, não mudo.",
+      "referencia": "Malaquias 3.6"
+    }
+  ]
+}

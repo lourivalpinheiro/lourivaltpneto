@@ -1,0 +1,86 @@
+{
+  "data": "2027-05-06",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "O Espírito Santo nos une a Cristo",
+  "base": "BCW 29-30; Jo 3.5-6; Ef 3.17",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-3.5-flash",
+  "verificar": [
+    "habite Cristo no vosso coração, pela fé; (Efésios 3.17 - ARA)"
+  ],
+  "para_voce": {
+    "resumo": "Este vídeo aborda as perguntas 29 e 30 do Breve Catecismo de Westminster, explicando que a redenção comprada por Cristo nos é aplicada pelo Espírito Santo. O Espírito opera a fé em nós e nos une a Cristo em nossa vocação eficaz. Essa verdade ressalta a soberania de Deus na salvação e nos livra da autoconfiança.",
+    "perguntas": [
+      {
+        "pergunta": "Se é o Espírito Santo quem faz tudo, a gente não precisa buscar a Deus?",
+        "resposta": "Buscamos a Deus justamente porque o Espírito Santo já está agindo em nosso coração, despertando em nós o desejo de estar na presença dEle."
+      },
+      {
+        "pergunta": "Como eu sei que fui unido a Cristo pelo Espírito Santo?",
+        "resposta": "A Bíblia mostra que essa união dá frutos em nós, como a fé sincera em Jesus, o amor aos irmãos e o desejo de viver segundo a Palavra."
+      }
+    ],
+    "pastor": "Você pode explicar de maneira simples o papel do Espírito Santo em nos dar um novo coração e gerar fé; se o interlocutor quiser discutir a mecânica teológica minuciosa da vocação eficaz ou ordem da salvação, recommende uma conversa com o pastor."
+  },
+  "titulo": "Como nos unimos a Cristo?",
+  "etiqueta": "Breve Catecismo · Pergunta 29",
+  "cenas": [
+    {
+      "narracao": "Como é que algo que Jesus fez na cruz há dois mil anos transforma a nossa vida hoje?",
+      "texto": "Como nos unimos a Cristo?",
+      "destaque": "unimos",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "Jesus viveu perfeitamente, morreu na cruz e ressuscitou para nos salvar. A salvação foi totalmente comprada por Ele.",
+      "texto": "A obra de Cristo",
+      "destaque": "Cristo",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Mas, por conta do nosso pecado, estávamos separados de Deus e sem capacidade de nos aproximarmos dEle por nós mesmos.",
+      "texto": "Distantes e incapazes",
+      "destaque": "incapazes",
+      "visual": "correntes"
+    },
+    {
+      "narracao": "É exatamente aqui que entra a obra do Espírito Santo. Ele é quem aplica em nós a redenção de Cristo.",
+      "texto": "A ação do Espírito",
+      "destaque": "Espírito",
+      "visual": "luz"
+    },
+    {
+      "narracao": "O Espírito Santo transforma o nosso coração e gera em nós a fé verdadeira para crermos no Evangelho.",
+      "texto": "Novo coração",
+      "destaque": "coração",
+      "visual": "coracao"
+    },
+    {
+      "narracao": "Ao gerar essa fé, o Espírito nos une a Cristo de forma real e permanente, como ramos na videira.",
+      "texto": "Unidos a Ele",
+      "destaque": "Unidos",
+      "visual": "caminho"
+    },
+    {
+      "narracao": "A Escritura nos diz: habite Cristo no vosso coração, pela fé. Isso é obra do próprio Espírito.",
+      "texto": "Habite Cristo no coração",
+      "destaque": "Cristo",
+      "visual": "versiculo",
+      "referencia": "Efésios 3.17"
+    },
+    {
+      "narracao": "Unidos a Ele, recebemos o perdão dos nossos pecados, a vida eterna e a graça para vivermos em comunhão com a igreja.",
+      "texto": "Vida em comunhão",
+      "destaque": "comunhão",
+      "visual": "igreja"
+    },
+    {
+      "narracao": "Tudo isso é dádiva de Deus. Não dependeu da nossa força, mas da ação amorosa do Espírito Santo em nós.",
+      "texto": "Graça imerecida",
+      "destaque": "Graça",
+      "visual": "pessoa"
+    }
+  ]
+}

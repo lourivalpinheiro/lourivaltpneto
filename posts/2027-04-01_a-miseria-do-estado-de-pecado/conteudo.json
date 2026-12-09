@@ -1,0 +1,92 @@
+{
+  "data": "2027-04-01",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "A miséria do estado de pecado",
+  "base": "BCW 18-19; Rm 3.10-12; Ef 2.1-3",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "não há quem faça o bem, não há nenhum"
+  ],
+  "para_voce": {
+    "resumo": "Este post explica a doutrina da corrupção total e da queda do homem, com base no Breve Catecismo e em Romanos e Efésios. Mostra que o ser humano está perdido sem Cristo, apontando diretamente para a cruz como única solução.",
+    "perguntas": [
+      {
+        "pergunta": "Se todos nascem em pecado, isso significa que não conseguimos fazer nada de bom na sociedade?",
+        "resposta": "O Catecismo e a Bíblia ensinam que não temos bondade espiritual para salvar a nós mesmos ou agradar a Deus por esforço próprio. A Graça comum ainda nos permite fazer o bem civil na sociedade, mas a nossa natureza caída precisa de redenção em Cristo."
+      },
+      {
+        "pergunta": "Por que falar sobre a miséria do pecado?",
+        "resposta": "Porque só entendendo a gravidade da nossa doença espiritual é que conseguimos dar valor ao remédio que temos em Jesus Cristo."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre os detalhes da corrupção total e o livre arbítrio, explique de forma simples que o homem escolhe o pecado por causa da sua natureza caída, e recomende conversar com o pastor para um estudo mais profundo."
+  },
+  "titulo": "Em que consiste a nossa miséria?",
+  "etiqueta": "Breve Catecismo de Westminster",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar na real condição do ser humano diante de Deus?",
+      "texto": "Qual é a nossa condição?",
+      "destaque": "nossa condição",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "O Breve Catecismo nos lembra que o primeiro pecado trouxe grandes consequências para todos nós.",
+      "texto": "As consequências do pecado",
+      "destaque": "consequências",
+      "visual": "correntes"
+    },
+    {
+      "narracao": "A Bíblia nos mostra que todos nós nos desviamos do caminho bom.",
+      "texto": "Todos se desviaram",
+      "destaque": "desviaram",
+      "visual": "caminho"
+    },
+    {
+      "narracao": "Como está escrito em Romanos, capítulo três, versículo dez, não há quem faça o bem, não há nenhum.",
+      "texto": "Não há quem faça o bem",
+      "destaque": "nem um só",
+      "visual": "versiculo",
+      "referencia": "Romanos 3.10"
+    },
+    {
+      "narracao": "Isso significa que a nossa natureza foi corrompida desde a raiz.",
+      "texto": "Natureza corrompida",
+      "destaque": "raiz",
+      "visual": "balanca"
+    },
+    {
+      "narracao": "Por causa disso, estamos espiritualmente mortos em nossos delitos e pecados.",
+      "texto": "Mortos em delitos",
+      "destaque": "mortos",
+      "visual": "tumulo_vazio"
+    },
+    {
+      "narracao": "Vivíamos seguindo o curso deste mundo, debaixo da ira de Deus.",
+      "texto": "Debaixo da ira",
+      "destaque": "ira",
+      "visual": "luz"
+    },
+    {
+      "narracao": "Mas Deus, sendo rico em misericórdia, enviou Jesus Cristo para nos salvar.",
+      "texto": "Ricos em misericórdia",
+      "destaque": "Cristo",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Somente pela obra de Cristo podemos ter vida e esperança verdadeira.",
+      "texto": "Vida em Cristo",
+      "destaque": "vida",
+      "visual": "coracao"
+    },
+    {
+      "narracao": "Que possamos reconhecer nossa fraqueza e buscar sempre a graça do Senhor.",
+      "texto": "Buscando a graça",
+      "destaque": "graça",
+      "visual": "pessoa"
+    }
+  ]
+}

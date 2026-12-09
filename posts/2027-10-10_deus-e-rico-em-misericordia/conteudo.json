@@ -1,0 +1,35 @@
+{
+  "data": "2027-10-10",
+  "formato": "post",
+  "serie": "Quem é Deus? (BCW 4)",
+  "tema": "Deus é rico em misericórdia",
+  "base": "Ef 2.4-5",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Efésios 2.4-5"
+  ],
+  "para_voce": {
+    "resumo": "O post mostra que a salvação não vem dos nossos méritos, mas exclusivamente da riqueza da misericórdia de Deus revelada em Cristo, que nos dá vida quando estávamos mortos em delitos.",
+    "perguntas": [
+      {
+        "pergunta": "Se Deus é misericordioso, todo mundo vai ser salvo?",
+        "resposta": "A Bíblia ensina que a misericórdia de Deus é real e abundante, mas ela é recebida por meio da fé em Jesus Cristo, que é o único caminho para o Pai."
+      },
+      {
+        "pergunta": "Como posso saber se recebi essa misericórdia?",
+        "resposta": "Quando entendemos a nossa condição de pecadores e confiamos em Cristo como único Salvador, nossa vida passa a desejar glorificar a Deus, fruto da nova vida que Ele opera em nós."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre a extensão universal versus particular da expiação, vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Quem é Deus?",
+      "texto": "Mas Deus, sendo rico em misericórdia, por causa do grande amor com que nos amou, e bem estivéssemos mortos em nossos delitos, nos deu vida juntamente com Cristo.",
+      "referencia": "Efésios 2.4-5"
+    }
+  ]
+}

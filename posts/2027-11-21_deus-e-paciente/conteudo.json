@@ -1,0 +1,35 @@
+{
+  "data": "2027-11-21",
+  "formato": "post",
+  "serie": "Quem é Deus? (BCW 4)",
+  "tema": "Deus é paciente",
+  "base": "2Pe 3.9",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "2 Pedro 3.9"
+  ],
+  "para_voce": {
+    "resumo": "O post destaca a paciência de Deus revelada em 2 Pedro 3.9, mostrando que a demora percebida no agir de Deus é, na verdade, a sua misericórdia dando tempo para o arrependimento. Aponta para Cristo como o fundamento da nossa reconciliação com o Pai.",
+    "perguntas": [
+      {
+        "pergunta": "Se Deus é paciente, por que há tanto sofrimento no mundo?",
+        "resposta": "A paciência de Deus significa que Ele está dando tempo para o arrependimento, mas o sofrimento é consequência do pecado no mundo. Em Cristo, temos a promessa de que Ele fará novas todas as coisas no seu tempo."
+      },
+      {
+        "pergunta": "Como saber se a paciência de Deus já se esgotou para mim?",
+        "resposta": "Se você tem o desejo de se voltar para Deus e clamar por misericórdia, isso mostra que a porta da graça continua aberta hoje para você."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre o juízo final e os detalhes escatológicos do texto de 2 Pedro, vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Quem é Deus",
+      "texto": "O Senhor não retarda a sua promessa, embora alguns a julguem demorada; pelo contrário, ele é paciente convosco, não querendo que nenhum pereça, senão que todos cheguem ao arrependimento.",
+      "referencia": "2 Pedro 3.9"
+    }
+  ]
+}

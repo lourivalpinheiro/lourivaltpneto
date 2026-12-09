@@ -1,0 +1,35 @@
+{
+  "data": "2027-03-16",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "O Filho do Homem veio para servir e dar a sua vida",
+  "base": "Mc 10.45",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Pois o Filho do Homem não veio para ser servido, mas para servir e dar a sua vida em resgate por muitos. Marcos 10.45"
+  ],
+  "para_voce": {
+    "resumo": "O post apresenta o versículo central de Marcos 10.45, destacando a obra sacrificial de Cristo. Ele lembra que Jesus veio para servir e dar a vida em resgate, redirecionando o nosso foco para a obra dele na cruz.",
+    "perguntas": [
+      {
+        "pergunta": "O que significa dizer que Cristo deu a vida em resgate?",
+        "resposta": "Significa que o preço da nossa salvação foi pago por Jesus na cruz, nos libertando do pecado pela graça."
+      },
+      {
+        "pergunta": "Como podemos imitar esse serviço no dia a dia?",
+        "resposta": "Olhando para o exemplo de Cristo e servindo ao próximo com amor e humildade, onde Deus nos colocar."
+      }
+    ],
+    "pastor": "O autor pode explicar o conceito simples de substituição e serviço cristão; se houver dúvidas técnicas sobre a extensão da expiação ou termos teológicos complexos, é melhor orientar a conversar com o pastor."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Pois o Filho do Homem não veio para ser servido, mas para servir e dar a sua vida em resgate por muitos.",
+      "referencia": "Marcos 10.45"
+    }
+  ]
+}

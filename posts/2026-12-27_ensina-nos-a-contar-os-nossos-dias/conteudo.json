@@ -1,0 +1,35 @@
+{
+  "data": "2026-12-27",
+  "formato": "post",
+  "serie": "Ano novo",
+  "tema": "Ensina-nos a contar os nossos dias",
+  "base": "Sl 90.12",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-3.5-flash",
+  "verificar": [
+    "Salmo 90.12 (ARA): \"Ensina-nos a contar os nossos dias, de tal maneira que alcancemos coração sábio.\""
+  ],
+  "para_voce": {
+    "resumo": "Este post trata do Salmo 90.12 na perspectiva de fim de ano, lembrando a transitoriedade da vida humana e a necessidade de sabedoria divina. Mostramos que a verdadeira sabedoria e o sentido para o nosso tempo são encontrados em Jesus Cristo, que nos concede a vida eterna.",
+    "perguntas": [
+      {
+        "pergunta": "Como posso na prática 'contar os meus dias' no cotidiano?",
+        "resposta": "Significa viver de forma consciente, priorizando a Deus, a leitura da Palavra, a oração e o amor ao próximo, sabendo que nosso tempo aqui é passageiro."
+      },
+      {
+        "pergunta": "Ter medo de envelhecer ou da morte demonstra falta de fé?",
+        "resposta": "Sentir receio diante da fragilidade humana é natural, mas a fé em Cristo nos dá a certeza da vida eterna e o descanso no cuidado de Deus."
+      }
+    ],
+    "pastor": "Se alguém trouxer angústias profundas sobre luto, depressão ou medo da morte, encoraje a pessoa com o consolo do evangelho e sugira que converse com o pastor da igreja local."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Salmo 90.12",
+      "texto": "Ensina-nos a contar os nossos dias, de tal maneira que alcancemos coração sábio.",
+      "referencia": "Salmo 90.12"
+    }
+  ]
+}

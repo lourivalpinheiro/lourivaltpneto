@@ -1,0 +1,35 @@
+{
+  "data": "2027-04-06",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Verdadeiramente este homem era o Filho de Deus",
+  "base": "Mc 15.39",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Verdadeiramente este homem era o Filho de Deus. - Marcos 15.39"
+  ],
+  "para_voce": {
+    "resumo": "O post traz a confissão do centurião ao pé da cruz, destacando a identidade de Cristo em seu sacrifício. É um convite para contemplar a cruz e a suficiência da obra de Jesus.",
+    "perguntas": [
+      {
+        "pergunta": "Como um soldado romano pode reconhecer a Jesus?",
+        "resposta": "Foi pela obra do Espírito Santo, que abre os olhos dos pecadores para verem quem Cristo é, mesmo no momento de maior aparente fraqueza."
+      },
+      {
+        "pergunta": "Por que essa frase é importante para nós?",
+        "resposta": "Porque resume o evangelho: Jesus é o Filho de Deus que morreu no lugar dos pecadores."
+      }
+    ],
+    "pastor": "O autor pode explicar o significado da morte de Cristo de forma simples; se houver dúvidas sobre a predestinação ou eficácia da expiação, é melhor conversar com o pastor."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Verdadeiramente este homem era o Filho de Deus.",
+      "referencia": "Marcos 15.39"
+    }
+  ]
+}

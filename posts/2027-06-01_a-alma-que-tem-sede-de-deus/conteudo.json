@@ -1,0 +1,35 @@
+{
+  "data": "2027-06-01",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "A alma que tem sede de Deus",
+  "base": "Sl 42.1",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Como suspira a corça pelas correntes das águas, assim suspira a minha alma por ti, ó Deus! - Salmo 42.1"
+  ],
+  "para_voce": {
+    "resumo": "O post mostra que a sede espiritual da alma só é satisfeita em Deus, apontando para Cristo como a fonte de água viva que nos resgatou na cruz.",
+    "perguntas": [
+      {
+        "pergunta": "Como posso saber se estou com sede de Deus?",
+        "resposta": "Quando percebemos que nada neste mundo consegue trazer paz duradoura ao nosso coração e sentimos o desejo profundo de ler a Palavra e orar."
+      },
+      {
+        "pergunta": "O que significa dizer que Cristo sacia nossa sede?",
+        "resposta": "Significa que, por meio da obra de Jesus na cruz, nós fomos reconciliados com Deus e temos comunhão plena com a fonte de toda alegria."
+      }
+    ],
+    "pastor": "Fale apenas sobre a sede espiritual e o refrigério em Cristo; se surgir dúvida sobre salvação ou doutrinas profundas, é melhor conversar com o meu pastor."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Como suspira a corça pelas correntes das águas, assim suspira a minha alma por ti, ó Deus!",
+      "referencia": "Salmo 42.1"
+    }
+  ]
+}

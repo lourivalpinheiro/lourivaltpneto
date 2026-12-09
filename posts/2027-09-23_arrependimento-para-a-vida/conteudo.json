@@ -1,0 +1,86 @@
+{
+  "data": "2027-09-23",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "Arrependimento para a vida",
+  "base": "BCW 87; At 11.18; Jl 2.12-13",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Deus concedeu também aos gentios o arrependimento para a vida"
+  ],
+  "para_voce": {
+    "resumo": "O post explica a definição do Breve Catecismo sobre o arrependimento para a vida, mostrando que ele envolve tristeza pelo pecado, mas principalmente a compreensão da misericórdia de Deus em Cristo, resultando em conversão sincera. O foco é mostrar que o arrependimento é uma graça concedida por Deus, não apenas um esforço humano.",
+    "perguntas": [
+      {
+        "pergunta": "Qual é a diferença entre tristeza mundana e o verdadeiro arrependimento?",
+        "resposta": "A tristeza mundana foca apenas nas consequências e no medo do castigo, enquanto o arrependimento para a vida olha para a bondade de Deus em Cristo, gerando ódio ao pecado e desejo sincero de obedecer."
+      },
+      {
+        "pergunta": "O arrependimento é algo que a gente produz sozinho?",
+        "resposta": "Não. Como o texto de Atos nos lembra, o arrependimento é um dom concedido por Deus, operado pela graça em nossos corações."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre o processo detalhado da conversão ou regeneração prévia, explique de forma simples e, se houver dúvidas doutrinárias complexas, diga: vou conversar com o meu pastor sobre isso."
+  },
+  "titulo": "O que é o arrependimento?",
+  "etiqueta": "Breve Catecismo de Westminster",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar no que acontece quando a gente percebe que errou feio contra Deus?",
+      "texto": "Errar contra Deus",
+      "destaque": "Errar",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "O Breve Catecismo nos ajuda a entender um conceito precioso que a Bíblia chama de arrependimento para a vida.",
+      "texto": "Arrependimento para a vida",
+      "destaque": "Arrependimento",
+      "visual": "biblia"
+    },
+    {
+      "narracao": "Muitas vezes a gente acha que é só tristeza por ter feito algo errado e sofrer as consequências.",
+      "texto": "Tristeza pelo erro",
+      "destaque": "Tristeza",
+      "visual": "coracao"
+    },
+    {
+      "narracao": "Mas o verdadeiro arrependimento vai muito além disso tudo. Ele mexe com o nosso interior de verdade.",
+      "texto": "Vai muito além",
+      "destaque": "além",
+      "visual": "luz"
+    },
+    {
+      "narracao": "É quando conhecemos a nossa maldade e começamos a enxergar a misericórdia de Deus em Cristo Jesus.",
+      "texto": "Misericórdia em Cristo",
+      "destaque": "Cristo",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "A Bíblia diz em Atos, capítulo onze, versículo dezoito, que Deus concedeu também aos gentios o arrependimento para a vida.",
+      "texto": "Arrependimento para a vida",
+      "destaque": "vida",
+      "visual": "versiculo",
+      "referencia": "Atos 11.18"
+    },
+    {
+      "narracao": "Isso significa que mudar de rumo não é uma força nossa, mas um presente que vem do alto.",
+      "texto": "Um presente que vem do alto",
+      "destaque": "presente",
+      "visual": "criacao"
+    },
+    {
+      "narracao": "Com isso, nós deixamos o pecado de lado e voltamos para o Senhor com o firme propósito de obedecer.",
+      "texto": "Deixar o pecado",
+      "destaque": "obedecer",
+      "visual": "caminho"
+    },
+    {
+      "narracao": "Que você possa hoje olhar para a cruz de Cristo e caminhar com alegria, dedicados no amor.",
+      "texto": "Caminhar com alegria",
+      "destaque": "alegria",
+      "visual": "pessoa"
+    }
+  ]
+}

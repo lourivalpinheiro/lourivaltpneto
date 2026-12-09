@@ -1,0 +1,35 @@
+{
+  "data": "2027-01-01",
+  "formato": "post",
+  "serie": "Datas",
+  "tema": "Ano novo: misericórdias que se renovam",
+  "base": "Lm 3.22-23",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-3.5-flash",
+  "verificar": [
+    "Lamentações 3.22-23 (ARA): 'As misericórdias do SENHOR são a causa de não sermos consumidos, porque as suas misericórdias não têm fim; renovam-se cada manhã. Grande é a tua fidelidade.'"
+  ],
+  "para_voce": {
+    "resumo": "O post aborda a virada de ano sob a perspectiva da providência e da misericórdia incondicional de Deus em Lamentações 3. Mostra que a nossa segurança para o futuro não reside em resoluções humanas, mas na fidelidade do Senhor demonstrada plenamente na obra de Cristo.",
+    "perguntas": [
+      {
+        "pergunta": "Como ter esperança no ano novo se o ano que passou foi de muito sofrimento?",
+        "resposta": "A esperança cristã não se baseia em circunstâncias favoráveis, mas no caráter imutável de Deus. Jeremias escreveu essas palavras em meio à ruína de Jerusalém, lembrando que a graça do Senhor se renova todos os dias."
+      },
+      {
+        "pergunta": "O que significa 'não sermos consumidos' na prática?",
+        "resposta": "Significa que, por conta do nosso pecado, merecíamos a separação eterna de Deus. No entanto, por causa de Sua grande misericórdia consumada em Cristo, fomos poupados e preservados em Sua graça."
+      }
+    ],
+    "pastor": "O autor pode confortar o leitor lembrando da fidelidade diária de Deus; caso o seguidor apresente dilemas profundos sobre dor, luto prolongado ou desespero, o autor deve recomendar conversar com o pastor da igreja."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Ano Novo",
+      "texto": "As misericórdias do SENHOR são a causa de não sermos consumidos, porque as suas misericórdias não têm fim; renovam-se cada manhã. Grande é a tua fidelidade.",
+      "referencia": "Lamentações 3.22-23"
+    }
+  ]
+}

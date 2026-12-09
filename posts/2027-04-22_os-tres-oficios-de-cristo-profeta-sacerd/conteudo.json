@@ -1,0 +1,95 @@
+{
+  "data": "2027-04-22",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "Os três ofícios de Cristo: profeta, sacerdote e rei",
+  "base": "BCW 23-26; Dt 18.15; Hb 9.28; Sl 2.6",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "O Senhor Deus vos suscitará um profeta",
+    "Eu, porém, constituí o meu Rei sobre o meu santo monte Sião"
+  ],
+  "para_voce": {
+    "resumo": "Este post apresenta os três ofícios de Cristo (profeta, sacerdote e rei) de forma simples, usando o Breve Catecismo de Westminster e referências bíblicas diretas. O objetivo é mostrar que Jesus supre todas as nossas necessidades espirituais: direção, perdão e proteção.",
+    "perguntas": [
+      {
+        "pergunta": "O que significa dizer que Cristo é profeta, sacerdote e rei?",
+        "resposta": "Significa que ele nos ensina a verdade de Deus como profeta, pagou pelos nossos pecados na cruz como sacerdote e nos governa e protege como rei."
+      },
+      {
+        "pergunta": "Por que esses três papéis são importantes para nós?",
+        "resposta": "Porque nós éramos ignorantes, culpados e rebeldes, e precisávamos de Jesus para nos instruir, nos reconciliar com Deus e nos guiar."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre detalhes profundos da distinção entre os estados de humilhação e exaltação nos ofícios, diga: vou conversar com o meu pastor sobre isso."
+  },
+  "titulo": "Quem é Jesus para nós",
+  "etiqueta": "Breve Catecismo · Três Ofícios",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar em como Jesus cuida da nossa vida de maneiras diferentes?",
+      "texto": "Como Jesus cuida de nós",
+      "destaque": "cuida de nós",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "O Breve Catecismo de Westminster nos ajuda a entender isso olhando para a Palavra de Deus.",
+      "texto": "O que a Bíblia ensina",
+      "destaque": "Bíblia",
+      "visual": "biblia"
+    },
+    {
+      "narracao": "A Bíblia nos mostra que Cristo cumpre três papéis fundamentais para a nossa salvação.",
+      "texto": "Três papéis de Cristo",
+      "destaque": "Três papéis",
+      "visual": "multidao"
+    },
+    {
+      "narracao": "Primeiro, ele é o nosso profeta, que nos revela a vontade de Deus para o nosso bem.",
+      "texto": "Jesus nosso profeta",
+      "destaque": "profeta",
+      "visual": "lampada"
+    },
+    {
+      "narracao": "Como está escrito em Deuteronômio, capítulo dezoito, versículo quinze: O Senhor Deus vos suscitará um profeta.",
+      "texto": "Um profeta como Moisés",
+      "destaque": "profeta",
+      "visual": "versiculo",
+      "referencia": "Deuteronômio 18.15"
+    },
+    {
+      "narracao": "Segundo, ele é o nosso sacerdote supremo, que se entregou na cruz para nos salvar.",
+      "texto": "Jesus nosso sacerdote",
+      "destaque": "sacerdote",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "A carta aos Hebreus, no capítulo nove, versículo vinte e oito, diz que ele se ofereceu uma vez para sempre.",
+      "texto": "Oferecido uma vez",
+      "destaque": "uma vez",
+      "visual": "versiculo",
+      "referencia": "Hebreus 9.28"
+    },
+    {
+      "narracao": "Terceiro, ele é o nosso rei, que governa e nos protege com todo o seu amor.",
+      "texto": "Jesus nosso rei",
+      "destaque": "rei",
+      "visual": "coroa"
+    },
+    {
+      "narracao": "O Salmo dois, versículo seis, declara: Eu, porém, constituí o meu Rei sobre o meu santo monte Sião.",
+      "texto": "Constituído Rei",
+      "destaque": "Rei",
+      "visual": "versiculo",
+      "referencia": "Salmo 2.6"
+    },
+    {
+      "narracao": "Que possamos descansar nesses ofícios de Cristo, confiando nele como nosso salvador e Senhor todos os dias.",
+      "texto": "Descansar em Cristo",
+      "destaque": "Descansar",
+      "visual": "caminho"
+    }
+  ]
+}

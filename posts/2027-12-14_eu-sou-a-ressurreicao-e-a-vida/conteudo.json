@@ -1,0 +1,35 @@
+{
+  "data": "2027-12-14",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Eu sou a ressurreição e a vida",
+  "base": "Jo 11.25",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Eu sou a ressurreição e a vida. Quem crê em mim, ainda que esteja morto, viverá. (João 11.25)"
+  ],
+  "para_voce": {
+    "resumo": "O post apresenta a consolação de Cristo em João 11.25 diante da morte. Mostra que Jesus é a fonte da vida e que a nossa esperança está na Sua ressurreição.",
+    "perguntas": [
+      {
+        "pergunta": "Como posso ter essa certeza de vida eterna?",
+        "resposta": "A Bíblia nos ensina que a vida eterna é um presente de Deus recebido mediante a fé em Jesus Cristo, confiando inteiramente na obra que Ele fez por nós na cruz."
+      },
+      {
+        "pergunta": "Isso significa que o cristão não sofre com a morte?",
+        "resposta": "Nós sentimos a dor da perda e a separação, mas a diferença é que não choramos sem esperança, pois sabemos que Cristo venceu a morte."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre o estado da alma após a morte com detalhes específicos, direi que vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Eu sou a ressurreição e a vida. Quem crê em mim, ainda que esteja morto, viverá.",
+      "referencia": "João 11.25"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "data": "2027-08-05",
+  "formato": "animacao",
+  "serie": "Catecismo em 2027",
+  "tema": "7º mandamento: pureza",
+  "base": "BCW 70-72; Ex 20.14; 1Ts 4.3-5",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "não adulterarás",
+    "esta é a vontade de Deus, a vossa santificação"
+  ],
+  "para_voce": {
+    "resumo": "Este post explica o sétimo mandamento de forma simples, ligando a exigência de pureza à obra de Cristo e à santificação que ele opera em nós. O objetivo é mostrar que a lei revela nossa necessidade de perdão e aponta para a graça transformadora de Jesus.",
+    "perguntas": [
+      {
+        "pergunta": "Como posso lutar contra os maus pensamentos no dia a dia?",
+        "resposta": "Lutamos alimentando a mente com a Palavra de Deus, vigiando as nossas escolhas e pedindo forças ao Senhor em oração."
+      },
+      {
+        "pergunta": "A pureza diz respeito apenas aos atos físicos?",
+        "resposta": "Não, o Catecismo e as Escrituras mostram que envolve também o coração, os desejos e as palavras."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre detalhes específicos de aconselhamento pastoral ou conflitos conjugais complexos, diga: vou conversar com o meu pastor sobre isso."
+  },
+  "titulo": "O que Deus pede na pureza",
+  "etiqueta": "Breve Catecismo de Westminster",
+  "cenas": [
+    {
+      "narracao": "Você já parou para pensar no que significa guardar o sétimo mandamento?",
+      "texto": "O sétimo mandamento",
+      "destaque": "sétimo mandamento",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "A lei de Deus diz de maneira muito clara em Êxodo, capítulo vinte, versículo quatorze: não adulterarás.",
+      "texto": "Não adulterarás",
+      "destaque": "Não adulterarás",
+      "visual": "tabuas",
+      "referencia": "Êxodo 20.14"
+    },
+    {
+      "narracao": "O Breve Catecismo nos lembra que esse mandamento exige a preservação da nossa pureza e também a do nosso próximo.",
+      "texto": "Preservar a pureza",
+      "destaque": "pureza",
+      "visual": "balanca"
+    },
+    {
+      "narracao": "Isso inclui o nosso coração, as nossas palavras e todas as nossas atitudes no dia a dia.",
+      "texto": "Coração e atitudes",
+      "destaque": "coração",
+      "visual": "coracao"
+    },
+    {
+      "narracao": "O apóstolo Paulo escreve em Primeira Tessalonicenses, capítulo quatro, versículo três: esta é a vontade de Deus, a vossa santificação.",
+      "texto": "A vossa santificação",
+      "destaque": "santificação",
+      "visual": "versiculo",
+      "referencia": "1 Tessalonicenses 4.3"
+    },
+    {
+      "narracao": "Por causa do pecado, nós falhamos tantas vezes em manter puro o nosso pensamento e o nosso corpo.",
+      "texto": "Nossas falhas",
+      "destaque": "falhas",
+      "visual": "correntes"
+    },
+    {
+      "narracao": "Mas é justamente aqui que a cruz de Cristo brilha com tanta graça para a nossa vida.",
+      "texto": "A graça na cruz",
+      "destaque": "cruz",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Jesus Cristo pagou a nossa culpa e nos dá um coração novo pelo poder do Espírito Santo.",
+      "texto": "Coração novo",
+      "destaque": "novo",
+      "visual": "luz"
+    },
+    {
+      "narracao": "Que possamos buscar a pureza em nossos dias, confiando na força que vem do nosso Salvador.",
+      "texto": "Viver em pureza",
+      "destaque": "pureza",
+      "visual": "caminho"
+    }
+  ]
+}

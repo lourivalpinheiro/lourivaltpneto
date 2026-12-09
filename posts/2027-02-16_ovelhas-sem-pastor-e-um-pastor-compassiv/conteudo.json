@@ -1,0 +1,39 @@
+{
+  "data": "2027-02-16",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Ovelhas sem pastor e um Pastor compassivo",
+  "base": "Mc 6.34",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "E Jesus, ao desembarcar, viu uma grande multidão e se compadeceu deles, porque eram como ovelhas que não têm pastor. E passou a ensinar-lhes muitas coisas. (Marcos 6.34)"
+  ],
+  "para_voce": {
+    "resumo": "O post mostra a compaixão de Jesus pelas pessoas que estão perdidas, usando o texto de Marcos 6.34. Ele é o Bom Pastor que não apenas ensina, mas dá a vida pelas suas ovelhas.",
+    "perguntas": [
+      {
+        "pergunta": "Como posso saber se faço parte do rebanho de Cristo?",
+        "resposta": "A Bíblia nos mostra que as ovelhas de Jesus ouvem a sua voz e o seguem, confiando na obra que Ele fez por nós na cruz."
+      },
+      {
+        "pergunta": "O que significa dizer que as pessoas são como ovelhas sem pastor?",
+        "resposta": "Significa que, sem Deus, andamos sem direção segura, tentando encontrar significado na vida por nossa própria conta e sem proteção espiritual."
+      },
+      {
+        "pergunta": "Por que Jesus sentiu compaixão daquela multidão?",
+        "resposta": "Porque Ele enxergava a necessidade espiritual profunda daquelas pessoas e sabia que elas estavam cansadas e sem rumo."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre a doutrina da eleição e como ela se relaciona com o chamado universal do Evangelho, responderei com simplicidade e, se a dúvida persistir, direi para conversarmos com o pastor."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "E Jesus, ao desembarcar, viu uma grande multidão e se compadeceu deles, porque eram como ovelhas que não têm pastor. E passou a ensinar-lhes muitas coisas.",
+      "referencia": "Marcos 6.34"
+    }
+  ]
+}

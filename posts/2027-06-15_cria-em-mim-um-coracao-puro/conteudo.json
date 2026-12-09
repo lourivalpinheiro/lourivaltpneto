@@ -1,0 +1,35 @@
+{
+  "data": "2027-06-15",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Cria em mim um coração puro",
+  "base": "Sl 51.10",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Cria em mim, ó Deus, um coração puro e renova dentro de mim um espírito inabalável. - Salmo 51.10"
+  ],
+  "para_voce": {
+    "resumo": "O post apresenta o versículo do Salmo 51.10 para lembrar que a pureza do coração é uma obra que somente Deus pode realizar. A reflexão aponta para a incapacidade humana e para a redenção proporcionada por Cristo, que nos dá um novo coração pela graça.",
+    "perguntas": [
+      {
+        "pergunta": "Como posso saber se o meu coração está impuro?",
+        "resposta": "A Bíblia nos mostra que o nosso coração é enganoso, mas a Palavra de Deus e a oração sincera nos ajudam a enxergar nossos pecados e a buscar o perdão em Cristo."
+      },
+      {
+        "pergunta": "Deus realmente pode mudar alguém que erra muito?",
+        "resposta": "Sim, pela graça de Deus em Cristo Jesus somos transformados e recebemos um novo coração para viver para a glória dEle."
+      }
+    ],
+    "pastor": "O autor pode explicar que precisamos da graça de Deus para mudar, mas se houver dúvidas sobre a doutrina da regeneração e a perseverança dos santos, é melhor sugerir uma conversa com o pastor."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Cria em mim, ó Deus, um coração puro e renova dentro de mim um espírito inabalável.",
+      "referencia": "Salmo 51.10"
+    }
+  ]
+}

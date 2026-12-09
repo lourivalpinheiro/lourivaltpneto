@@ -1,0 +1,35 @@
+{
+  "data": "2027-08-01",
+  "formato": "post",
+  "serie": "Calendário IPB",
+  "tema": "Pastoreai o rebanho de Deus",
+  "base": "1Pe 5.2-4; At 20.28",
+  "ocasiao_ipb": "1º domingo de agosto — Dia do Presbítero Presbiteriano",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Pastoreai o rebanho de Deus que há entre vós, não por constrangimento, mas voluntariamente, segundo Deus; nem por torpe ganância, mas de boa vontade. - 1 Pedro 5.2"
+  ],
+  "para_voce": {
+    "resumo": "O post celebra o Dia do Presbítero Presbiteriano, destacando a responsabilidade bíblica do presbítero de pastorear o rebanho com alegria, apontando para Jesus Cristo como o Supremo Pastor.",
+    "perguntas": [
+      {
+        "pergunta": "Qual é o papel do presbítero na igreja?",
+        "resposta": "O presbítero tem a tarefa de zelar pela vida espiritual, doutrina e organização da igreja, pastoreando o rebanho com dedicação e servindo de exemplo."
+      },
+      {
+        "pergunta": "Por que o texto fala em Supremo Pastor?",
+        "resposta": "Porque Jesus Cristo é o dono e o líder máximo da igreja; os presbíteros humanos apenas auxiliam nesse pastoreio sob a autoridade dEle."
+      }
+    ],
+    "pastor": "O tema é focado na gratidão e no reconhecimento institucional da função, mas se houver dúvidas sobre o governo da igreja ou atribuições específicas, vou conversar com o meu pastor."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Dia do Presbítero",
+      "texto": "Pastoreai o rebanho de Deus que há entre vós, não por constrangimento, mas voluntariamente, segundo Deus; nem por torpe ganância, mas de boa vontade.",
+      "referencia": "1 Pedro 5.2"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "data": "2027-12-26",
+  "formato": "post",
+  "serie": "Quem é Deus? (BCW 4)",
+  "tema": "Deus é trino",
+  "base": "Mt 28.19; 2Co 13.13",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Mateus 28.19",
+    "2 Coríntios 13.13"
+  ],
+  "para_voce": {
+    "resumo": "O post apresenta a doutrina da Trindade de forma simples, baseada no Breve Catecismo, apontando como o Pai, o Filho e o Espírito Santo atuam juntos na nossa salvação em Cristo.",
+    "perguntas": [
+      {
+        "pergunta": "Como podemos entender que três pessoas são um só Deus?",
+        "resposta": "A Bíblia nos ensina que Deus é um em essência e trino em pessoas. É uma verdade revelada que adoramos, mesmo que nossa mente não alcance toda a profundidade."
+      },
+      {
+        "pergunta": "Por que a Trindade é importante para a vida cristã?",
+        "resposta": "Porque nossa salvação envolve toda a Trindade: o Pai planejou, o Filho consumou na cruz e o Espírito Santo aplica em nós."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre analogias complexas para explicar a Trindade, vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Breve Catecismo · Pergunta 4",
+      "texto": "Há um só Deus, o vivo e verdadeiro. Há três pessoas no Deus verdadeiro: o Pai, o Filho e o Espírito Santo; e estes três são um só Deus, da mesma substância, iguais em poder e glória.",
+      "referencia": "Breve Catecismo de Westminster"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "data": "2027-09-19",
+  "formato": "carrossel",
+  "serie": "Calendário IPB",
+  "tema": "Por que ir à Escola Dominical",
+  "base": "Ne 8.8; At 17.11",
+  "ocasiao_ipb": "3º domingo de setembro — Dia da Escola Dominical",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Neemias 8.8",
+    "Atos 17.11"
+  ],
+  "para_voce": {
+    "resumo": "O post explica a importância da Escola Dominical com base em Neemias e Atos, mostrando que o estudo da Bíblia é essencial para o crescimento cristão e aponta para Cristo.",
+    "perguntas": [
+      {
+        "pergunta": "Por que a Escola Dominical é importante?",
+        "resposta": "Porque nos ajuda a entender melhor a Palavra de Deus e a crescer na fé junto com a igreja."
+      },
+      {
+        "pergunta": "Como isso se conecta com Cristo?",
+        "resposta": "Toda a Escritura aponta para Jesus, e conhecê-la mais nos aproxima dEle."
+      }
+    ],
+    "pastor": "O autor pode falar sobre a alegria de aprender a Bíblia; se houver dúvidas sobre métodos de ensino, é melhor conversar com o pastor."
+  },
+  "slides": [
+    {
+      "tipo": "capa",
+      "etiqueta": "Dia da Escola Dominical",
+      "titulo": "Por que ir à Escola *Dominical*?",
+      "subtitulo": "Refletindo sobre a importância do estudo cuidadoso da Palavra de Deus juntos."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Ouvir a Palavra com *clareza*",
+      "corpo": "Desde os tempos antigos, o povo de Deus se reúne para ler e entender as Escrituras.\n\nNa Escola Dominical, temos a alegria de receber a instrução bíblica de forma clara para a nossa edificação.",
+      "versiculo": "E leram no livro, na lei de Deus, claramente, e deram o sentido, de maneira que se entendia o que se lia.",
+      "referencia": "Neemias 8.8"
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "Exemplo bíblico",
+      "titulo": "Examinar as *Escrituras*",
+      "corpo": "O verdadeiro aprendizado cristão exige que estejamos atentos e dispostos a examinar a verdade com dedicação.\n\nEsse momento de estudo nos ajuda a fundamentar a nossa fé no dia a dia.",
+      "versiculo": "Ora, estes foram mais nobres do que os de Tessalônica; porque receberam a palavra com toda a avidez, examinando cada dia as Escrituras se estas coisas eram assim.",
+      "referencia": "Atos 17.11"
+    },
+    {
+      "tipo": "texto",
+      "tema": "claro",
+      "titulo": "A centralidade de *Cristo*",
+      "corpo": "Toda a Escritura aponta para o Senhor Jesus Cristo.\n\nQuando nos dedicamos ao aprendizado da Palavra, conhecemos mais profundamente Aquele que se entregou por nós na cruz e ressuscitou para a nossa salvação."
+    },
+    {
+      "tipo": "texto",
+      "etiqueta": "Comunhão",
+      "titulo": "Crescer *juntos* na fé",
+      "corpo": "O estudo bíblico na comunidade da igreja não é apenas individual, mas um momento de edificação mútua.\n\nAprender com os irmãos nos fortalece na jornada cristã."
+    },
+    {
+      "tipo": "final",
+      "titulo": "Crescendo na *graça*",
+      "corpo": "Que possamos valorizar cada oportunidade de aprender mais sobre o nosso Salvador.",
+      "chamada": "Compartilhe com um irmão."
+    }
+  ]
+}

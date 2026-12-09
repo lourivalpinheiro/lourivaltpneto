@@ -1,0 +1,35 @@
+{
+  "data": "2027-12-07",
+  "formato": "post",
+  "serie": "Palavra da semana",
+  "tema": "Eu sou o bom pastor",
+  "base": "Jo 10.11",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Eu sou o bom pastor; o bom pastor dá a vida pelas ovelhas (João 10.11)"
+  ],
+  "para_voce": {
+    "resumo": "O post apresenta Jesus como o bom pastor que dá a vida pelas ovelhas, conforme João 10.11, mostrando o cuidado sacrificial de Cristo por Seu povo.",
+    "perguntas": [
+      {
+        "pergunta": "Como posso saber que Jesus está me guiando?",
+        "resposta": "Ele nos guia por meio da Sua Palavra, a Bíblia, e pelo cuidado da Sua igreja."
+      },
+      {
+        "pergunta": "Por que Ele precisou dar a vida?",
+        "resposta": "Porque nós estávamos perdidos por causa do pecado, e só o sacrifício dEle na cruz poderia nos reconciliar com Deus."
+      }
+    ],
+    "pastor": "Se houver dúvidas sobre a doutrina da expiação limitada ou a segurança eterna, vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Palavra da semana",
+      "texto": "Eu sou o bom pastor; o bom pastor dá a vida pelas ovelhas.",
+      "referencia": "João 10.11"
+    }
+  ]
+}

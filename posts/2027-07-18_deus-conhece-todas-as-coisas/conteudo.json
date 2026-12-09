@@ -1,0 +1,35 @@
+{
+  "data": "2027-07-18",
+  "formato": "post",
+  "serie": "Quem é Deus? (BCW 4)",
+  "tema": "Deus conhece todas as coisas",
+  "base": "Sl 139.1-4",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "verificar": [
+    "Senhor, tu me sondas e me conheces. Sabes quando me sento e quando me levanto; de longe penetras os meus pensamentos. Esquadrinhas o meu andar e conheces todos os meus caminhos. - Salmo 139.1-3 (ARA)"
+  ],
+  "para_voce": {
+    "resumo": "Este post destaca a onisciência de Deus com base no Salmo 139, mostrando que Ele conhece cada detalhe da nossa vida. O objetivo é trazer consolo e lembrar que Cristo nos conhece e nos acolhe pela graça.",
+    "perguntas": [
+      {
+        "pergunta": "Se Deus já sabe de tudo, para que serve a oração?",
+        "resposta": "A oração não é para informar a Deus o que Ele não sabe, mas é o meio que Ele mesmo nos deu para conversarmos com Ele, expressarmos nossa dependência e alinharmos nosso coração à vontade dEle."
+      },
+      {
+        "pergunta": "Não é assustador pensar que Deus sabe tudo o que a gente pensa?",
+        "resposta": "Pode parecer assustador no começo, mas para quem está em Cristo é um grande conforto, porque sabemos que somos amados e perdoados por alguém que conhece todas as nossas falhas."
+      }
+    ],
+    "pastor": "Se alguém perguntar sobre como a onisciência de Deus se relaciona com as nossas escolhas e a responsabilidade humana sem cair em debates complexos, vou conversar com o meu pastor sobre isso."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Quem é Deus?",
+      "texto": "Senhor, tu me sondas e me conheces. Sabes quando me sento e quando me levanto; de longe penetras os meus pensamentos. Esquadrinhas o meu andar e conheces todos os meus caminhos.",
+      "referencia": "Salmo 139.1 a 3"
+    }
+  ]
+}

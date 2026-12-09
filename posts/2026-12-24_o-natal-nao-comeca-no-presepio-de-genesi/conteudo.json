@@ -1,0 +1,86 @@
+{
+  "data": "2026-12-24",
+  "formato": "animacao",
+  "serie": "Natal",
+  "tema": "O Natal não começa no presépio: de Gênesis a Belém",
+  "base": "Gn 3.15; Is 7.14; Mq 5.2; Lc 2.11",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-3.5-flash",
+  "verificar": [
+    "Lucas 2.11 (ARA): 'é que hoje vos nasceu, na cidade de Davi, o Salvador, que é Cristo, o Senhor.'"
+  ],
+  "para_voce": {
+    "resumo": "O post mostra que a vinda de Jesus não foi um plano de última hora ou um evento isolado, mas o cumprimento da promessa de Deus feita lá no Éden (Protoevangelho em Gênesis 3.15). O foco é tirar a visão sentimental do Natal e direcioná-la para a história da redenção em Cristo.",
+    "perguntas": [
+      {
+        "pergunta": "O que significa 'Protoevangelho'?",
+        "resposta": "Significa 'primeiro evangelho'. É o nome dado a Gênesis 3.15, onde Deus faz a primeira promessa de resgate enviando o descendente da mulher para derrotar o mal."
+      },
+      {
+        "pergunta": "Por que é importante saber que o Natal começa em Gênesis?",
+        "resposta": "Porque nos mostra que Deus tem um plano perfeito desde o início. O nascimento de Jesus não foi um imprevisto, mas a fidelidade de Deus cumprindo Sua palavra."
+      }
+    ],
+    "pastor": "Você pode explicar o cumprimento das profecias messiânicas em termos gerais, mas se alguém perguntar detalhes teológicos sobre a aliança da graça ou debates sobre datas históricas, oriente a conversar com o pastor."
+  },
+  "titulo": "O Natal não começa no presépio",
+  "etiqueta": "Série Natal · Gênesis a Belém",
+  "cenas": [
+    {
+      "narracao": "Você sabia que a história do Natal não começa na manjedoura de Belém?",
+      "texto": "Onde o Natal começa?",
+      "destaque": "começa",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "Ela começa muito antes, no livro de Gênesis, logo após a queda da humanidade no pecado.",
+      "texto": "Muito antes de Belém",
+      "destaque": "muito antes",
+      "visual": "criacao"
+    },
+    {
+      "narracao": "Quando o ser humano se afastou de Deus, o Senhor não nos abandonou à própria sorte.",
+      "texto": "Deus não nos abandonou",
+      "destaque": "não nos abandonou",
+      "visual": "correntes"
+    },
+    {
+      "narracao": "Ali mesmo, Deus fez a primeira promessa: um descendente viria para derrotar o mal.",
+      "texto": "A primeira promessa",
+      "destaque": "promessa",
+      "visual": "lampada"
+    },
+    {
+      "narracao": "Ao longo dos séculos, os profetas anunciaram os detalhes. Isaías falou da virgem, e Miqueias apontou a pequena cidade.",
+      "texto": "Anunciado pelos profetas",
+      "destaque": "profetas",
+      "visual": "estrela"
+    },
+    {
+      "narracao": "Como está escrito no Evangelho de Lucas: hoje vos nasceu, na cidade de Davi, o Salvador, que é Cristo, o Senhor.",
+      "texto": "Nasceu o Salvador",
+      "destaque": "Salvador",
+      "visual": "versiculo",
+      "referencia": "Lucas 2.11"
+    },
+    {
+      "narracao": "Jesus não veio apenas para ser um bebê numa manjedoura, mas para viver sem pecado e morrer na cruz em nosso lugar.",
+      "texto": "Veio para nos resgatar",
+      "destaque": "resgatar",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "O Natal é a celebração do plano eterno de Deus para nos resgatar e nos reconciliar com Ele.",
+      "texto": "O plano eterno de Deus",
+      "destaque": "plano eterno",
+      "visual": "luz"
+    },
+    {
+      "narracao": "Neste Natal, que o nosso coração se alegre na graça daquele que veio cumprir a promessa e nos salvar.",
+      "texto": "Alegre-se no Salvador",
+      "destaque": "Salvador",
+      "visual": "coracao"
+    }
+  ]
+}
