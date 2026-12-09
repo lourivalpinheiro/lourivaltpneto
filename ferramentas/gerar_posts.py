@@ -252,14 +252,8 @@ def grafismo(layout: str, tipo: str, tema: str, n: int, semente: int, s: dict, s
         return ('<div class="regua"></div>'
                 f'<svg class="canto" viewBox="0 0 300 300" style="right:0;top:0;width:300px;height:300px">'
                 f'<path d="M300 0 V300 A300 300 0 0 1 0 0 Z" fill="{cor}"/></svg>')
-    if layout == "simbolo":
-        if tipo == "capa":
-            pos = "left:470px;top:600px;width:600px;height:600px" if semente % 2 == 0 else "left:400px;top:-80px;width:720px;height:720px"
-        elif tipo == "citacao":
-            pos = "left:640px;top:-40px;width:520px;height:520px"
-        else:
-            pos = "left:640px;top:740px;width:480px;height:480px"
-        return (f'<svg class="simbolo" viewBox="0 0 600 600" style="{pos}" stroke-width="9" aria-hidden="true">'
+    if layout == "simbolo":  # posição do desenho no estilo.css, junto da caixa do texto (o texto nunca fica sob ele)
+        return (f'<svg class="simbolo" viewBox="0 0 600 600" stroke-width="9" aria-hidden="true">'
                 f'{svg_simbolo(simbolo)}</svg>')
     if layout == "grade":
         return f'<div class="bloco">{n:02d}</div><div class="chao"></div>'

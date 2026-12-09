@@ -212,8 +212,13 @@ def validar(d: dict, formato: str) -> str | None:
         return "falta a lista 'slides'"
     if formato == "post" and len(slides) != 1:
         return "post deve ter exatamente 1 slide"
-    if formato == "carrossel" and not (5 <= len(slides) <= 9):
-        return "carrossel deve ter de 6 a 8 slides"
+    if formato == "carrossel":
+        if not 6 <= len(slides) <= 8:
+            return f"carrossel deve ter de 6 a 8 slides (veio com {len(slides)})"
+        if slides[0].get("tipo") != "capa":
+            return "carrossel: o primeiro slide deve ser do tipo 'capa'"
+        if slides[-1].get("tipo") != "final":
+            return "carrossel: o último slide deve ser do tipo 'final'"
     for i, s in enumerate(slides, 1):
         t = s.get("tipo")
         if t not in TIPOS:

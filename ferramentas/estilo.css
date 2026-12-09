@@ -139,8 +139,17 @@ footer {
 .l-simbolo.claro .simbolo { color: rgba(13,81,49,.2); }
 .l-simbolo .simbolo .vivo { color: var(--lima); opacity: .85; }
 .l-simbolo.claro .simbolo .vivo { color: var(--institucional); opacity: .6; }
-.l-simbolo.t-capa .conteudo { top: 110px; bottom: 560px; justify-content: flex-start; }
-.l-simbolo.t-capa.simb-cima .conteudo { top: 520px; bottom: 190px; justify-content: flex-end; }
+/* Onde fica o desenho e onde fica o texto. A caixa do texto termina antes do quadro do desenho
+   (1350 = altura da arte), então o texto nunca passa por baixo dele: se for longo, encolhe para caber.
+   Ao mudar um "top"/"height" do desenho, mude junto o "bottom"/"top" da caixa ao lado. */
+.l-simbolo .simbolo { left: 680px; top: 840px; width: 380px; height: 380px; }        /* texto e final */
+.l-simbolo .conteudo { bottom: 540px; }                                               /* termina em 810 */
+.l-simbolo.t-citacao .simbolo { left: 640px; top: -40px; width: 520px; height: 520px; } /* termina em 480 */
+.l-simbolo.t-citacao .conteudo { top: 500px; bottom: 190px; }
+.l-simbolo.t-capa .simbolo { left: 470px; top: 600px; width: 600px; height: 600px; }
+.l-simbolo.t-capa .conteudo { top: 110px; bottom: 770px; justify-content: flex-start; }      /* termina em 580 */
+.l-simbolo.t-capa.simb-cima .simbolo { left: 400px; top: -80px; width: 720px; height: 720px; } /* termina em 640 */
+.l-simbolo.t-capa.simb-cima .conteudo { top: 660px; bottom: 190px; justify-content: flex-end; }
 
 /* 6. grade: papel pontilhado, bloco limão com o número e rodapé em faixa verde */
 .l-grade.claro { background: var(--marfim) radial-gradient(circle, rgba(60,129,106,.28) 2.4px, transparent 2.6px) 0 0 / 40px 40px; }
