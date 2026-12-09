@@ -246,9 +246,60 @@ def _cortes_de_cena(trechos: list[tuple[int, int]], palavras: list[int]) -> list
     return fim[::-1]
 
 
+def _domar_estouros(a: array, niv: list[float], q: int, fala: list[bool]) -> tuple[int, float]:
+    """Estouro: sílaba que chega muito acima do resto da fala (boca perto demais do celular, que satura e soa
+    rachado). Só age onde a fala passa de 15 dB acima do nível típico (sílaba forte normal fica abaixo disso):
+    a sílaba inteira desce para até 4 dB acima do típico, perde o agudo áspero da saturação e, se começa depois
+    de silêncio, entra aos poucos (80 ms) em vez de num golpe. O resto da fala não muda.
+    Devolve quantos quadros de 10 ms mexeu e a maior redução (dB)."""
+    voz = sorted(x for x, f in zip(niv, fala) if f)
+    if not voz:
+        return 0, 0.0
+    tipico = voz[len(voz) // 2]
+    alto, teto, silaba = tipico * 10 ** (15 / 20), tipico * 10 ** (4 / 20), tipico * 10 ** (6 / 20)
+    estouro = [x > alto for x in niv]
+    for i in [i for i, e in enumerate(estouro) if e]:  # a sílaba toda: vizinhos ainda fortes
+        for passo in (-1, 1):
+            j = i + passo
+            while 0 <= j < len(niv) and not estouro[j] and niv[j] > silaba:
+                estouro[j] = True
+                j += passo
+    alvo = [min(1.0, teto / x) if e and x > 0 else 1.0 for x, e in zip(niv, estouro)]
+    g = [min(alvo[i:i + 3]) for i in range(len(alvo))]  # começa a baixar 20 ms antes
+    for i in range(1, len(g)):
+        g[i] = min(g[i], g[i - 1] * 10 ** (1.5 / 20))  # e volta devagar: 1,5 dB a cada 10 ms
+    reducao = -20 * math.log10(min(g))
+    quieto = tipico * 10 ** (-20 / 20)
+    for s in range(1, len(g)):  # estouro que sai do silêncio num golpe (< 40 ms): entra em curva de 80 ms
+        if estouro[s] and not estouro[s - 1]:
+            j = s - 1
+            while j > 0 and niv[j] > quieto:
+                j -= 1
+            if s - j <= 4:
+                for i in range(9):
+                    if j + i < len(g):
+                        g[j + i] *= math.sin(math.pi / 2 * i / 9) ** 2
+    mexidos = [i for i, x in enumerate(g) if x < 0.999]
+    if not mexidos:
+        return 0, 0.0
+    conjunto = set(mexidos)
+    alfa, y = 1 - math.exp(-2 * math.pi * 3500 / TAXA), None  # passa-baixa de 3,5 kHz
+    for k in mexidos:
+        g0, g1 = g[k], g[k + 1] if k + 1 < len(g) else g[k]
+        if y is None or k - 1 not in conjunto:
+            y = float(a[k * q]) if k * q < len(a) else 0.0
+        for i in range(k * q, min(len(a), (k + 1) * q)):
+            ganho = g0 + (g1 - g0) * (i - k * q) / q
+            y += alfa * (a[i] - y)
+            mistura = min(1.0, max(0.0, (0.7 - ganho) / 0.35))  # de -3 dB (nada) a -9 dB (todo filtrado)
+            a[i] = int(max(-32768, min(32767, ganho * ((1 - mistura) * a[i] + mistura * y))))
+    return len(mexidos), reducao
+
+
 def importar_gravacao(pasta: Path, audio: Path, log=print) -> list[Path]:
     """Corta a narração gravada pelo autor (todas as cenas, na ordem, num arquivo só) em uma por cena.
     Entre as frases fica silêncio de verdade: respiração e estalo de boca saem, e pausa longa vira 0,5 s.
+    Sílaba que estoura (muito acima do resto da fala) é baixada e perde o agudo rachado.
     Guarda no cache de voz (chave pelo texto) e marca o conteudo.json com "voz": {"motor": "gravada"}."""
     pasta = Path(pasta)
     arq = pasta / "conteudo.json"
@@ -282,6 +333,9 @@ def importar_gravacao(pasta: Path, audio: Path, log=print) -> list[Path]:
         else:
             k += 1
     ultimos = _cortes_de_cena(trechos, [len(c["narracao"].split()) for c in cenas])
+    quadros, reducao = _domar_estouros(a, niv, q, fala)
+    if quadros:
+        log(f"  estouros suavizados: {quadros * 10} ms de áudio, até {reducao:.0f} dB mais baixo")
     ent, sai, pausa_max, borda = int(0.015 * TAXA), int(0.04 * TAXA), int(0.5 * TAXA), int(0.06 * TAXA)
     saidas, primeiro = [], 0
     for n, (c, ult) in enumerate(zip(cenas, ultimos), 1):
