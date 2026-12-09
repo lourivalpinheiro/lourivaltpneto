@@ -1,16 +1,77 @@
 {
-  "data": "2027-01-13",
-  "formato": "animacao",
-  "serie": "Avulso",
-  "tema": "O espinho na carne e a suficiência da graça",
   "base": "2Coríntios 12.7-9",
-  "ocasiao_ipb": "",
-  "status": "rascunho",
-  "gerado_por": "gemini:gemini-flash-lite-latest",
-  "verificar": [
-    "2 Coríntios 12.9: A minha graça te basta, porque o meu poder se aperfeiçoa na fraqueza."
+  "data": "2027-01-13",
+  "tema": "O espinho na carne e a suficiência da graça",
+  "cenas": [
+    {
+      "texto": "Por que o sofrimento permanece?",
+      "visual": "pergunta",
+      "destaque": "sofrimento",
+      "narracao": "Você já se perguntou por que Deus permite que certas dificuldades permaneçam em nossa vida?"
+    },
+    {
+      "texto": "O espinho na carne",
+      "visual": "coracao",
+      "destaque": "espinho",
+      "narracao": "O apóstolo Paulo viveu isso e relata ter recebido um espinho na carne que o afligia."
+    },
+    {
+      "texto": "Paulo orou pelo livramento",
+      "visual": "pessoa",
+      "destaque": "livramento",
+      "narracao": "Em Segunda Coríntios, capítulo doze, ele conta que implorou ao Senhor três vezes por alívio."
+    },
+    {
+      "texto": "A minha graça te basta",
+      "visual": "texto",
+      "destaque": "graça",
+      "narracao": "Entretanto, a resposta de Deus foi clara: A minha graça te basta, pois o poder se aperfeiçoa na fraqueza."
+    },
+    {
+      "texto": "Poder na fraqueza",
+      "visual": "luz",
+      "destaque": "poder",
+      "narracao": "Isso nos ensina que nossas limitações revelam a força de Deus agindo em nós."
+    },
+    {
+      "texto": "Cristo conhece a nossa dor",
+      "visual": "cruz",
+      "destaque": "Cristo",
+      "narracao": "Jesus Cristo também enfrentou a dor e a fraqueza humana, carregando sobre si os nossas pecados."
+    },
+    {
+      "texto": "Consolo em meio às lutas",
+      "visual": "biblia",
+      "destaque": "consolo",
+      "narracao": "Por meio da sua obra, Ele nos concede o Espírito Santo para nos fortalecer nas lutas."
+    },
+    {
+      "texto": "Dependência de Cristo",
+      "visual": "caminho",
+      "destaque": "dependência",
+      "narracao": "Portanto, quando nos sentimos fracos, dependemos inteiramente da suficiência de Cristo."
+    },
+    {
+      "texto": "2 Coríntios 12.9",
+      "visual": "versiculo",
+      "destaque": "12.9",
+      "narracao": "Como diz o texto sagrado: A minha graça te basta, porque o meu poder se aperfeiçoa na fraqueza.",
+      "referencia": "2 Coríntios 12.9"
+    },
+    {
+      "texto": "Descanse na bondade de Deus",
+      "visual": "igreja",
+      "destaque": "bondade",
+      "narracao": "Que possamos descansar na certeza de que o Senhor transforma nossas feridas em testemunhos."
+    }
   ],
+  "serie": "Avulso",
+  "status": "rascunho",
+  "titulo": "A graça que nos sustenta",
+  "formato": "animacao",
+  "etiqueta": "2 Coríntios 12.7-9",
   "para_voce": {
+    "pastor": "Se alguém estiver passando por uma crise profunda de sofrimento ou questionando a bondade de Deus devido a uma perda, é importante oferecer acolhimento e sugerir uma conversa com o pastor para acompanhamento pastoral.",
     "resumo": "O vídeo aborda a experiência de Paulo com o espinho na carne para ensinar que a graça de Deus é suficiente mesmo quando o sofrimento não é removido. O ponto central é que a nossa fraqueza é a oportunidade para o poder de Cristo se manifestar.",
     "perguntas": [
       {
@@ -21,72 +82,11 @@
         "pergunta": "Por que Deus não cura todo mundo que pede com fé?",
         "resposta": "Deus é soberano e Seus propósitos são maiores que o nosso alívio imediato. Às vezes, Ele permite a provação para que aprendamos a depender mais dEle e menos de nós mesmos."
       }
-    ],
-    "pastor": "Se alguém estiver passando por uma crise profunda de sofrimento ou questionando a bondade de Deus devido a uma perda, é importante oferecer acolhimento e sugerir uma conversa com o pastor para acompanhamento pastoral."
+    ]
   },
-  "titulo": "A graça que nos sustenta",
-  "etiqueta": "2 Coríntios 12.7-9",
-  "cenas": [
-    {
-      "narracao": "Você já se perguntou por que Deus permite que certas dificuldades permaneçam em nossa vida?",
-      "texto": "Por que o sofrimento permanece?",
-      "destaque": "sofrimento",
-      "visual": "pergunta"
-    },
-    {
-      "narracao": "O apóstolo Paulo viveu isso e relata ter recebido um espinho na carne que o afligia.",
-      "texto": "O espinho na carne",
-      "destaque": "espinho",
-      "visual": "coracao"
-    },
-    {
-      "narracao": "Em Segunda Coríntios, capítulo doze, ele conta que implorou ao Senhor três vezes por alívio.",
-      "texto": "Paulo orou pelo livramento",
-      "destaque": "livramento",
-      "visual": "pessoa"
-    },
-    {
-      "narracao": "Entretanto, a resposta de Deus foi clara: A minha graça te basta, pois o poder se aperfeiçoa na fraqueza.",
-      "texto": "A minha graça te basta",
-      "destaque": "graça",
-      "visual": "texto"
-    },
-    {
-      "narracao": "Isso nos ensina que nossas limitações revelam a força de Deus agindo em nós.",
-      "texto": "Poder na fraqueza",
-      "destaque": "poder",
-      "visual": "luz"
-    },
-    {
-      "narracao": "Jesus Cristo também enfrentou a dor e a fraqueza humana, carregando sobre si as nossas culpas.",
-      "texto": "Cristo conhece a nossa dor",
-      "destaque": "Cristo",
-      "visual": "cruz"
-    },
-    {
-      "narracao": "Por meio da sua obra, Ele nos concede o Espírito Santo para nos fortalecer nas lutas.",
-      "texto": "Consolo em meio às lutas",
-      "destaque": "consolo",
-      "visual": "biblia"
-    },
-    {
-      "narracao": "Portanto, quando nos sentimos fracos, dependemos inteiramente da suficiência de Cristo.",
-      "texto": "Dependência de Cristo",
-      "destaque": "dependência",
-      "visual": "caminho"
-    },
-    {
-      "narracao": "Como diz o texto sagrado: A minha graça te basta, porque o meu poder se aperfeiçoa na fraqueza.",
-      "texto": "2 Coríntios 12.9",
-      "destaque": "12.9",
-      "visual": "versiculo",
-      "referencia": "2 Coríntios 12.9"
-    },
-    {
-      "narracao": "Que possamos descansar na certeza de que o Senhor transforma nossas feridas em testemunhos.",
-      "texto": "Descanse na bondade de Deus",
-      "destaque": "bondade",
-      "visual": "igreja"
-    }
-  ]
+  "verificar": [
+    "2 Coríntios 12.9: A minha graça te basta, porque o meu poder se aperfeiçoa na fraqueza."
+  ],
+  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "ocasiao_ipb": ""
 }

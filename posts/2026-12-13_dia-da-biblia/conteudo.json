@@ -1,16 +1,17 @@
 {
   "data": "2026-12-13",
-  "formato": "post",
   "slides": [
     {
       "tipo": "citacao",
+      "texto": "Toda a Escritura é inspirada por Deus e útil para o ensino, para a repreensão, para a correção, para a educação na justiça.",
       "classe": "longa",
       "etiqueta": "Dia da Bíblia · 13 de dezembro",
-      "texto": "Toda a Escritura é inspirada por Deus e útil para o ensino, para a repreensão, para a correção, para a educação na justiça.",
       "referencia": "2 Timóteo 3.16"
     }
   ],
+  "formato": "post",
   "para_voce": {
+    "pastor": "Perguntas sobre contradições aparentes, livros apócrifos ou como os livros da Bíblia foram reunidos são para conversar com o pastor.",
     "resumo": "O versículo da arte (2 Timóteo 3.16) diz que toda a Escritura é inspirada por Deus: Deus é o autor por trás das palavras escritas por pessoas. A Confissão de Fé de Westminster, adotada pela IPB, começa justamente falando da Bíblia como regra de fé e prática. No Brasil, o Dia da Bíblia é lembrado no segundo domingo de dezembro.",
     "perguntas": [
       {
@@ -25,10 +26,11 @@
         "pergunta": "Por onde começo a ler?",
         "resposta": "Um bom começo é o Evangelho de Marcos ou o de João, um capítulo por dia."
       }
-    ],
-    "pastor": "Perguntas sobre contradições aparentes, livros apócrifos ou como os livros da Bíblia foram reunidos são para conversar com o pastor."
+    ]
   },
   "verificar": [
     "2 Timóteo 3.16 (ARA): 'Toda a Escritura é inspirada por Deus e útil para o ensino, para a repreensão, para a correção, para a educação na justiça.'"
-  ]
+  ],
+  "status": "aprovado",
+  "aprovado_em": "2026-12-09T03:55:31.294Z"
 }
