@@ -1,10 +1,9 @@
-# Pauta — atualizada em 08/12/2026 07:35
+# Pauta — atualizada em 09/12/2026 00:09
 
 Para aprovar: no `conteudo.json` troque `"status": "rascunho"` por `"aprovado"` (no reels, a primeira linha do `roteiro.md`).
 
 | Data | Formato | Tema | Status | Pasta |
 |---|---|---|---|---|
-| Ter 08/12 | post | Ide por todo o mundo e pregai o evangelho | rascunho | [posts/2026-12-08_ide-por-todo-o-mundo-e-pregai-o-evangelh](posts/2026-12-08_ide-por-todo-o-mundo-e-pregai-o-evangelh) |
 | Qui 10/12 | animacao | Para que você existe? | rascunho | [posts/2026-12-10_para-que-voce-existe](posts/2026-12-10_para-que-voce-existe) |
 | Dom 13/12 | post | Dia da Bíblia | rascunho | [posts/2026-12-13_dia-da-biblia](posts/2026-12-13_dia-da-biblia) |
 | Ter 15/12 | post | O Verbo se fez carne | rascunho | [posts/2026-12-15_verbo-se-fez-carne](posts/2026-12-15_verbo-se-fez-carne) |
@@ -13,8 +12,6 @@ Para aprovar: no `conteudo.json` troque `"status": "rascunho"` por `"aprovado"` 
 
 ## Conferir antes de publicar
 
-**08/12 — Ide por todo o mundo e pregai o evangelho**
-- [ ] Marcos 16.15 (ARA) — 'E disse-lhes: Ide por todo o mundo e pregai o evangelho a toda criatura.'
 **10/12 — Para que você existe?**
 - [ ] 1 Coríntios 10.31 (ARA), citado na cena 5: 'Portanto, quer comais, quer bebais ou façais outra coisa qualquer, fazei tudo para a glória de Deus.'
 **13/12 — Dia da Bíblia**

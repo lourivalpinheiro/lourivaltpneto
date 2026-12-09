@@ -1,24 +1,20 @@
 {
-  "data": "2026-12-08",
-  "formato": "post",
-  "serie": "Apresentação",
-  "tema": "Ide por todo o mundo e pregai o evangelho",
   "base": "Mc 16.15",
-  "ocasiao_ipb": "",
-  "status": "rascunho",
-  "gerado_por": "gemini:gemini-3.5-flash",
-  "verificar": [
-    "Marcos 16.15 (ARA) — 'E disse-lhes: Ide por todo o mundo e pregai o evangelho a toda criatura.'"
-  ],
+  "data": "2026-12-08",
+  "tema": "Ide por todo o mundo e pregai o evangelho",
+  "serie": "Apresentação",
   "slides": [
     {
       "tipo": "citacao",
-      "etiqueta": "A Grande Comissão",
       "texto": "E disse-lhes: Ide por todo o mundo e pregai o evangelho a toda criatura.",
+      "etiqueta": "A Grande Comissão",
       "referencia": "Marcos 16.15"
     }
   ],
+  "status": "rascunho",
+  "formato": "post",
   "para_voce": {
+    "pastor": "Alguém pode comentar que os versículos 9 a 20 de Marcos 16 não aparecem em alguns manuscritos antigos, ou perguntar sobre os sinais citados nos versículos seguintes. Esses assuntos são para conversar com o pastor.",
     "resumo": "Marcos 16.15 é a ordem de Jesus aos discípulos depois da ressurreição: anunciar o evangelho a todas as pessoas. O post apresenta o perfil como uma forma simples de participar disso, em tom de testemunho, deixando claro que você fala como membro da igreja, não como pastor.",
     "perguntas": [
       {
@@ -33,7 +29,11 @@
         "pergunta": "O que quer dizer fé reformada?",
         "resposta": "É a fé cristã como foi redescoberta na Reforma Protestante, no século 16, com ênfase na autoridade da Bíblia e na salvação somente pela graça, por meio da fé em Cristo. É a tradição da Igreja Presbiteriana."
       }
-    ],
-    "pastor": "Alguém pode comentar que os versículos 9 a 20 de Marcos 16 não aparecem em alguns manuscritos antigos, ou perguntar sobre os sinais citados nos versículos seguintes. Esses assuntos são para conversar com o pastor."
-  }
+    ]
+  },
+  "verificar": [
+    "Marcos 16.15 (ARA) — 'E disse-lhes: Ide por todo o mundo e pregai o evangelho a toda criatura.'"
+  ],
+  "gerado_por": "gemini:gemini-3.5-flash",
+  "ocasiao_ipb": ""
 }

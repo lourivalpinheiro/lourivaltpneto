@@ -1,4 +1,7 @@
 {
+  "voz": {
+    "motor": "clone"
+  },
   "base": "BCW 1; 1Co 10.31; Sl 73.25",
   "data": "2026-12-10",
   "tema": "Para que você existe?",
