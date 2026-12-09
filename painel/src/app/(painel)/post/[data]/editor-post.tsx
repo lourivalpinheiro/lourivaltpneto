@@ -150,6 +150,7 @@ export function EditorPost({ post }: { post: Detalhe }) {
                   <CardDescription>
                     {!post.video ? "Ainda sem vídeo." : post.videoInfo?.voz === "gemini"
                       ? "Reels animado, 1080×1920, narrado com a voz do Gemini (não é a sua)."
+                      : post.videoInfo?.voz === "gravada" ? "Reels animado, 1080×1920, narrado com a sua gravação."
                       : "Reels animado, 1080×1920, narrado com a sua voz."}
                   </CardDescription>
                   <CardAction className="flex flex-wrap justify-end gap-2">

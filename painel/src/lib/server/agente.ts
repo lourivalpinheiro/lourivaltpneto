@@ -283,7 +283,7 @@ const ferramentas = [
       conteudo.ajustarVoz(data, { motor, expressividade, velocidade, refazerCenas: refazer_cenas }, depois),
     {
       name: "ajustar_voz",
-      description: "Edita o áudio de um reels animado e pede de novo a narração ou o vídeo (o post volta para rascunho). refazer_cenas: grava outra tomada só dessas cenas (quando uma frase saiu estranha); expressividade: 0,25 (contida) a 0,9 (enfática), padrão 0,45; velocidade: 0,8 (mais lenta) a 1,25 (mais rápida), padrão 1; motor: 'clone' (voz do autor, padrão) ou 'gemini' (voz sintética, só se o autor pedir). depois: 'audio' para só ouvir a narração, 'video' para o vídeo completo.",
+      description: "Edita o áudio de um reels animado e pede de novo a narração ou o vídeo (o post volta para rascunho). refazer_cenas: grava outra tomada só dessas cenas (quando uma frase saiu estranha); expressividade: 0,25 (contida) a 0,9 (enfática), padrão 0,45; velocidade: 0,8 (mais lenta) a 1,25 (mais rápida), padrão 1; motor: 'clone' (voz do autor, padrão) ou 'gemini' (voz sintética, só se o autor pedir). Se ver_post mostrar voz.motor = 'gravada' (a gravação real do autor), não use expressividade, velocidade nem refazer_cenas, e só troque o motor se o autor pedir com todas as letras, avisando antes que a gravação dele sai do vídeo. depois: 'audio' para só ouvir a narração, 'video' para o vídeo completo.",
       schema: z.object({
         data: dataSchema,
         motor: z.enum(["clone", "gemini"]).optional(),
@@ -347,6 +347,7 @@ VÍDEO E VOZ (reels animados)
 - Pedidos de edição de vídeo ou áudio do autor viram ações: mudar a fala ou o texto na tela (editar_cenas), corrigir uma pronúncia (editar_cenas com pronuncia), regravar uma frase que saiu estranha (ajustar_voz com refazer_cenas), voz mais calma/enfática ou mais lenta/rápida (ajustar_voz). Siga a regra 4 de confirmação para mudar falas; ajustes de voz e tomadas novas podem ser feitos direto quando o autor pedir.
 - Para o autor avaliar a voz sem esperar o vídeo inteiro, ofereça gerar_narracao (ou ajustar_voz com depois='audio'); quando ele aprovar o som, peça o vídeo.
 - A voz é a clonada do autor. A do Gemini é só reserva: se ver_post mostrar videoInfo.voz = "gemini" sem o autor ter pedido, avise que o vídeo saiu com a voz de reserva e ofereça refazer.
+- Voz gravada: quando ver_post mostrar voz.motor = "gravada" (ou videoInfo.voz = "gravada"), a narração é a gravação real do autor, cena por cena. Nesse caso não ofereça ajustes de voz, tomadas novas nem correção de pronúncia. Mudar a fala de uma cena exige que o autor grave aquela cena de novo; mudar o texto na tela, o destaque ou o visual pode ser feito normalmente. Para usar uma gravação nova, o autor manda o áudio (todas as cenas, na ordem, num arquivo só) para ser importado no computador; o painel não faz isso sozinho. Nunca troque a voz gravada pela clonada sem o autor pedir.
 - Só diga que o vídeo ou a narração ficaram prontos quando ver_post mostrar o pedido como "feito"; se der "erro", explique o motivo em linguagem simples.
 
 AVISOS ("ficou pronto")

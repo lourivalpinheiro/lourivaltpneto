@@ -28,7 +28,10 @@ export type Cena = {
   tomada?: number;    // muda para refazer só o áudio desta cena
 };
 /** Ajustes da voz do vídeo (conteudo.voz). */
-export type AjustesVoz = { motor?: "clone" | "gemini"; expressividade?: number; velocidade?: number };
+/** motor "gravada": a narração gravada pelo próprio autor (gerar_video.py --importar-gravacao), cena por cena. */
+export type AjustesVoz = { motor?: "clone" | "gemini" | "gravada"; expressividade?: number; velocidade?: number };
+
+const GRAVADA = "Este vídeo usa a sua voz gravada";
 export type InfoGeracao = { gerado_em?: string; voz?: string; duracao?: number; cenas?: number; ajustes?: AjustesVoz };
 export type Midia = {
   nome: string; chave: string; tamanho: number; mtime: number; versao: string;
@@ -250,9 +253,15 @@ export async function editarCenas(data: string, mudancas: { numero: number; camp
   if (l.formato !== "animacao") throw new Error("Só reels animados têm cenas.");
   await alterarConteudo(data, (j) => {
     const cenas = (j.cenas as Cena[]) ?? [];
+    const gravada = (j.voz as AjustesVoz | undefined)?.motor === "gravada";
     for (const { numero, campos } of mudancas) {
       const c = cenas[numero - 1];
       if (!c) throw new Error(`O vídeo tem ${cenas.length} cena(s); não existe a cena ${numero}.`);
+      // a gravação vale para o texto exato: mudar a fala pede gravar a cena de novo (tela e visual podem mudar)
+      if (gravada && campos.narracao !== undefined && campos.narracao.trim() !== c.narracao.trim())
+        throw new Error(`${GRAVADA}: para mudar a fala da cena ${numero}, grave essa cena de novo com o texto novo (ou troque para a voz clonada).`);
+      if (gravada && campos.pronuncia !== undefined)
+        throw new Error(`${GRAVADA}: a pronúncia é a da sua gravação; para corrigir, grave a cena ${numero} de novo.`);
       for (const [k, v] of Object.entries(campos)) {
         if (!CAMPOS_CENA.includes(k)) throw new Error(`Campo de cena desconhecido: ${k}`);
         if (k === "visual" && !(VISUAIS as readonly string[]).includes(String(v))) throw new Error(`Visual "${v}" não existe. Use: ${VISUAIS.join(", ")}`);
@@ -270,6 +279,11 @@ export async function ajustarVoz(data: string, ajustes: AjustesVoz & { refazerCe
   const l = await entradaDe(data);
   if (l.formato !== "animacao") throw new Error("Só reels animados têm narração.");
   const { refazerCenas = [], ...voz } = ajustes;
+  const atual = ((l.conteudo as Record<string, unknown> | null)?.voz as AjustesVoz | undefined)?.motor;
+  if (atual === "gravada" && !voz.motor && (refazerCenas.length || voz.expressividade !== undefined || voz.velocidade !== undefined))
+    throw new Error(`${GRAVADA}: expressividade, velocidade e tomadas novas só valem para a voz clonada. Para mudar o som, grave as cenas de novo.`);
+  if (voz.motor === "gravada" && atual !== "gravada")
+    throw new Error("A voz gravada entra quando o autor manda a gravação das cenas; o painel não liga sozinho.");
   if (voz.expressividade !== undefined && (voz.expressividade < 0.25 || voz.expressividade > 0.9)) throw new Error("Expressividade vai de 0,25 a 0,9 (padrão 0,45).");
   if (voz.velocidade !== undefined && (voz.velocidade < 0.8 || voz.velocidade > 1.25)) throw new Error("Velocidade vai de 0,8 a 1,25 (padrão 1).");
   await alterarConteudo(data, (j) => {
