@@ -9,7 +9,7 @@
         tira respiração e estalo de boca entre as frases, guarda no cache e põe "voz": {"motor": "gravada"}
 
 Etapas: narração de cada cena (voz clonada com o Chatterbox no Hugging Face; se não der, voz do Gemini),
-linha do tempo, trilha de voz, render quadro a quadro (ferramentas/animacao) e capa.
+linha do tempo, trilha de voz, fundo musical e transições, render quadro a quadro (ferramentas/animacao) e capa.
 Saída na pasta do post: video.mp4, capa.png e video.json (informações da última geração).
 Roda no PC (sincronizador/rotina) e no GitHub Actions (painel/scripts/nuvem.mjs).
 
@@ -18,6 +18,9 @@ Ajustes de voz no conteudo.json (o assistente do painel muda estes campos):
     cadencia: peso do cfg do Chatterbox (padrão 0,5); menor = fala mais pausada e cuidadosa, sem esticar o áudio
   cenas[i].pronuncia  texto falado no lugar da narração (a legenda continua mostrando a narração)
   cenas[i].tomada     número da tomada: mudar refaz só o áudio daquela cena
+Som por baixo da voz (ligado por padrão; sons sintetizados pelo ffmpeg, sem arquivo nem licença de terceiros):
+  "trilha": false                                   só a voz (também --sem-trilha ou TRILHA=0)
+  "trilha": {"volume": 0–2, "transicoes": 0–2}      1 = padrão; volume é o fundo musical, transicoes o sopro e o sino
 Só biblioteca padrão: roda com o Python do sistema, como o resto da rotina.
 """
 import argparse
@@ -445,7 +448,142 @@ def trilha_de_voz(linha: dict, wavs: list[Path], destino: Path, limpeza: bool = 
     ffmpeg("-i", str(bruto), "-af", f"{antes},{norma}", "-ar", "48000", "-ac", "2", str(destino))
 
 
-def gerar(pasta: Path, log=print, so_audio: bool = False, limpeza: bool | None = None) -> Path:
+# ---------- trilha: fundo musical e transições (padrão; "trilha": false no conteudo.json desliga) ----------
+# Todos os sons são sintetizados aqui mesmo pelo ffmpeg (aevalsrc e anoisesrc): nenhum arquivo de áudio de
+# terceiros, nada para baixar e nada de licença. Os sons são obra deste script (CC0 / domínio público).
+#  - fundo: um "pad" macio, só senos (fundamental + 2 harmônicos), em Ré maior, um acorde por cena
+#    (I, IV, vi, V…; a tela final volta ao I). Os acordes trocam junto com as cenas, em 1,2 s, sem corte.
+#  - ducking: o fundo baixa sozinho enquanto a voz fala (linha do tempo das falas), com rampas de 0,4 s,
+#    e sobe um pouco nas pausas entre as cenas; entra e sai em fade.
+#  - transição: um "sopro" de ruído rosa filtrado, junto com a cortina circular da cena.html (0,55 s).
+#  - final: um sino suave (Ré, Fá#, Lá) na tela "Compartilhe com alguém".
+# conteudo.json: "trilha": false (desliga tudo) ou {"volume": 0–2, "transicoes": 0–2 ou false}
+#   volume multiplica o fundo (1 = padrão; 0 tira o fundo); transicoes, o sopro e o sino.
+#   O campo entra na assinatura do vídeo só quando existe: mudar o volume refaz o vídeo.
+TRILHA_VERSAO = 1
+ACORDES = {  # Hz, vozes próximas (troca de acorde sem saltos); 120–400 Hz, abaixo da região que dá clareza à fala
+    "I": (146.83, 220.00, 293.66, 369.99),    # Ré
+    "IV": (146.83, 196.00, 246.94, 293.66),   # Sol/Ré
+    "vi": (146.83, 185.00, 246.94, 293.66),   # Si menor/Ré
+    "V": (138.59, 164.81, 220.00, 329.63),    # Lá/Dó#
+}
+PROGRESSAO = ("I", "IV", "vi", "V")
+FUNDO_FALA_DB, FUNDO_PAUSA_DB, SOPRO_DB, SINO_DB = -24.0, -17.0, -19.0, -21.0  # ganhos sobre o som cru: fundo ~23 dB abaixo da voz falando
+
+
+def ajustes_de_trilha(d: dict) -> dict:
+    """Lê "trilha" do conteudo.json. Sem o campo: ligada, volumes padrão. TRILHA=0 no ambiente desliga."""
+    t = d.get("trilha", True)
+    if os.environ.get("TRILHA", "1").strip().lower() in ("0", "nao", "não", "false") or t is False or t is None:
+        return {"volume": 0.0, "transicoes": 0.0}
+    t = t if isinstance(t, dict) else {}
+    if t.get("ligada") is False:
+        return {"volume": 0.0, "transicoes": 0.0}
+    lim = lambda x, p: round(min(2.0, max(0.0, float(x))), 2) if isinstance(x, (int, float)) and not isinstance(x, bool) else p  # noqa: E731
+    tr = t.get("transicoes")
+    return {"volume": lim(t.get("volume"), 1.0),
+            "transicoes": (1.0 if tr else 0.0) if isinstance(tr, bool) else lim(tr, 1.0)}
+
+
+def _db(x: float) -> str:
+    return f"{x:.2f}dB"
+
+
+def _acorde(notas: tuple, inicio: float, lado: int) -> str:
+    """Expressão do aevalsrc para um canal: cada nota com 2 harmônicos, levemente desafinada para cada lado
+    (largura estéreo) e com um "respiro" lento de volume. A fase usa o tempo absoluto (T), então a nota que
+    continua no acorde seguinte não muda de fase na troca. Frequência angular e fase já calculadas aqui,
+    para a expressão ficar curta (o grafo inteiro vai na linha de comando)."""
+    def seno(hz: float, fase: float = 0.0) -> str:
+        w = 2 * math.pi * hz
+        return f"sin({w:.4f}*t+{(w * inicio + fase) % (2 * math.pi):.4f})"
+    termos = []
+    for k, f in enumerate(notas):
+        f = f * (1 + lado * 0.0025)
+        resp = f"(0.8+0.2*{seno(0.05 + 0.017 * k, k * 1.7 + (lado > 0))})"
+        termos.append(f"{resp}*({seno(f)}+0.3*{seno(2 * f)}+0.1*{seno(3 * f)})")
+    return "0.12*(" + "+".join(termos) + ")"
+
+
+def trilha_sonora(linha: dict, aj: dict, destino: Path) -> None:
+    """Fundo + transições + sino num WAV estéreo 48 kHz do tamanho do vídeo (sem a voz)."""
+    cenas = linha["cenas"]
+    total = cenas[-1]["fim"]
+    xf = 1.2  # troca de acorde
+    partes, rotulos, entradas = [], [], []
+    pasta = destino.parent / "trilha"
+    shutil.rmtree(pasta, ignore_errors=True)
+    pasta.mkdir(parents=True)
+    if aj["volume"] > 0:
+        # um acorde por cena; cenas seguidas com o mesmo acorde viram um bloco só
+        blocos = []
+        for i, c in enumerate(cenas):
+            nome = "I" if c.get("final") else PROGRESSAO[i % len(PROGRESSAO)]
+            if blocos and blocos[-1][0] == nome:
+                blocos[-1][2] = c["fim"]
+            else:
+                blocos.append([nome, c["inicio"], c["fim"]])
+        for n, (nome, ini, fim) in enumerate(blocos):
+            a = max(0.0, ini - xf / 2) if n else 0.0
+            b = min(total, fim + xf / 2) if n < len(blocos) - 1 else total
+            dur = b - a
+            esq, dir_ = _acorde(ACORDES[nome], a, -1), _acorde(ACORDES[nome], a, 1)
+            f_in = f",afade=t=in:d={xf}:curve=tri" if n else ""
+            f_out = f",afade=t=out:st={dur - xf:.3f}:d={xf}:curve=tri" if n < len(blocos) - 1 else ""
+            # cada acorde num arquivo (chamada curta): o grafo final fica pequeno com qualquer número de cenas
+            arq = pasta / f"acorde_{n:02d}.wav"
+            ffmpeg("-f", "lavfi", "-i", f"aevalsrc='{esq}|{dir_}':s=48000:d={dur:.3f}", "-af", f"anull{f_in}{f_out}", str(arq))
+            entradas += ["-i", str(arq)]
+            partes.append(f"[{len(entradas) // 2 - 1}:a]adelay={int(a * 1000)}:all=1[p{n}]")
+            rotulos.append(f"[p{n}]")
+        # ducking pela linha do tempo das falas: 1 = voz falando (fundo baixo), 0 = pausa
+        r = 0.4
+        falas = [(c["fala_ini"], c["fala_fim"]) for c in cenas if "fala_ini" in c]
+        fala = "+".join(f"clip((t-{a - r:.3f})/{r},0,1)*clip(({b + r:.3f}-t)/{r},0,1)" for a, b in falas) or "0"
+        g_fala, g_pausa = (10 ** (x / 20) for x in (FUNDO_FALA_DB, FUNDO_PAUSA_DB))
+        ganho = f"({g_pausa:.5f}+({g_fala:.5f}-{g_pausa:.5f})*min(1,{fala}))*{aj['volume']:.3f}"
+        fade_out = min(2.5, cenas[-1]["fim"] - cenas[-1]["inicio"])
+        partes.append(f"{''.join(rotulos)}amix=inputs={len(rotulos)}:normalize=0,"
+                      f"highpass=f=110,lowpass=f=1800,asetnsamples=n=240,volume='{ganho}':eval=frame,"
+                      f"afade=t=in:d=2.5,afade=t=out:st={total - fade_out:.3f}:d={fade_out:.3f}[fundo]")
+        rotulos = ["[fundo]"]
+    if aj["transicoes"] > 0:
+        g = _db(SOPRO_DB + 20 * math.log10(aj["transicoes"]))
+        # sopro: ruído rosa filtrado que sobe até o meio da cortina circular e some antes da fala; 3 variações
+        for v in range(3):
+            ffmpeg("-f", "lavfi", "-i", f"anoisesrc=c=pink:r=48000:a=0.5:d=1.1:s={v + 1}", "-af",
+                   "highpass=f=350,lowpass=f=2600,afade=t=in:d=0.45:curve=qsin,afade=t=out:st=0.45:d=0.65:curve=exp,"
+                   f"aecho=0.8:0.6:45|80:0.25|0.15,pan=stereo|c0=c0|c1=0.85*c0,volume={g}", str(pasta / f"sopro_{v}.wav"))
+        for i, c in enumerate(cenas[1:], 1):
+            entradas += ["-i", str(pasta / f"sopro_{i % 3}.wav")]
+            partes.append(f"[{len(entradas) // 2 - 1}:a]adelay={int(max(0.0, c['inicio'] - 0.3) * 1000)}:all=1[s{i}]")
+            rotulos.append(f"[s{i}]")
+        fim = cenas[-1]
+        if fim.get("final"):
+            g = _db(SINO_DB + 20 * math.log10(aj["transicoes"]))
+            sino = "+".join(f"if(gte(t,{d}),(sin(2*PI*{f}*(t-{d}))+0.25*sin(2*PI*{f * 2.76:.2f}*(t-{d}))*exp(-6*(t-{d})))"
+                            f"*exp(-2.2*(t-{d})),0)" for d, f in ((0.0, 587.33), (0.14, 739.99), (0.28, 880.0)))
+            partes.append(f"aevalsrc='0.3*({sino})':s=48000:d=3,aecho=0.8:0.7:70|130:0.3|0.2,"
+                          f"pan=stereo|c0=c0|c1=c0,volume={g},adelay={int((fim['inicio'] + 0.35) * 1000)}:all=1[sino]")
+            rotulos.append("[sino]")
+    if not rotulos:
+        raise ValueError("trilha desligada")
+    mix = f"{''.join(rotulos)}amix=inputs={len(rotulos)}:normalize=0" if len(rotulos) > 1 else f"{rotulos[0]}anull"
+    partes.append(f"{mix},apad,atrim=0:{total:.3f}[saida]")
+    # grafo na linha de comando: o -filter_complex_script saiu do ffmpeg novo, e o -/filter_complex não existe no
+    # 6.1 do Ubuntu; por isso os sons longos vão em arquivos (pasta trilha/) e o grafo só os posiciona e mistura
+    ffmpeg(*entradas, "-filter_complex", ";".join(partes), "-map", "[saida]", "-ar", "48000", "-ac", "2", str(destino))
+    shutil.rmtree(pasta, ignore_errors=True)
+
+
+def mixar(voz: Path, trilha: Path, destino: Path) -> None:
+    """Voz por cima da trilha; o limitador só segura um pico raro (a voz já vem normalizada)."""
+    ffmpeg("-i", str(voz), "-i", str(trilha), "-filter_complex",
+           "[0:a][1:a]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.84:attack=5:release=60:level=disabled",
+           "-ar", "48000", "-ac", "2", str(destino))
+
+
+def gerar(pasta: Path, log=print, so_audio: bool = False, limpeza: bool | None = None, sem_trilha: bool = False) -> Path:
     pasta = Path(pasta)
     llm.carregar_env()
     limpeza = limpeza_ligada() if limpeza is None else limpeza
@@ -467,11 +605,18 @@ def gerar(pasta: Path, log=print, so_audio: bool = False, limpeza: bool | None =
         wavs = [limpos / w.name for w in wavs]
     linha = linha_do_tempo(d, [duracao(w) for w in wavs], d["data"])
     (tmp / "linha.json").write_text(json.dumps(linha, ensure_ascii=False, indent=1), encoding="utf-8")
-    trilha_de_voz(linha, wavs, tmp / "narracao.wav", limpeza)
+    tri = {"volume": 0.0, "transicoes": 0.0} if sem_trilha else ajustes_de_trilha(d)
+    com_trilha = tri["volume"] > 0 or tri["transicoes"] > 0
+    trilha_de_voz(linha, wavs, tmp / ("voz.wav" if com_trilha else "narracao.wav"), limpeza)
+    if com_trilha:
+        trilha_sonora(linha, tri, tmp / "trilha.wav")
+        mixar(tmp / "voz.wav", tmp / "trilha.wav", tmp / "narracao.wav")
     info = {"gerado_em": datetime.now().isoformat(timespec="seconds"), "voz": motor, "ajustes": aj,
             "duracao": linha["cenas"][-1]["fim"], "cenas": len(d["cenas"])}
     if limpeza:
         info["limpeza"] = True
+    if com_trilha:
+        info["trilha"] = {**tri, "versao": TRILHA_VERSAO}
 
     if so_audio:
         ffmpeg("-i", str(tmp / "narracao.wav"), "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(pasta / "narracao.m4a"))
@@ -501,10 +646,12 @@ if __name__ == "__main__":
     ap.add_argument("--limpeza", action="store_true", help="tira estalos e chiado das pausas (já é o padrão)")
     ap.add_argument("--sem-limpeza", action="store_true", help="monta sem a limpeza (o mesmo que VOZ_LIMPEZA=0)")
     ap.add_argument("--importar-gravacao", metavar="AUDIO", help="narração gravada pelo autor (todas as cenas, na ordem)")
+    ap.add_argument("--sem-trilha", action="store_true", help="só a voz, sem fundo nem transições (o mesmo que TRILHA=0)")
     a = ap.parse_args()
     if a.chaves:
         print(json.dumps(chaves(Path(a.pasta))))
     elif a.importar_gravacao:
         importar_gravacao(Path(a.pasta), Path(a.importar_gravacao))
     else:
-        print(gerar(Path(a.pasta), so_audio=a.so_audio, limpeza=True if a.limpeza else (False if a.sem_limpeza else None)))
+        print(gerar(Path(a.pasta), so_audio=a.so_audio, limpeza=True if a.limpeza else (False if a.sem_limpeza else None),
+                    sem_trilha=a.sem_trilha))
