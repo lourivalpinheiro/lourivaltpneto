@@ -36,12 +36,16 @@ export type Midia = {
 };
 export type Tarefa = { id: number; tipo: string; status: "pendente" | "rodando" | "feito" | "erro"; resultado: string | null; criadoEm: string };
 
-export type Resumo = Entrada & { status: Status; pasta: string | null; capa: string | null };
+/** artes: quantas imagens o post já tem (no carrossel, uma por slide); slides: quantos o texto pede. */
+export type Resumo = Entrada & { status: Status; pasta: string | null; capa: string | null; artes: number; slides: number };
 
 export type ParaVoce = { resumo: string; perguntas: { pergunta: string; resposta: string }[]; pastor: string };
 
-export type Detalhe = Resumo & {
+export type Arte = { nome: string; src: string };
+
+export type Detalhe = Omit<Resumo, "slides" | "artes"> & {
   imagens: string[];
+  artes: Arte[]; // as mesmas imagens, com o nome do arquivo (01.png, 02.png… ou post.png)
   video: string | null;
   narracao: string | null; // prévia só do áudio (narracao.m4a)
   videoInfo: InfoGeracao | null;
@@ -75,7 +79,7 @@ type LinhaPost = {
   pasta: string | null; status: string | null; midias: Midia[] | null; conteudo: Record<string, unknown> | null;
   legenda: string | null; roteiro: string | null;
 };
-type LinhaCal = Entrada & LinhaPost & { data: string };
+type LinhaCal = Entrada & LinhaPost & { data: string; slides?: number | null };
 
 function midiasDe(formato: string, midias: Midia[] | null) {
   const lista = [...(midias ?? [])].sort((a, b) => a.nome.localeCompare(b.nome));
@@ -83,8 +87,10 @@ function midiasDe(formato: string, midias: Midia[] | null) {
   const narracao = lista.find((m) => m.nome === "narracao.m4a") ?? null;
   const pngs = lista.filter((m) => m.nome.endsWith(".png"));
   const capa = formato === "animacao" ? pngs.find((m) => m.nome === "capa.png") : pngs[0];
+  const artes = (formato === "animacao" ? [] : pngs).map((m) => ({ nome: m.nome, src: urlMidia(m) }));
   return {
-    imagens: (formato === "animacao" ? [] : pngs).map(urlMidia),
+    artes,
+    imagens: artes.map((a) => a.src),
     video: video ? urlMidia(video) : null,
     capa: capa ? urlMidia(capa) : null,
     narracao: narracao ? urlMidia(narracao) : null,
@@ -106,12 +112,14 @@ export async function lerCalendario(): Promise<Entrada[]> {
 
 export async function listar(de: string, ate: string): Promise<Resumo[]> {
   const linhas = await sql<LinhaCal[]>`
-    select ${COLS_CAL}, p.pasta, p.status, p.midias
+    select ${COLS_CAL}, p.pasta, p.status, p.midias,
+      case when jsonb_typeof(p.conteudo->'slides') = 'array' then jsonb_array_length(p.conteudo->'slides') else 0 end::int as slides
     from painel.calendario c left join painel.posts p on p.data = c.data and c.formato <> 'story'
     where c.data between ${de} and ${ate} order by c.data, (c.formato = 'story')`;
-  return linhas.map(({ midias, status, pasta, ...e }) => ({
-    ...e, pasta, status: statusDe(e.formato, status), capa: midiasDe(e.formato, midias).capa,
-  }));
+  return linhas.map(({ midias, status, pasta, slides, ...e }) => {
+    const m = midiasDe(e.formato, midias);
+    return { ...e, pasta, status: statusDe(e.formato, status), capa: m.capa, artes: m.artes.length, slides: slides ?? 0 };
+  });
 }
 
 async function entradaDe(data: string): Promise<LinhaCal> {
@@ -138,7 +146,7 @@ export async function detalhe(data: string): Promise<Detalhe> {
   const m = midiasDe(l.formato, l.midias);
   const { pasta, status, midias: _m, conteudo: _c, legenda, roteiro, ...e } = l;
   return {
-    ...e, pasta, status: statusDe(e.formato, status), capa: m.capa, imagens: m.imagens, video: m.video,
+    ...e, pasta, status: statusDe(e.formato, status), capa: m.capa, imagens: m.imagens, artes: m.artes, video: m.video,
     narracao: m.narracao, videoInfo: m.videoInfo, narracaoInfo: m.narracaoInfo, voz: (j.voz as AjustesVoz | undefined) ?? {},
     legenda: legenda ?? "", roteiro: (roteiro ?? "").replace(/^<!--[\s\S]*?-->\s*/, ""),
     slides: (j.slides as Slide[]) ?? [], cenas: (j.cenas as Cena[]) ?? [],
