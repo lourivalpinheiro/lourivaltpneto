@@ -1,0 +1,88 @@
+{
+  "data": "2026-12-14",
+  "formato": "animacao",
+  "serie": "Avulso",
+  "tema": "Esperança da glória",
+  "base": "Fp 1.21-23; Ap 21.4",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-3.5-flash",
+  "verificar": [
+    "Apocalipse 21.4: E lhes enxugará dos olhos toda lágrima, e a morte já não existirá, já não haverá luto, nem pranto, nem dor, porque as primeiras coisas passaram.",
+    "Filipenses 1.21: Porquanto, para mim, o viver é Cristo, e o morrer é lucro."
+  ],
+  "para_voce": {
+    "resumo": "Este vídeo traz uma reflexão consoladora sobre o luto pela perda da pequena Marina à luz da esperança cristã da ressurreição e da vida eterna com Cristo. O texto destaca que a dor é real neste mundo caído, mas a vitória de Jesus na cruz e na ressurreição nos garante que a morte foi vencida e que estaremos para sempre com o Senhor.",
+    "perguntas": [
+      {
+        "pergunta": "Como responder se alguém perguntar por que Deus permitiu a morte de uma criança tão nova?",
+        "resposta": "Podemos responder com humildade e carinho, lembrando que não compreendemos todos os mistérios dos providenciais decretos de Deus, mas confiamos no seu amor soberano e na promessa de que ele acolhe seus filhos nos braços eternos."
+      },
+      {
+        "pergunta": "É errado o cristão chorar ou sentir dor profunda durante o luto?",
+        "resposta": "De forma alguma. O próprio Jesus chorou diante da morte de Lázaro. A dor do luto é natural, mas a diferença é que o crente chora alimentado pela esperança da ressurreição."
+      }
+    ],
+    "pastor": "O autor pode expressar seu testemunho de consolo e a esperança bíblica na ressurreição, mas questões mais teológicas sobre a providência do sofrimento ou o acompanhamento pastoral da família enlutada devem ser direcionadas ao pastor."
+  },
+  "titulo": "O consolo na esperança da glória",
+  "etiqueta": "Esperança e Consolo",
+  "cenas": [
+    {
+      "narracao": "Como podemos encontrar consolo no momento da despedida de quem amamos?",
+      "texto": "Onde encontrar consolo na dor?",
+      "destaque": "consolo",
+      "visual": "pergunta"
+    },
+    {
+      "narracao": "A dor do luto corta o nosso coração e nos lembra que este mundo ainda sofre com as marcas do pecado.",
+      "texto": "O sofrimento deste mundo",
+      "destaque": "sofrimento",
+      "visual": "coracao"
+    },
+    {
+      "narracao": "Contudo, não enfrentamos essa tristeza como quem não tem esperança. Na cruz, Jesus venceu a morte por nós.",
+      "texto": "Esperança em Cristo",
+      "destaque": "Cristo",
+      "visual": "cruz"
+    },
+    {
+      "narracao": "Por causa da sua ressurreição, sabemos que a morte não é o fim da história para o cristão.",
+      "texto": "A morte não é o fim",
+      "destaque": "não é o fim",
+      "visual": "tumulo_vazio"
+    },
+    {
+      "narracao": "O apóstolo Paulo escreveu em Filipenses que o viver é Cristo, e o morrer é lucro, porque significa estar com o Senhor.",
+      "texto": "O morrer é lucro",
+      "destaque": "lucro",
+      "visual": "versiculo",
+      "referencia": "Filipenses 1.21"
+    },
+    {
+      "narracao": "Pensar na partida da pequena Marina dói profundamente, mas a fé nos sustenta na certeza do reencontro.",
+      "texto": "Sustentados pela fé",
+      "destaque": "fé",
+      "visual": "luz"
+    },
+    {
+      "narracao": "A Bíblia nos promete em Apocalipse que Deus enxugará dos olhos toda lágrima, e já não haverá dor.",
+      "texto": "Não haverá mais dor",
+      "destaque": "dor",
+      "visual": "versiculo",
+      "referencia": "Apocalipse 21.4"
+    },
+    {
+      "narracao": "Um dia, estaremos para sempre na presença do nosso Salvador, contemplando a glória de Deus sem nenhum sofrimento.",
+      "texto": "Na presença do Salvador",
+      "destaque": "presença",
+      "visual": "trono"
+    },
+    {
+      "narracao": "Que o Senhor fortaleça os nossos corações hoje, enquanto caminhamos firmes, aguardando essa gloriosa esperança.",
+      "texto": "Aguardando a gloriosa esperança",
+      "destaque": "esperança",
+      "visual": "caminho"
+    }
+  ]
+}
