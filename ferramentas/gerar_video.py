@@ -246,13 +246,14 @@ def _cortes_de_cena(trechos: list[tuple[int, int]], palavras: list[int]) -> list
 def _domar_estouros(a: array, niv: list[float], q: int, fala: list[bool]) -> tuple[int, float]:
     """Estouro: sílaba que chega muito acima do resto da fala (boca perto demais do celular, que satura e soa
     rachado). Só age onde a fala passa de 15 dB acima do nível típico (sílaba forte normal fica abaixo disso):
-    a sílaba inteira desce para até 8 dB acima do típico e, onde baixou mais de 6 dB, perde o agudo áspero da
-    saturação. O resto da fala não muda. Devolve quantos quadros de 10 ms mexeu e a maior redução (dB)."""
+    a sílaba inteira desce para até 4 dB acima do típico, perde o agudo áspero da saturação e, se começa depois
+    de silêncio, entra aos poucos (80 ms) em vez de num golpe. O resto da fala não muda.
+    Devolve quantos quadros de 10 ms mexeu e a maior redução (dB)."""
     voz = sorted(x for x, f in zip(niv, fala) if f)
     if not voz:
         return 0, 0.0
     tipico = voz[len(voz) // 2]
-    alto, teto, silaba = tipico * 10 ** (15 / 20), tipico * 10 ** (8 / 20), tipico * 10 ** (6 / 20)
+    alto, teto, silaba = tipico * 10 ** (15 / 20), tipico * 10 ** (4 / 20), tipico * 10 ** (6 / 20)
     estouro = [x > alto for x in niv]
     for i in [i for i, e in enumerate(estouro) if e]:  # a sílaba toda: vizinhos ainda fortes
         for passo in (-1, 1):
@@ -264,6 +265,17 @@ def _domar_estouros(a: array, niv: list[float], q: int, fala: list[bool]) -> tup
     g = [min(alvo[i:i + 3]) for i in range(len(alvo))]  # começa a baixar 20 ms antes
     for i in range(1, len(g)):
         g[i] = min(g[i], g[i - 1] * 10 ** (1.5 / 20))  # e volta devagar: 1,5 dB a cada 10 ms
+    reducao = -20 * math.log10(min(g))
+    quieto = tipico * 10 ** (-20 / 20)
+    for s in range(1, len(g)):  # estouro que sai do silêncio num golpe (< 40 ms): entra em curva de 80 ms
+        if estouro[s] and not estouro[s - 1]:
+            j = s - 1
+            while j > 0 and niv[j] > quieto:
+                j -= 1
+            if s - j <= 4:
+                for i in range(9):
+                    if j + i < len(g):
+                        g[j + i] *= math.sin(math.pi / 2 * i / 9) ** 2
     mexidos = [i for i, x in enumerate(g) if x < 0.999]
     if not mexidos:
         return 0, 0.0
@@ -276,9 +288,9 @@ def _domar_estouros(a: array, niv: list[float], q: int, fala: list[bool]) -> tup
         for i in range(k * q, min(len(a), (k + 1) * q)):
             ganho = g0 + (g1 - g0) * (i - k * q) / q
             y += alfa * (a[i] - y)
-            mistura = min(1.0, max(0.0, (0.5 - ganho) / 0.25))  # de -6 dB (nada) a -12 dB (todo filtrado)
+            mistura = min(1.0, max(0.0, (0.7 - ganho) / 0.35))  # de -3 dB (nada) a -9 dB (todo filtrado)
             a[i] = int(max(-32768, min(32767, ganho * ((1 - mistura) * a[i] + mistura * y))))
-    return len(mexidos), -20 * math.log10(min(g))
+    return len(mexidos), reducao
 
 
 def importar_gravacao(pasta: Path, audio: Path, log=print) -> list[Path]:
