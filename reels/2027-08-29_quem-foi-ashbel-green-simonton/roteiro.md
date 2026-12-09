@@ -7,7 +7,7 @@ Duração alvo: 50 segundos
 | Tempo | Fala (guia) | Texto na tela |
 |---|---|---|
 | 00:00 - 00:05 | Em mil oitocentos e cinquenta e nove, um jovem pastor americano pisou em solo brasileiro com uma missão clara. | Quem foi Ashbel Green Simonton? |
-| 00:05 - 00:25 | Ashbel Green Simonton viajou para o Brasil para proclamar o evangelho, movido pela ordem de Cristo de fazer discípulos em todas as nações. Ele fundou a nossa igreja e o primeiro jornal presbiteriano, dedicando sua vida para que a verdade bíblica fosse conhecida aqui. | Ide aos matizes da terra |
+| 00:05 - 00:25 | Ashbel Green Simonton viajou para o Brasil para proclamar o evangelho, movido pela ordem de Cristo de fazer discípulos em todas as nações. Ele ajudou a plantar as primeiras igrejas presbiterianas do país, dedicando sua vida para que a verdade bíblica fosse conhecida aqui. | Fazei discípulos de todas as nações |
 | 00:25 - 00:45 | Mas a verdadeira lembrança sobre ele não é sobre o homem, e sim sobre a fidelidade de Deus. Simonton confiou na promessa de que Cristo estaria com o seu povo todos os dias, até o fim dos tempos. | Eis que estou convosco todos os dias |
 | 00:45 - 00:50 | Que possamos dar continuidade a essa obra, firmados na mesma graça. | Soli Deo Gloria |
 

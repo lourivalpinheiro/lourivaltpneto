@@ -6,88 +6,81 @@
   "base": "BCW 9; Gn 1.1; Hb 11.3",
   "ocasiao_ipb": "",
   "status": "rascunho",
-  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "gerado_por": "gemini:gemini-flash-latest",
   "verificar": [
-    "No princípio criou Deus os céus e a terra.",
-    "pela fé entendemos que os mundos foram criados pela palavra de Deus"
+    "Hebreus 11.3 (ARA): 'Pela fé, entendemos que foi o universo formado pela palavra de Deus, de maneira que o visível veio a existir das coisas que não aparecem.'",
+    "Gênesis 1.1 (ARA): 'No princípio, criou Deus os céus e a terra.'"
   ],
   "para_voce": {
-    "resumo": "Este post explica a doutrina da criação com base na pergunta nove do Breve Catecismo de Westminster, mostrando que Deus criou o mundo do nada pela Sua palavra. A ideia é afastar a ideia de acaso e apontar para a soberania do Criador, conectando isso à pessoa de Jesus Cristo como a Palavra viva.",
+    "resumo": "O post apresenta a doutrina bíblica da criação do nada (ex nihilo) ensinada no Breve Catecismo, conectando a soberania do Criador com a obra redentora de Cristo, que inaugura uma nova criação.",
     "perguntas": [
       {
-        "pergunta": "Se Deus criou tudo do nada, como isso se alinha com a ciência?",
-        "resposta": "A Bíblia nos revela a origem espiritual e soberana de todas as coisas pela fé, sem anular a investigação científica sobre como o universo opera hoje."
+        "pergunta": "Como Cristo se relaciona com a criação se Ele nasceu no Novo Testamento?",
+        "resposta": "A Bíblia nos mostra, em passagens como João 1 e Colossenses 1, que o Filho eterno já existia antes de tudo e que todas as coisas foram criadas por meio dele e para ele."
       },
       {
-        "pergunta": "Por que o vídeo fala de Jesus na cena da criação?",
-        "resposta": "Porque o Novo Testamento nos mostra que o Filho esteve envolvido na criação e é a Palavra encarnada pela qual tudo subsiste."
+        "pergunta": "Por que Deus precisou criar o mundo se Ele já era completo em Si mesmo?",
+        "resposta": "Deus não criou por carência ou necessidade, mas para transbordar a sua bondade e manifestar a sua própria glória."
       }
     ],
-    "pastor": "Se alguém perguntar sobre teorias científicas específicas da origem da terra e cronologia, diga que vai conversar com o seu pastor sobre isso."
+    "pastor": "Você pode explicar com tranquilidade que Deus criou tudo pelo poder da sua palavra; se entrarem em debates científicos detalhados sobre a idade da terra ou teorias de origem, diga com humildade: 'há diferentes leituras sobre os detalhes do texto, mas quanto a isso é bom conversarmos com o nosso pastor'."
   },
-  "titulo": "Como Deus criou o mundo",
-  "etiqueta": "Breve Catecismo · Criação",
+  "titulo": "De onde veio tudo o que existe?",
+  "etiqueta": "Breve Catecismo de Westminster",
   "cenas": [
     {
-      "narracao": "Você já parou para pensar de onde veio tudo o que existe ao nosso redor?",
+      "narracao": "Você já parou para pensar com calma de onde veio tudo o que existe ao nosso redor?",
       "texto": "De onde veio tudo?",
-      "destaque": "veio tudo",
+      "destaque": "tudo",
       "visual": "pergunta"
     },
     {
-      "narracao": "A Bíblia nos ensina que o Criador fez todas as coisas pelo poder da Sua palavra.",
-      "texto": "Criou todas as coisas",
-      "destaque": "Criou",
+      "narracao": "As Escrituras nos ensinam que o universo não surgiu por acaso, mas pelo poder soberano da palavra de Deus.",
+      "texto": "Criado pela palavra de Deus",
+      "destaque": "palavra de Deus",
       "visual": "criacao"
     },
     {
-      "narracao": "Como lemos em Gênesis, capítulo um, versículo primeiro, no princípio criou Deus os céus e a terra.",
-      "texto": "No princípio Deus criou",
-      "destaque": "Deus criou",
-      "visual": "versiculo",
-      "referencia": "Gênesis 1.1"
-    },
-    {
-      "narracao": "Isso significa que o universo não surgiu por acaso, mas pela vontade soberana de Deus.",
-      "texto": "Não foi por acaso",
-      "destaque": "por acaso",
-      "visual": "trono"
-    },
-    {
-      "narracao": "O Breve Catecismo de Westminster nos ajuda a entender que Deus fez tudo do nada.",
-      "texto": "Deus fez tudo do nada",
-      "destaque": "do nada",
-      "visual": "biblia"
-    },
-    {
-      "narracao": "Como está escrito em Hebreus, capítulo onze, versículo três, pela fé entendemos que os mundos foram criados pela palavra de Deus.",
-      "texto": "Criados pela palavra de Deus",
-      "destaque": "palavra de Deus",
+      "narracao": "Em Hebreus, capítulo onze, aprendemos que o universo foi formado por Deus, de maneira que o visível veio do que não se via.",
+      "texto": "O universo formado por Deus",
+      "destaque": "universo",
       "visual": "versiculo",
       "referencia": "Hebreus 11.3"
     },
     {
-      "narracao": "Tudo o que existe foi chamado à existência simplesmente porque Ele ordenou.",
-      "texto": "Pelo poder da Sua palavra",
-      "destaque": "Sua palavra",
+      "narracao": "O Breve Catecismo resume essa doutrina explicando que o Senhor fez todas as coisas do nada, e tudo era muito bom.",
+      "texto": "Tudo era muito bom",
+      "destaque": "muito bom",
       "visual": "luz"
     },
     {
-      "narracao": "Essa mesma palavra poderosa se revelou em Jesus Cristo, o Verbo que se fez carne para nos salvar.",
-      "texto": "Cristo é a Palavra viva",
-      "destaque": "Palavra viva",
+      "narracao": "Entretanto, com a desobediência humana, o pecado manchou o mundo, trazendo sofrimento, corrupção e distanciamento do Criador.",
+      "texto": "A fratura do pecado",
+      "destaque": "pecado",
+      "visual": "correntes"
+    },
+    {
+      "narracao": "Mas Deus não desamparou a sua criação. Jesus Cristo, o próprio Autor da vida, assumiu a nossa humanidade para nos redimir.",
+      "texto": "Cristo veio nos resgatar",
+      "destaque": "Cristo",
       "visual": "cruz"
     },
     {
-      "narracao": "Olhar para a criação nos lembra da grandeza de Deus e do Seu cuidado por cada um de nós.",
-      "texto": "A grandeza do Criador",
-      "destaque": "Criador",
+      "narracao": "Na ressurreição de Jesus, Deus inaugurou uma nova criação, prometendo reconciliar plenamente consigo todas as coisas.",
+      "texto": "Uma nova criação",
+      "destaque": "nova criação",
+      "visual": "tumulo_vazio"
+    },
+    {
+      "narracao": "Ter a certeza de que fomos criados por Ele nos dá consolo: nossa história tem significado e repousa sob o cuidado paternal de Deus.",
+      "texto": "Seguros no cuidado divino",
+      "destaque": "Seguros",
       "visual": "pessoa"
     },
     {
-      "narracao": "Que possamos contemplar o mundo ao nosso redor com gratidão e louvar ao Senhor todos os dias.",
-      "texto": "Vivamos para a Sua glória",
-      "destaque": "Sua glória",
+      "narracao": "Que hoje você encontre paz no Senhor que chamou o mundo à existência e cuida fielmente de cada passo da nossa vida.",
+      "texto": "Descanse no Criador",
+      "destaque": "Criador",
       "visual": "caminho"
     }
   ]

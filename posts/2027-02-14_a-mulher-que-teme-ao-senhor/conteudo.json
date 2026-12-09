@@ -6,29 +6,29 @@
   "base": "Pv 31.30",
   "ocasiao_ipb": "2º domingo de fevereiro — Dia da Mulher Presbiteriana · 14/02 — Dia do Capelão Presbiteriano",
   "status": "rascunho",
-  "gerado_por": "gemini:gemini-flash-lite-latest",
+  "gerado_por": "gemini:gemini-3.5-flash",
   "verificar": [
-    "Provérbios 31.30"
+    "Provérbios 31.30: 'Enganosa é a graça, e vã, a formosura, mas a mulher que teme ao SENHOR, essa será louvada.'"
   ],
   "para_voce": {
-    "resumo": "O post homenageia o Dia da Mulher Presbiteriana e a Sociedade Auxiliadora Feminina, destacando que o verdadeiro valor da mulher piedosa está no temor ao Senhor, conforme Provérbios. A reflexão aponta para Cristo como a fonte dessa graça que transforma a nossa maneira de viver e servir na igreja.",
+    "resumo": "O post comemora o Dia da Mulher Presbiteriana homenageando o serviço e o testemunho das mulheres na igreja, especialmente através da SAF. A mensagem destaca que a verdadeira virtude vem do temor ao Senhor e aponta para o modelo de Cristo como servo perfeito.",
     "perguntas": [
       {
-        "pergunta": "O que é a Sociedade Auxiliadora Feminina mencionada na legenda?",
-        "resposta": "É a organização das mulheres na Igreja Presbiteriana do Brasil, voltada para o serviço cristão, comunhão e auxílio mútuo na obra do Senhor."
+        "pergunta": "O que é a SAF na Igreja Presbiteriana?",
+        "resposta": "É a Sociedade Auxiliadora Feminina, uma organização interna das igrejas presbiterianas onde as mulheres se unem para oração, estudo da Bíblia, obras sociais e serviço comunitário."
       },
       {
-        "pergunta": "Como o texto de Provérbios se conecta com Jesus?",
-        "resposta": "Jesus é o modelo perfeito de temor e obediência a Deus, e é por meio da obra dEle na cruz que somos perdoados e capacitados a viver para a glória do Pai."
+        "pergunta": "Por que o temor ao Senhor é mais importante do que a aparência ou encanto?",
+        "resposta": "Porque a beleza física e a aprovação do mundo passam rapidamente, enquanto o temor ao Senhor produz um fruto eterno de sabedoria, fé e serviço a Deus."
       }
     ],
-    "pastor": "Fique apenas na homenagem bíblica e na gratidão pelo trabalho das irmãs na igreja; se houver dúvidas sobre a organização interna da Sociedade Auxiliadora Feminina ou sobre funções eclesiásticas, vou conversar com o meu pastor sobre isso."
+    "pastor": "Você pode falar sobre o valor do serviço feminino na Bíblia e na história da igreja, mas se surgirem debates teológicos sobre liderança pastoral ou papéis de gênero, é melhor dizer: 'Esse é um tema importante sobre a ordem da igreja; recomendo conversar com o seu pastor para entender a aplicação pastoral disso.'"
   },
   "slides": [
     {
       "tipo": "citacao",
       "etiqueta": "Dia da Mulher Presbiteriana",
-      "texto": "Enganosa é a graça, e vã, a formosura, mas a mulher que teme ao Senhor, essa será louvada.",
+      "texto": "Enganosa é a graça, e vã, a formosura, mas a mulher que teme ao SENHOR, essa será louvada.",
       "referencia": "Provérbios 31.30"
     }
   ]
