@@ -13,7 +13,8 @@ function dataIso(deslocamentoDias: number) {
 export default async function PaginaPauta() {
   await exigirSessao();
   const hoje = dataIso(0);
-  const [itens, publicacao] = await Promise.all([listar(dataIso(-14), dataIso(60)), estadoPublicacao()]);
+  // o calendário inteiro daqui para frente (as imagens dos cartões só carregam quando aparecem na tela)
+  const [itens, publicacao] = await Promise.all([listar(dataIso(-14), "9999-12-31"), estadoPublicacao()]);
   return (
     <div className="grid gap-4">
       <AvisoPausa estado={publicacao} />
