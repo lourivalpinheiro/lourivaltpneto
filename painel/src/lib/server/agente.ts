@@ -53,11 +53,13 @@ const ferramentas = [
     async ({ data }) => {
       const d = await conteudo.detalhe(data);
       return JSON.stringify({ ...d, imagens: d.imagens.length, video: Boolean(d.video), narracao: Boolean(d.narracao),
+        ...(d.formato === "animacao" ? { som: conteudo.descreverSom(d) } : {}),
         tarefas: d.tarefas.map((t) => `${conteudo.NOME_TAREFA[t.tipo] ?? t.tipo}: ${t.status}${t.resultado && t.status === "erro" ? ` (${t.resultado.slice(-300)})` : ""}`) });
     },
     {
       name: "ver_post",
-      description: "Mostra tudo de um post: entrada do calendário, slides (post/carrossel), cenas (animação), legenda, roteiro (reels), status, o que precisa ser conferido e os pedidos na fila.",
+      description: "Mostra tudo de um post: entrada do calendário, slides (post/carrossel), cenas (animação), legenda, roteiro (reels), status, o que precisa ser conferido e os pedidos na fila. "
+        + "Na animação, 'som' diz com que voz e fundo musical o vídeo atual saiu (videoAtual) e o que o próximo vídeo vai usar (proximoVideo).",
       schema: z.object({ data: dataSchema }),
     },
   ),
@@ -294,6 +296,26 @@ const ferramentas = [
       }),
     },
   ),
+  tool(
+    async ({ data, volume, transicoes, desligar, padrao, depois }) =>
+      conteudo.ajustarTrilha(data, { volume, transicoes, desligar, padrao }, depois ?? "video"),
+    {
+      name: "ajustar_trilha",
+      description: "Ajusta o fundo musical e as transições de um reels animado e pede o vídeo de novo (o post volta para rascunho). "
+        + "Use SÓ quando o autor pedir (ex.: 'deixe o fundo mais baixo no vídeo de quinta'). volume: o fundo musical, de 0 a 2, padrão 1 "
+        + "('um pouco mais baixo' ≈ 0,7; 'bem mais baixo' ≈ 0,5; 'mais alto' ≈ 1,3); transicoes: o sopro entre as cenas e o sino do final, de 0 a 2, padrão 1 (0 tira só esses efeitos). "
+        + "Parta do valor atual (ver_post → som) ao subir ou baixar de novo. desligar: só a voz, sem fundo nem efeitos (só se o autor pedir com clareza); "
+        + "padrao: volta tudo para 1. A voz, as cenas e o texto não mudam.",
+      schema: z.object({
+        data: dataSchema,
+        volume: z.number().min(0).max(2).optional(),
+        transicoes: z.number().min(0).max(2).optional(),
+        desligar: z.boolean().optional(),
+        padrao: z.boolean().optional(),
+        depois: z.enum(["audio", "video"]).optional().describe("'video' (padrão) refaz o vídeo; 'audio' só a narração, para ouvir antes"),
+      }),
+    },
+  ),
 ];
 
 // Credenciais nunca entram na conversa nem saem dela (a conversa fica salva no banco).
@@ -346,7 +368,10 @@ VÍDEO E VOZ (reels animados)
 - O vídeo é montado das cenas: a voz fala "narracao" (ou "pronuncia", se houver) e a tela mostra "texto". Cada cena tem o próprio áudio; ao refazer o vídeo, só as cenas com fala, tomada ou ajuste de voz mudados são narradas de novo.
 - Pedidos de edição de vídeo ou áudio do autor viram ações: mudar a fala ou o texto na tela (editar_cenas), corrigir uma pronúncia (editar_cenas com pronuncia), regravar uma frase que saiu estranha (ajustar_voz com refazer_cenas), voz mais calma/enfática ou mais lenta/rápida (ajustar_voz). Siga a regra 4 de confirmação para mudar falas; ajustes de voz e tomadas novas podem ser feitos direto quando o autor pedir.
 - Para o autor avaliar a voz sem esperar o vídeo inteiro, ofereça gerar_narracao (ou ajustar_voz com depois='audio'); quando ele aprovar o som, peça o vídeo.
-- A voz é a clonada do autor. A do Gemini é só reserva: se ver_post mostrar videoInfo.voz = "gemini" sem o autor ter pedido, avise que o vídeo saiu com a voz de reserva e ofereça refazer.
+- O PADRÃO aprovado pelo autor (vídeo de 10/12/2026): a voz dele, com as pausas limpas, por cima de um fundo musical bem baixo, com um sopro suave em cada troca de cena e um sino na tela final. Todo vídeo de animação sai assim sozinho; você não precisa pedir nada.
+- Voz: a preferida é a gravação real do autor, quando houver (voz.motor = "gravada"); a clonada é a alternativa; a do Gemini é só reserva: se ver_post mostrar videoInfo.voz = "gemini" sem o autor ter pedido, avise que o vídeo saiu com a voz de reserva e ofereça refazer.
+- Fundo e transições: não desligue nem mude o volume sem o autor pedir. Se ele achar o fundo alto ou baixo ("deixe o fundo mais baixo no vídeo de quinta", "tire o sino", "o fundo sumiu"), use ajustar_trilha na hora (é ajuste de som, como a voz): volume para o fundo, transicoes para o sopro e o sino. Diga o valor novo e que o vídeo foi pedido de novo.
+- ver_post traz "som": videoAtual (como o vídeo que está no painel saiu) e proximoVideo (o que o próximo vai usar). Se o vídeo atual saiu sem fundo musical e o autor não desligou, ele foi feito antes do padrão: ofereça refazer (gerar_arte). Antes de refazer um vídeo cujo videoInfo.voz = "gravada", confira se voz.motor também é "gravada"; se não for, não refaça (sairia com a voz clonada) e explique ao autor que a gravação precisa ser importada de novo (ajustar_trilha já recusa sozinho nesse caso).
 - Voz gravada: quando ver_post mostrar voz.motor = "gravada" (ou videoInfo.voz = "gravada"), a narração é a gravação real do autor, cena por cena. Nesse caso não ofereça ajustes de voz, tomadas novas nem correção de pronúncia. Mudar a fala de uma cena exige que o autor grave aquela cena de novo; mudar o texto na tela, o destaque ou o visual pode ser feito normalmente. Para usar uma gravação nova, o autor manda o áudio (todas as cenas, na ordem, num arquivo só) para ser importado no computador; o painel não faz isso sozinho. Nunca troque a voz gravada pela clonada sem o autor pedir.
 - Só diga que o vídeo ou a narração ficaram prontos quando ver_post mostrar o pedido como "feito"; se der "erro", explique o motivo em linguagem simples.
 

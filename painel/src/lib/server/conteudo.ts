@@ -31,8 +31,17 @@ export type Cena = {
 /** motor "gravada": a narração gravada pelo próprio autor (gerar_video.py --importar-gravacao), cena por cena. */
 export type AjustesVoz = { motor?: "clone" | "gemini" | "gravada"; expressividade?: number; velocidade?: number };
 
+/** Fundo musical e transições do vídeo (conteudo.trilha; gerar_video.py). Sem o campo: ligada, tudo em 1 (padrão
+ * aprovado pelo autor). false desliga tudo. volume: o fundo; transicoes: o sopro entre cenas e o sino final (0 a 2). */
+export type AjustesTrilha = { volume?: number; transicoes?: number | boolean };
+/** O som com que um vídeo ou narração foi feito (video.json / narracao.json). Sem "trilha": só a voz. */
+export type TrilhaGerada = { volume: number; transicoes: number; versao?: number };
+
 const GRAVADA = "Este vídeo usa a sua voz gravada";
-export type InfoGeracao = { gerado_em?: string; voz?: string; duracao?: number; cenas?: number; ajustes?: AjustesVoz };
+export type InfoGeracao = {
+  gerado_em?: string; voz?: string; duracao?: number; cenas?: number; ajustes?: AjustesVoz;
+  trilha?: TrilhaGerada; limpeza?: boolean; // limpeza: pausas da voz suavizadas (respiração e estalos fora)
+};
 export type Midia = {
   nome: string; chave: string; tamanho: number; mtime: number; versao: string;
   nuvem?: boolean; info?: InfoGeracao; assinatura?: string; // gerado no GitHub Actions e ainda não baixado pelo PC
@@ -54,6 +63,7 @@ export type Detalhe = Omit<Resumo, "slides" | "artes"> & {
   videoInfo: InfoGeracao | null;
   narracaoInfo: InfoGeracao | null;
   voz: AjustesVoz;
+  trilha: AjustesTrilha | false | null; // o que o post pede para o próximo vídeo (null = padrão)
   legenda: string;
   slides: Slide[];
   cenas: Cena[];
@@ -151,6 +161,7 @@ export async function detalhe(data: string): Promise<Detalhe> {
   return {
     ...e, pasta, status: statusDe(e.formato, status), capa: m.capa, imagens: m.imagens, artes: m.artes, video: m.video,
     narracao: m.narracao, videoInfo: m.videoInfo, narracaoInfo: m.narracaoInfo, voz: (j.voz as AjustesVoz | undefined) ?? {},
+    trilha: trilhaDe(j),
     legenda: legenda ?? "", roteiro: (roteiro ?? "").replace(/^<!--[\s\S]*?-->\s*/, ""),
     slides: (j.slides as Slide[]) ?? [], cenas: (j.cenas as Cena[]) ?? [],
     titulo: String(j.titulo ?? ""), etiqueta: String(j.etiqueta ?? ""),
@@ -298,6 +309,64 @@ export async function ajustarVoz(data: string, ajustes: AjustesVoz & { refazerCe
     }
   });
   return pedirVideo(data, depois === "audio" ? "gerar_audio" : "gerar_video");
+}
+
+function trilhaDe(j: Record<string, unknown>): AjustesTrilha | false | null {
+  const t = j.trilha;
+  if (t === false) return false;
+  return t && typeof t === "object" ? (t as AjustesTrilha) : null;
+}
+
+const numero = (x: number) => String(x).replace(".", ",");
+const nivel = (x: number) => (x === 0 ? "desligado" : x === 1 ? "padrão (1)" : `${numero(x)} (${x < 1 ? "mais baixo" : "mais alto"} que o padrão 1)`);
+
+/** Resumo do som para o assistente: como o vídeo atual saiu e o que o post pede para o próximo. */
+export function descreverSom(d: Pick<Detalhe, "video" | "videoInfo" | "trilha">): { videoAtual: string; proximoVideo: string } {
+  const g = d.videoInfo?.trilha;
+  const voz = d.videoInfo?.voz === "gravada" ? "a gravação real do autor" : d.videoInfo?.voz === "gemini" ? "a voz do Gemini (reserva)" : "a voz clonada do autor";
+  const limpeza = d.videoInfo?.limpeza ? ", com as pausas da voz limpas" : "";
+  const videoAtual = !d.video ? "ainda não há vídeo"
+    : g ? `${voz}${limpeza}, com fundo musical ${nivel(g.volume)} e transições (sopro e sino) ${nivel(g.transicoes)}`
+    : `${voz}${limpeza}, SEM fundo musical nem transições (vídeo feito antes da trilha ou com a trilha desligada)`;
+  const t = d.trilha;
+  const proximoVideo = t === false ? "trilha desligada pelo autor: só a voz"
+    : !t ? "padrão: fundo musical e transições no volume 1"
+    : `fundo ${nivel(typeof t.volume === "number" ? t.volume : 1)}; transições ${nivel(typeof t.transicoes === "number" ? t.transicoes : t.transicoes === false ? 0 : 1)}`;
+  return { videoAtual, proximoVideo };
+}
+
+/**
+ * Ajusta o fundo musical e as transições de um reels animado (conteudo.trilha) e pede de novo o vídeo ou a narração.
+ * volume e transicoes vão de 0 a 2 (1 = padrão aprovado); desligar = só a voz; padrao = volta ao padrão.
+ */
+export async function ajustarTrilha(
+  data: string, pedido: { volume?: number; transicoes?: number; desligar?: boolean; padrao?: boolean }, depois: "audio" | "video" = "video",
+) {
+  const l = await entradaDe(data);
+  if (l.formato !== "animacao") throw new Error("Só reels animados têm fundo musical.");
+  const { volume, transicoes, desligar, padrao } = pedido;
+  if (!desligar && !padrao && volume === undefined && transicoes === undefined)
+    throw new Error("Diga o que mudar: volume do fundo, transições, desligar ou voltar ao padrão.");
+  for (const [nome, v] of [["volume", volume], ["transicoes", transicoes]] as const)
+    if (v !== undefined && !(v >= 0 && v <= 2)) throw new Error(`${nome === "volume" ? "O volume do fundo" : "As transições"} vão de 0 a 2 (1 = padrão).`);
+  // o vídeo atual é da gravação do autor, mas o post está marcado para outra voz: refazer trocaria a voz dele
+  const voz = ((l.conteudo as Record<string, unknown> | null)?.voz as AjustesVoz | undefined)?.motor;
+  if (midiasDe(l.formato, l.midias).videoInfo?.voz === "gravada" && voz !== "gravada")
+    throw new Error("O vídeo atual usa a sua gravação, mas o post está marcado para a voz clonada: refazer agora trocaria a sua voz. "
+      + "Antes, a gravação precisa ser importada de novo (o post volta a ficar com a voz gravada); depois o fundo pode ser ajustado.");
+  let resumo = "";
+  await alterarConteudo(data, (j) => {
+    if (desligar) j.trilha = false;
+    else if (padrao) delete j.trilha;
+    else {
+      const t: AjustesTrilha = { ...(trilhaDe(j) || {}) };
+      if (volume !== undefined) t.volume = Math.round(volume * 100) / 100;
+      if (transicoes !== undefined) t.transicoes = Math.round(transicoes * 100) / 100;
+      j.trilha = t;
+    }
+    resumo = descreverSom({ video: null, videoInfo: null, trilha: trilhaDe(j) }).proximoVideo;
+  });
+  return `Som do próximo vídeo: ${resumo}. O post voltou para rascunho. ${await pedirVideo(data, depois === "audio" ? "gerar_audio" : "gerar_video")}`;
 }
 
 /** Gera só a narração (mais rápido) para o autor ouvir antes do vídeo. Não muda o status do post. */

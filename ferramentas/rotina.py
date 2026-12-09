@@ -102,6 +102,14 @@ def escrever(p: Path, e: dict, d: dict) -> None:
             f"## Conferir antes de gravar\n\n{verif}\n" + para_voce_md(meta["para_voce"]), encoding="utf-8")
     elif e["formato"] == "animacao":
         meta.update(titulo=d["titulo"], etiqueta=d.get("etiqueta", ""), cenas=d["cenas"])
+        # o ajuste de fundo musical é gosto do autor, não do texto: sobrevive ao texto refeito (a voz, não:
+        # uma gravação só vale para o texto que foi gravado)
+        try:
+            antigo = json.loads((p / "conteudo.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            antigo = {}
+        if "trilha" in antigo:
+            meta["trilha"] = antigo["trilha"]
         (p / "conteudo.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     else:
         meta["slides"] = d["slides"]

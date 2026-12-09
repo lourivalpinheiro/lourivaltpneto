@@ -18,7 +18,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { dataCurta, StatusBadge, TipoBadge } from "@/components/status";
 import { GaleriaArtes, montarGaleria } from "./galeria-artes";
 import { Input } from "@/components/ui/input";
-import type { Cena, Detalhe } from "@/lib/server/conteudo";
+import type { Cena, Detalhe, InfoGeracao } from "@/lib/server/conteudo";
 import { referencias, type Fonte } from "@/lib/referencias";
 import { aprovar, gerarArte, gerarNarracao, gerarTexto, salvarCenas, salvarLegenda, voltarParaRascunho, type Resultado } from "../../acoes";
 
@@ -27,6 +27,15 @@ const NOME_TAREFA: Record<string, string> = {
   alterar_calendario: "Atualizar o calendário", rotina: "Rodar a rotina",
 };
 const VISUAIS = ["pergunta", "pessoa", "multidao", "criacao", "cruz", "tumulo_vazio", "biblia", "coroa", "coracao", "luz", "caminho", "correntes", "balanca", "tabuas", "pao_calice", "agua", "mundo", "igreja", "trono", "estrela", "lampada", "ovelha", "versiculo", "texto"];
+
+/** Fundo musical do vídeo pronto (video.json): para o autor saber se o vídeo já está no padrão. */
+function somDoVideo(info: InfoGeracao | null) {
+  const t = info?.trilha;
+  if (!t) return "Sem fundo musical (feito antes do padrão ou com o fundo desligado): peça ao assistente para refazer, se quiser.";
+  const nivel = (x: number) => (x === 1 ? "" : ` (volume ${String(x).replace(".", ",")})`);
+  if (!t.volume) return `Sem fundo musical; com transições${nivel(t.transicoes)}.`;
+  return `Com fundo musical suave${nivel(t.volume)}${t.transicoes ? ` e transições${nivel(t.transicoes)}` : ", sem sopro nem sino"}.`;
+}
 
 export function EditorPost({ post }: { post: Detalhe }) {
   const router = useRouter();
@@ -148,10 +157,13 @@ export function EditorPost({ post }: { post: Detalhe }) {
                 <CardHeader>
                   <CardTitle>Vídeo</CardTitle>
                   <CardDescription>
-                    {!post.video ? "Ainda sem vídeo." : post.videoInfo?.voz === "gemini"
-                      ? "Reels animado, 1080×1920, narrado com a voz do Gemini (não é a sua)."
-                      : post.videoInfo?.voz === "gravada" ? "Reels animado, 1080×1920, narrado com a sua gravação."
-                      : "Reels animado, 1080×1920, narrado com a sua voz."}
+                    {!post.video ? "Ainda sem vídeo." : <>
+                      {post.videoInfo?.voz === "gemini"
+                        ? "Reels animado, 1080×1920, narrado com a voz do Gemini (não é a sua)."
+                        : post.videoInfo?.voz === "gravada" ? "Reels animado, 1080×1920, narrado com a sua gravação."
+                        : "Reels animado, 1080×1920, narrado com a sua voz."}
+                      {" "}{somDoVideo(post.videoInfo)}
+                    </>}
                   </CardDescription>
                   <CardAction className="flex flex-wrap justify-end gap-2">
                     <Button variant="ghost" size="sm" className="h-11 sm:h-8" disabled={ocupado || !temTexto || naFila.length > 0}
