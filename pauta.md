@@ -1,4 +1,4 @@
-# Pauta — atualizada em 11/12/2026 00:02
+# Pauta — atualizada em 11/12/2026 14:43
 
 Para aprovar: no `conteudo.json` troque `"status": "rascunho"` por `"aprovado"` (no reels, a primeira linha do `roteiro.md`).
 

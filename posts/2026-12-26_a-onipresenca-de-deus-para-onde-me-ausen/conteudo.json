@@ -1,0 +1,35 @@
+{
+  "data": "2026-12-26",
+  "formato": "post",
+  "serie": "Avulso",
+  "tema": "A onipresença de Deus: para onde me ausentarei do teu Espírito?",
+  "base": "Sl 139.7-10",
+  "ocasiao_ipb": "",
+  "status": "rascunho",
+  "gerado_por": "gemini:gemini-3-flash-preview",
+  "verificar": [
+    "Salmo 139.7-10 na Almeida Revista e Atualizada"
+  ],
+  "para_voce": {
+    "resumo": "O post apresenta a onipresença de Deus como um atributo comunicável de conforto. A ideia central é que, para o cristão, a presença de Deus é uma garantia de guia e sustento, fundamentada na obra de Cristo.",
+    "perguntas": [
+      {
+        "pergunta": "Se Deus está em todo lugar, por que às vezes sinto que Ele está longe?",
+        "resposta": "Nossos sentimentos são oscilantes, mas a promessa de Deus é firme. Mesmo quando não sentimos Sua proximidade, Ele permanece fiel e presente conforme prometeu em Sua Palavra."
+      },
+      {
+        "pergunta": "Deus também está presente em lugares onde há pecado?",
+        "resposta": "Sim, a onipresença significa que nada está fora do alcance de Deus. Ele está presente em todo o universo, embora se manifeste de formas diferentes: para abençoar os Seus e para julgar a impiedade."
+      }
+    ],
+    "pastor": "Se alguém trouxer questionamentos filosóficos complexos sobre como Deus ocupa o espaço ou sobre a presença dEle no inferno, é o momento de sugerir uma conversa com o pastor."
+  },
+  "slides": [
+    {
+      "tipo": "citacao",
+      "etiqueta": "Salmo 139",
+      "texto": "Para onde me ausentarei do teu Espírito? Para onde fugirei da tua face? [...] ainda lá me haverá de guiar a tua mão, e a tua destra me susterá.",
+      "referencia": "Salmo 139.7-10"
+    }
+  ]
+}
