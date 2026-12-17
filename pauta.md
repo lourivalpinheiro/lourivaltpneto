@@ -1,4 +1,4 @@
-# Pauta — atualizada em 16/12/2026 01:39
+# Pauta — atualizada em 17/12/2026 13:17
 
 Para aprovar: no `conteudo.json` troque `"status": "rascunho"` por `"aprovado"` (no reels, a primeira linha do `roteiro.md`).
 
@@ -11,6 +11,7 @@ Para aprovar: no `conteudo.json` troque `"status": "rascunho"` por `"aprovado"` 
 | Sáb 26/12 | post | A onipresença de Deus: para onde me ausentarei do teu Espírito? | rascunho | [posts/2026-12-26_a-onipresenca-de-deus-para-onde-me-ausen](posts/2026-12-26_a-onipresenca-de-deus-para-onde-me-ausen) |
 | Dom 27/12 | post | Ensina-nos a contar os nossos dias | rascunho | [posts/2026-12-27_ensina-nos-a-contar-os-nossos-dias](posts/2026-12-27_ensina-nos-a-contar-os-nossos-dias) |
 | Ter 29/12 | post | Até aqui nos ajudou o Senhor | rascunho | [posts/2026-12-29_ate-aqui-nos-ajudou-o-senhor](posts/2026-12-29_ate-aqui-nos-ajudou-o-senhor) |
+| Qui 31/12 | animacao | Como Deus faz você crescer em 2027: os meios de graça | rascunho | [posts/2026-12-31_como-deus-faz-voce-crescer-em-2027-os-me](posts/2026-12-31_como-deus-faz-voce-crescer-em-2027-os-me) |
 
 ## Conferir antes de publicar
 
@@ -28,3 +29,5 @@ Para aprovar: no `conteudo.json` troque `"status": "rascunho"` por `"aprovado"` 
 - [ ] Salmo 90.12 (ARA): "Ensina-nos a contar os nossos dias, de tal maneira que alcancemos coração sábio."
 **29/12 — Até aqui nos ajudou o Senhor**
 - [ ] 1 Samuel 7.12 — 'Tomou, pois, Samuel uma pedra, e a pôs entre Mizpá e Sem, e lhe chamou Ebenézer; e disse: Até aqui nos ajudou o Senhor.' (ARA)
+**31/12 — Como Deus faz você crescer em 2027: os meios de graça**
+- [ ] Atos 2.42
