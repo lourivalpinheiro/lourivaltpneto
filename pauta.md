@@ -1,10 +1,9 @@
-# Pauta — atualizada em 17/12/2026 13:17
+# Pauta — atualizada em 20/12/2026 12:33
 
 Para aprovar: no `conteudo.json` troque `"status": "rascunho"` por `"aprovado"` (no reels, a primeira linha do `roteiro.md`).
 
 | Data | Formato | Tema | Status | Pasta |
 |---|---|---|---|---|
-| Qui 17/12 | animacao | Por que Jesus precisava ser Deus e homem? | rascunho | [posts/2026-12-17_por-que-jesus-precisava-ser-deus-e-homem](posts/2026-12-17_por-que-jesus-precisava-ser-deus-e-homem) |
 | Ter 22/12 | post | Vindo a plenitude do tempo | rascunho | [posts/2026-12-22_vindo-a-plenitude-do-tempo](posts/2026-12-22_vindo-a-plenitude-do-tempo) |
 | Qui 24/12 | animacao | O Natal não começa no presépio: de Gênesis a Belém | rascunho | [posts/2026-12-24_o-natal-nao-comeca-no-presepio-de-genesi](posts/2026-12-24_o-natal-nao-comeca-no-presepio-de-genesi) |
 | Sex 25/12 | post | Hoje vos nasceu o Salvador | rascunho | [posts/2026-12-25_hoje-vos-nasceu-o-salvador](posts/2026-12-25_hoje-vos-nasceu-o-salvador) |
@@ -12,11 +11,11 @@ Para aprovar: no `conteudo.json` troque `"status": "rascunho"` por `"aprovado"` 
 | Dom 27/12 | post | Ensina-nos a contar os nossos dias | rascunho | [posts/2026-12-27_ensina-nos-a-contar-os-nossos-dias](posts/2026-12-27_ensina-nos-a-contar-os-nossos-dias) |
 | Ter 29/12 | post | Até aqui nos ajudou o Senhor | rascunho | [posts/2026-12-29_ate-aqui-nos-ajudou-o-senhor](posts/2026-12-29_ate-aqui-nos-ajudou-o-senhor) |
 | Qui 31/12 | animacao | Como Deus faz você crescer em 2027: os meios de graça | rascunho | [posts/2026-12-31_como-deus-faz-voce-crescer-em-2027-os-me](posts/2026-12-31_como-deus-faz-voce-crescer-em-2027-os-me) |
+| Sex 01/01 | post | Ano novo: misericórdias que se renovam | rascunho | [posts/2027-01-01_ano-novo-misericordias-que-se-renovam](posts/2027-01-01_ano-novo-misericordias-que-se-renovam) |
+| Dom 03/01 | post | Semana Mundial de Oração: Senhor, ensina-nos a orar | rascunho | [posts/2027-01-03_semana-mundial-de-oracao-senhor-ensina-n](posts/2027-01-03_semana-mundial-de-oracao-senhor-ensina-n) |
 
 ## Conferir antes de publicar
 
-**17/12 — Por que Jesus precisava ser Deus e homem?**
-- [ ] Hebreus 2.14 na Almeida Revista e Atualizada
 **22/12 — Vindo a plenitude do tempo**
 - [ ] Gálatas 4.4-5 (Almeida Revista e Atualizada)
 **24/12 — O Natal não começa no presépio: de Gênesis a Belém**
@@ -31,3 +30,7 @@ Para aprovar: no `conteudo.json` troque `"status": "rascunho"` por `"aprovado"` 
 - [ ] 1 Samuel 7.12 — 'Tomou, pois, Samuel uma pedra, e a pôs entre Mizpá e Sem, e lhe chamou Ebenézer; e disse: Até aqui nos ajudou o Senhor.' (ARA)
 **31/12 — Como Deus faz você crescer em 2027: os meios de graça**
 - [ ] Atos 2.42
+**01/01 — Ano novo: misericórdias que se renovam**
+- [ ] Lamentações 3.22-23 (ARA): 'As misericórdias do SENHOR são a causa de não sermos consumidos, porque as suas misericórdias não têm fim; renovam-se cada manhã. Grande é a tua fidelidade.'
+**03/01 — Semana Mundial de Oração: Senhor, ensina-nos a orar**
+- [ ] Lucas 11.1 (ARA): “...Senhor, ensina-nos a orar, como também João ensinou aos seus discípulos.”
