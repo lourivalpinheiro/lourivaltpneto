@@ -1,4 +1,4 @@
-# Pauta — atualizada em 20/12/2026 12:33
+# Pauta — atualizada em 22/12/2026 14:24
 
 Para aprovar: no `conteudo.json` troque `"status": "rascunho"` por `"aprovado"` (no reels, a primeira linha do `roteiro.md`).
 
@@ -13,6 +13,7 @@ Para aprovar: no `conteudo.json` troque `"status": "rascunho"` por `"aprovado"` 
 | Qui 31/12 | animacao | Como Deus faz você crescer em 2027: os meios de graça | rascunho | [posts/2026-12-31_como-deus-faz-voce-crescer-em-2027-os-me](posts/2026-12-31_como-deus-faz-voce-crescer-em-2027-os-me) |
 | Sex 01/01 | post | Ano novo: misericórdias que se renovam | rascunho | [posts/2027-01-01_ano-novo-misericordias-que-se-renovam](posts/2027-01-01_ano-novo-misericordias-que-se-renovam) |
 | Dom 03/01 | post | Semana Mundial de Oração: Senhor, ensina-nos a orar | rascunho | [posts/2027-01-03_semana-mundial-de-oracao-senhor-ensina-n](posts/2027-01-03_semana-mundial-de-oracao-senhor-ensina-n) |
+| Ter 05/01 | post | O começo do evangelho de Jesus Cristo | rascunho | [posts/2027-01-05_o-comeco-do-evangelho-de-jesus-cristo](posts/2027-01-05_o-comeco-do-evangelho-de-jesus-cristo) |
 
 ## Conferir antes de publicar
 
@@ -34,3 +35,5 @@ Para aprovar: no `conteudo.json` troque `"status": "rascunho"` por `"aprovado"` 
 - [ ] Lamentações 3.22-23 (ARA): 'As misericórdias do SENHOR são a causa de não sermos consumidos, porque as suas misericórdias não têm fim; renovam-se cada manhã. Grande é a tua fidelidade.'
 **03/01 — Semana Mundial de Oração: Senhor, ensina-nos a orar**
 - [ ] Lucas 11.1 (ARA): “...Senhor, ensina-nos a orar, como também João ensinou aos seus discípulos.”
+**05/01 — O começo do evangelho de Jesus Cristo**
+- [ ] Marcos 1.1 (ARA): 'Princípio do evangelho de Jesus Cristo, Filho de Deus.'
