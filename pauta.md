@@ -1,10 +1,9 @@
-# Pauta — atualizada em 22/12/2026 14:24
+# Pauta — atualizada em 24/12/2026 14:01
 
 Para aprovar: no `conteudo.json` troque `"status": "rascunho"` por `"aprovado"` (no reels, a primeira linha do `roteiro.md`).
 
 | Data | Formato | Tema | Status | Pasta |
 |---|---|---|---|---|
-| Ter 22/12 | post | Vindo a plenitude do tempo | rascunho | [posts/2026-12-22_vindo-a-plenitude-do-tempo](posts/2026-12-22_vindo-a-plenitude-do-tempo) |
 | Qui 24/12 | animacao | O Natal não começa no presépio: de Gênesis a Belém | rascunho | [posts/2026-12-24_o-natal-nao-comeca-no-presepio-de-genesi](posts/2026-12-24_o-natal-nao-comeca-no-presepio-de-genesi) |
 | Sex 25/12 | post | Hoje vos nasceu o Salvador | rascunho | [posts/2026-12-25_hoje-vos-nasceu-o-salvador](posts/2026-12-25_hoje-vos-nasceu-o-salvador) |
 | Sáb 26/12 | post | A onipresença de Deus: para onde me ausentarei do teu Espírito? | rascunho | [posts/2026-12-26_a-onipresenca-de-deus-para-onde-me-ausen](posts/2026-12-26_a-onipresenca-de-deus-para-onde-me-ausen) |
@@ -14,11 +13,10 @@ Para aprovar: no `conteudo.json` troque `"status": "rascunho"` por `"aprovado"` 
 | Sex 01/01 | post | Ano novo: misericórdias que se renovam | rascunho | [posts/2027-01-01_ano-novo-misericordias-que-se-renovam](posts/2027-01-01_ano-novo-misericordias-que-se-renovam) |
 | Dom 03/01 | post | Semana Mundial de Oração: Senhor, ensina-nos a orar | rascunho | [posts/2027-01-03_semana-mundial-de-oracao-senhor-ensina-n](posts/2027-01-03_semana-mundial-de-oracao-senhor-ensina-n) |
 | Ter 05/01 | post | O começo do evangelho de Jesus Cristo | rascunho | [posts/2027-01-05_o-comeco-do-evangelho-de-jesus-cristo](posts/2027-01-05_o-comeco-do-evangelho-de-jesus-cristo) |
+| Qui 07/01 | animacao | A Bíblia é a nossa única regra de fé e prática | rascunho | [posts/2027-01-07_a-biblia-e-a-nossa-unica-regra-de-fe-e-p](posts/2027-01-07_a-biblia-e-a-nossa-unica-regra-de-fe-e-p) |
 
 ## Conferir antes de publicar
 
-**22/12 — Vindo a plenitude do tempo**
-- [ ] Gálatas 4.4-5 (Almeida Revista e Atualizada)
 **24/12 — O Natal não começa no presépio: de Gênesis a Belém**
 - [ ] Lucas 2.11 (ARA): 'é que hoje vos nasceu, na cidade de Davi, o Salvador, que é Cristo, o Senhor.'
 **25/12 — Hoje vos nasceu o Salvador**
@@ -37,3 +35,7 @@ Para aprovar: no `conteudo.json` troque `"status": "rascunho"` por `"aprovado"` 
 - [ ] Lucas 11.1 (ARA): “...Senhor, ensina-nos a orar, como também João ensinou aos seus discípulos.”
 **05/01 — O começo do evangelho de Jesus Cristo**
 - [ ] Marcos 1.1 (ARA): 'Princípio do evangelho de Jesus Cristo, Filho de Deus.'
+**07/01 — A Bíblia é a nossa única regra de fé e prática**
+- [ ] Breve Catecismo de Westminster, Pergunta 2: 'A Palavra de Deus, que se acha nas Escrituras do Velho e do Novo Testamento, é a única regra para nos dirigir na maneira de o glorificar e gozar.'
+- [ ] 2 Timóteo 3.16 na ARA: 'Toda a Escritura é inspirada por Deus e útil para o ensino, para a repreensão, para a correção, para a educação na justiça,'
+- [ ] Efésios 2.20 na ARA: 'edificados sobre o fundamento dos apóstolos e profetas, sendo ele mesmo, Cristo Jesus, a pedra angular;'
