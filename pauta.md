@@ -1,10 +1,9 @@
-# Pauta — atualizada em 29/12/2026 14:43
+# Pauta — atualizada em 31/12/2026 14:42
 
 Para aprovar: no `conteudo.json` troque `"status": "rascunho"` por `"aprovado"` (no reels, a primeira linha do `roteiro.md`).
 
 | Data | Formato | Tema | Status | Pasta |
 |---|---|---|---|---|
-| Ter 29/12 | post | Até aqui nos ajudou o Senhor | rascunho | [posts/2026-12-29_ate-aqui-nos-ajudou-o-senhor](posts/2026-12-29_ate-aqui-nos-ajudou-o-senhor) |
 | Qui 31/12 | animacao | Como Deus faz você crescer em 2027: os meios de graça | rascunho | [posts/2026-12-31_como-deus-faz-voce-crescer-em-2027-os-me](posts/2026-12-31_como-deus-faz-voce-crescer-em-2027-os-me) |
 | Sex 01/01 | post | Ano novo: misericórdias que se renovam | rascunho | [posts/2027-01-01_ano-novo-misericordias-que-se-renovam](posts/2027-01-01_ano-novo-misericordias-que-se-renovam) |
 | Dom 03/01 | post | Semana Mundial de Oração: Senhor, ensina-nos a orar | rascunho | [posts/2027-01-03_semana-mundial-de-oracao-senhor-ensina-n](posts/2027-01-03_semana-mundial-de-oracao-senhor-ensina-n) |
@@ -12,11 +11,11 @@ Para aprovar: no `conteudo.json` troque `"status": "rascunho"` por `"aprovado"` 
 | Qui 07/01 | animacao | A Bíblia é a nossa única regra de fé e prática | rascunho | [posts/2027-01-07_a-biblia-e-a-nossa-unica-regra-de-fe-e-p](posts/2027-01-07_a-biblia-e-a-nossa-unica-regra-de-fe-e-p) |
 | Dom 10/01 | post | Deus é espírito | rascunho | [posts/2027-01-10_deus-e-espirito](posts/2027-01-10_deus-e-espirito) |
 | Ter 12/01 | post | Arrependei-vos e crede no evangelho | rascunho | [posts/2027-01-12_arrependei-vos-e-crede-no-evangelho](posts/2027-01-12_arrependei-vos-e-crede-no-evangelho) |
+| Qua 13/01 | animacao | O espinho na carne e a suficiência da graça | rascunho | [posts/2027-01-13_o-espinho-na-carne-e-a-suficiencia-da-gr](posts/2027-01-13_o-espinho-na-carne-e-a-suficiencia-da-gr) |
+| Qui 14/01 | animacao | O que as Escrituras ensinam principalmente | rascunho | [posts/2027-01-14_o-que-as-escrituras-ensinam-principalmen](posts/2027-01-14_o-que-as-escrituras-ensinam-principalmen) |
 
 ## Conferir antes de publicar
 
-**29/12 — Até aqui nos ajudou o Senhor**
-- [ ] 1 Samuel 7.12 — 'Tomou, pois, Samuel uma pedra, e a pôs entre Mizpá e Sem, e lhe chamou Ebenézer; e disse: Até aqui nos ajudou o Senhor.' (ARA)
 **31/12 — Como Deus faz você crescer em 2027: os meios de graça**
 - [ ] Atos 2.42
 **01/01 — Ano novo: misericórdias que se renovam**
@@ -33,3 +32,5 @@ Para aprovar: no `conteudo.json` troque `"status": "rascunho"` por `"aprovado"` 
 - [ ] João 4.24: 'Deus é espírito; e importa que os seus adoradores o adorem em espírito e em verdade.'
 **12/01 — Arrependei-vos e crede no evangelho**
 - [ ] Marcos 1.15 (ARA): «O tempo está cumprido, e o reino de Deus está próximo; arrependei-vos e crede no evangelho.»
+**13/01 — O espinho na carne e a suficiência da graça**
+- [ ] 2 Coríntios 12.9: A minha graça te basta, porque o meu poder se aperfeiçoa na fraqueza.
